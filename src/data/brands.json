@@ -1,42 +1,64 @@
 {
-  "$comment": "品牌层事实源：定义首页「产品系列」区块的卡片（= 品牌）。新增一个代理品牌只改这个文件 + 加一个 src/data/brands/<id>.json，不需要改任何组件代码。字段含义与改动流程见 BRAND_GUIDE.md。",
+  "$comment": "品牌层事实源：定义首页「产品系列」区块的卡片（= 品牌）。新增一个代理品牌只改这个文件 + 加一个 src/data/brands/<id>.json，不需要改任何组件代码。字段含义与改动流程见 docs/CONTENT_GUIDE.md。",
   "brands": [
     {
       "id": "aispeech",
       "name": "思必驰",
       "enName": "AISPEECH",
       "tabLabel": "思必驰",
-      "eyebrow": "思必驰",
-      "tagline": "专为现代会议室设计的智能音视频设备，覆盖从教室到大礼堂的全场景需求。",
-      "color": "#cc785c",
+      "eyebrow": "思必驰 · 浙江钻石级代理",
+      "tagline": "专为高校与现代会议室设计的无接触 PA 智能音视频设备，覆盖从教室到大礼堂的全场景需求。",
+      "color": "#1e5eff",
+      "logo": "logo-aispeech",
       "isPrimary": true,
-      "placeholderCard": true
+      "placeholderCard": true,
+      "catalog": {
+        "title": "产品中心",
+        "heading": "产品中心",
+        "intro": "思必驰 AISPEECH 全系列智能会议产品，覆盖大中小型会议室与高校教学场景",
+        "description": "恒迪视讯产品中心：思必驰AISPEECH全系列智能会议产品——吸顶麦克风、矩阵麦克风、AI追踪摄像机、声像追踪主机、会议音箱与BYOM投屏套装，覆盖大中小型会议室，提供方案设计与打样服务。"
+      }
     },
     {
       "id": "wanshi",
       "name": "玩视智能",
-      "enName": "WANSHI",
-      "tabLabel": "玩视",
-      "eyebrow": "玩视智能",
-      "tagline": "玩视智能的音视频产品线，与思必驰方案互补，覆盖更多会议室组合。",
-      "color": "#4a7c9b",
+      "enName": "VANCSYS",
+      "tabLabel": "玩视智能",
+      "eyebrow": "玩视智能 VANCSYS",
+      "tagline": "视频、音频、JPEG2000 分布式 AV over IP 与智能中控系统，与思必驰方案深度互补。",
+      "color": "#0284c7",
+      "logo": "logo-wanshi",
       "isPrimary": false,
       "dataFile": "src/data/brands/wanshi.json",
-      "emptyState": "深圳市玩视智能有限公司的产品资料正在整理，即将上线。",
-      "placeholderCard": true
+      "emptyState": "玩视智能（VANCSYS）JPEG2000 AV over IP 等核心产品资料正在整理，即将上线。",
+      "placeholderCard": true,
+      "catalog": {
+        "title": "玩视智能 VANCSYS 产品",
+        "heading": "玩视智能 VANCSYS 产品",
+        "intro": "视频 · 音频 · JPEG2000 分布式 AV over IP · 智能中控，与思必驰会议系统互补搭配",
+        "description": "恒迪视讯代理的玩视智能（VANCSYS）音视频产品线，涵盖视频传输、音频处理、JPEG2000 分布式 AV over IP 与智能中控系统，提供方案设计与选型支持。"
+      }
     },
     {
       "id": "hengdi",
       "name": "恒迪",
-      "enName": "HRVAC",
-      "tabLabel": "HRVAC",
-      "eyebrow": "恒迪视讯",
-      "tagline": "自有品牌 HRVAC 产品线，由我们自己定义规格、包装与交付，现货与定制兼顾。",
-      "color": "#8a7a5c",
+      "enName": "HRAVC",
+      "tabLabel": "HRAVC",
+      "eyebrow": "恒迪自有品牌 · HRAVC",
+      "tagline": "自有品牌 HRAVC 产品线，由我们自己定义规格、包装与交付，现货与定制兼顾。",
+      "color": "#334155",
+      "logo": "logo-hravc",
+      "tabLogo": "logo-hravc",
       "isPrimary": false,
       "dataFile": "src/data/brands/hengdi.json",
-      "emptyState": "HRVAC 产品正在上架，即将上线。",
-      "placeholderCard": true
+      "emptyState": "HRAVC 产品正在上架，即将上线。",
+      "placeholderCard": true,
+      "catalog": {
+        "title": "HRAVC 产品",
+        "heading": "HRAVC 产品",
+        "intro": "恒迪视讯自有品牌 HRAVC，规格、包装与交付由我们自己定义",
+        "description": "HRAVC 是恒迪视讯自有品牌：18Gbps 会议切换器、4K 音视频信号管理与 UVC 免驱采集设备，规格与交付由我们直接定义，支持现货与定制，提供方案设计与现场调试支持。"
+      }
     }
   ]
 }

@@ -1,0 +1,1184 @@
+{
+  "_Header-Bh0033q7.js": {
+    "file": "assets/Header-Bh0033q7.js",
+    "name": "Header",
+    "imports": [
+      "_vendor-motion-CQ962ZbV.js",
+      "index.html",
+      "_vendor-react-BsrHlMGs.js"
+    ]
+  },
+  "_articles-DGP1O8S8.js": {
+    "file": "assets/articles-DGP1O8S8.js",
+    "name": "articles",
+    "imports": [
+      "index.html"
+    ],
+    "assets": [
+      "assets/e13-jpeg2000-faq-BydmxNP9.webp"
+    ]
+  },
+  "_tools-A9FLuXL0.js": {
+    "file": "assets/tools-A9FLuXL0.js",
+    "name": "tools"
+  },
+  "_vendor-motion-CQ962ZbV.js": {
+    "file": "assets/vendor-motion-CQ962ZbV.js",
+    "name": "vendor-motion",
+    "imports": [
+      "_vendor-react-BsrHlMGs.js"
+    ]
+  },
+  "_vendor-react-BsrHlMGs.js": {
+    "file": "assets/vendor-react-BsrHlMGs.js",
+    "name": "vendor-react"
+  },
+  "_vendor-ui-CPRtFFM5.js": {
+    "file": "assets/vendor-ui-CPRtFFM5.js",
+    "name": "vendor-ui",
+    "imports": [
+      "_vendor-react-BsrHlMGs.js"
+    ]
+  },
+  "index.html": {
+    "file": "assets/index-C_vJbC9C.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "imports": [
+      "_vendor-motion-CQ962ZbV.js",
+      "_vendor-react-BsrHlMGs.js",
+      "_vendor-ui-CPRtFFM5.js"
+    ],
+    "dynamicImports": [
+      "src/pages/ProductDetailPage.tsx",
+      "src/pages/CaseDetailPage.tsx",
+      "src/pages/FaqPage.tsx",
+      "src/pages/ProductsListPage.tsx",
+      "src/pages/CasesListPage.tsx",
+      "src/pages/InsightsListPage.tsx",
+      "src/pages/ArticleDetailPage.tsx",
+      "src/pages/ToolPage.tsx",
+      "src/pages/BrandProductPage.tsx",
+      "src/pages/ContactPage.tsx",
+      "src/pages/MailPage.tsx"
+    ],
+    "css": [
+      "assets/index-DjmilgL9.css"
+    ],
+    "assets": [
+      "assets/a1-1-BXr3magi.webp",
+      "assets/a1-2-D1_yyeb5.webp",
+      "assets/a1-3-CztXd8gX.webp",
+      "assets/a1-4-ClIaPjkb.webp",
+      "assets/a2-1-D5j-DeG0.webp",
+      "assets/a2-2-Bh8FO3MA.webp",
+      "assets/a2-3-CjIaqJp1.webp",
+      "assets/a3-1-BWvlvgPd.webp",
+      "assets/a3-2-CpFnfJkG.webp",
+      "assets/a3-3-Dz7js2nZ.webp",
+      "assets/a3-4-CE8pnCuB.webp",
+      "assets/a4-1-DOOkYuWw.webp",
+      "assets/a4-2-D08TIasy.webp",
+      "assets/a4-3-CFRyYOT_.webp",
+      "assets/a4-4-Fwl9u5Xz.webp",
+      "assets/a5-1-CHqGuYjz.webp",
+      "assets/a5-2-Bvq-KGDU.webp",
+      "assets/a5-3-BeiCLkUD.webp",
+      "assets/a5-4-BiJmBJVd.webp",
+      "assets/a6-1-FeBUPbGv.webp",
+      "assets/a6-2-Wp4wYDPM.webp",
+      "assets/a6-3-DhF3zOEu.webp",
+      "assets/a6-4-CAcaQTR7.webp",
+      "assets/a7-1-DblUr2XM.webp",
+      "assets/a7-2-DS26GqNw.webp",
+      "assets/a7-3-DFjtXNET.webp",
+      "assets/a7-4-DofqXBsC.webp",
+      "assets/a8-1-CMzfCTiD.webp",
+      "assets/a8-2-DUXj-9Ft.webp",
+      "assets/a8-3-CmtqsUki.webp",
+      "assets/a8-4-REtcM0Ot.webp",
+      "assets/a9-1-BVifZ4Hs.webp",
+      "assets/a9-2-jkGWzMEF.webp",
+      "assets/a9-3-B7JkdM7R.webp",
+      "assets/a9-4-BBqKAYSz.webp",
+      "assets/a10-1-B0Ho6b2d.webp",
+      "assets/a10-2-5VJf5mko.webp",
+      "assets/a10-3-C7-WK6NK.webp",
+      "assets/a10-4-BTNrAM8O.webp",
+      "assets/a10-5-BuYxQSU5.webp",
+      "assets/a11-1-4A5Di881.webp",
+      "assets/a11-2-CwjYS6fJ.webp",
+      "assets/a11-3-5pWS6npd.webp",
+      "assets/a11-4-BwKHpVEC.webp",
+      "assets/a12-1-BA4s1o01.webp",
+      "assets/a12-2-BomP4ajf.webp",
+      "assets/a18-1-CemlLIF1.webp",
+      "assets/a18-2-BF6W2aNW.webp",
+      "assets/a19-1-nBG-vfZJ.webp",
+      "assets/a19-2-Dg2coOYS.webp",
+      "assets/a19-3-DonbuZkp.webp",
+      "assets/a19-4-CKgxv5oH.webp",
+      "assets/a20-1-B3xSqPOo.webp",
+      "assets/a20-2-BSP5F47f.webp",
+      "assets/a20-3-C5zc0Dz0.webp",
+      "assets/a20-4-BqvRADta.webp",
+      "assets/e1-Bf-y9ean.webp",
+      "assets/e2-C4s42sPH.webp",
+      "assets/e3-1-t4E9dX7J.webp",
+      "assets/e4-1-CQq5Jzvz.webp",
+      "assets/e5-1-CKwUVwIi.webp",
+      "assets/e6-1-BpMdPo72.webp",
+      "assets/e7-1-DErZjUKJ.webp",
+      "assets/e8-1-CANbO8Ko.webp",
+      "assets/e9-1-B-e_W8kk.webp",
+      "assets/e10-1-CfO3K4sM.webp",
+      "assets/e11-1-YS9NLdY2.webp",
+      "assets/e12-1-DZzFVt0t.webp",
+      "assets/e3-2-DbN14xEt.webp",
+      "assets/e4-2-C40CEplp.webp",
+      "assets/e5-2-E1Iw5FgY.webp",
+      "assets/e6-2-ByKuw8Ho.webp",
+      "assets/e7-2-D4RAHfA4.webp",
+      "assets/e8-2-D66vb_Ue.webp",
+      "assets/e9-2-Bg7RDHGq.webp",
+      "assets/e10-2-CD47jULw.webp",
+      "assets/e11-2-ob7odWrF.webp",
+      "assets/e12-2-5bZo3ybk.webp",
+      "assets/e1-BRihBq5Z.mp4",
+      "assets/e2-C0oyFsEE.mp4",
+      "assets/hd-rmp1w-CX_OS045.webp",
+      "assets/hd-vmm0412-BkPrW2SS.webp",
+      "assets/h1-1-Dzi3kLyK.webp",
+      "assets/h1-2-4GmVOH4s.webp",
+      "assets/w1-1-D09_ti0g.webp",
+      "assets/w1-2-CZ1Hic_L.webp",
+      "assets/w1-3-CxN5WHVG.webp",
+      "assets/w2-1-D35BymT5.webp",
+      "assets/w2-2-kSV5K1TG.webp",
+      "assets/w2-3-BRBT7IW3.webp",
+      "assets/w3-1-CtQR_VuI.webp",
+      "assets/w3-2-Bbb3Omaa.webp",
+      "assets/w3-3-CEmEFnMV.webp",
+      "assets/logo-hravc-DqvgDFm0.webp",
+      "assets/logo-aispeech-B8eWMcZx.webp",
+      "assets/logo-wanshi-kauP_2BV.webp",
+      "assets/a1-3.640-DbmnhjJZ.webp",
+      "assets/a1-4.640-DsTnZLLH.webp",
+      "assets/a10-1.640-D0SWUNRq.webp",
+      "assets/a10-2.640-B1jXnm7C.webp",
+      "assets/a10-3.640-DVM0Xf4M.webp",
+      "assets/a10-4.640-37_xRrRh.webp",
+      "assets/a10-5.640-eQFPlslj.webp",
+      "assets/a11-1.640-B3oIEyAQ.webp",
+      "assets/a11-2.640-CR2WUF-w.webp",
+      "assets/a11-3.640-DS5CoetQ.webp",
+      "assets/a11-4.640-F-ghIEGg.webp",
+      "assets/a12-1.640-D1UqmSot.webp",
+      "assets/a12-2.640-Dfm7uw21.webp",
+      "assets/a18-1.640-Xzco29vr.webp",
+      "assets/a18-2.640-dFZ_BB8l.webp",
+      "assets/a19-2.640-DQabIjIM.webp",
+      "assets/a19-3.640-DmSE5cVK.webp",
+      "assets/a2-1.640-Bntr-098.webp",
+      "assets/a2-3.640-DF3iOM2L.webp",
+      "assets/a20-1.640-BAqnRCfB.webp",
+      "assets/a20-2.640-C2ICmXXA.webp",
+      "assets/a20-3.640-vvYJKN4Z.webp",
+      "assets/a20-4.640-BTK8kT_5.webp",
+      "assets/a3-1.640-D2fZVwzj.webp",
+      "assets/a3-2.640-BFFVpeMS.webp",
+      "assets/a3-3.640-gQP08TzG.webp",
+      "assets/a3-4.640-Cbab2sUN.webp",
+      "assets/a4-1.640-7fDEPa4G.webp",
+      "assets/a4-2.640-V6rVyjw7.webp",
+      "assets/a4-3.640-CmJMjxTV.webp",
+      "assets/a4-4.640-fyfNLkYf.webp",
+      "assets/a5-1.640-ClJKbTkc.webp",
+      "assets/a5-2.640-Cxe_gEaq.webp",
+      "assets/a6-1.640-DChDuouR.webp",
+      "assets/a6-2.640-By4y26vz.webp",
+      "assets/a6-3.640-C3Z9dGXo.webp",
+      "assets/a6-4.640-Ek-LHO0F.webp",
+      "assets/a7-1.640-JF-VtaFP.webp",
+      "assets/a7-2.640-BqR99Qck.webp",
+      "assets/a7-3.640-BfGX_FH5.webp",
+      "assets/a7-4.640-D3DIcn8T.webp",
+      "assets/a8-2.640-CqlCJkTj.webp",
+      "assets/a8-3.640-CDcdFQXp.webp",
+      "assets/a9-1.640-BT46gG6E.webp",
+      "assets/a9-3.640-BOny1TvD.webp",
+      "assets/a9-4.640-DHCR-b4-.webp",
+      "assets/company-address-map.640-BNgokGrt.webp",
+      "assets/e1.640-BIeuDM6G.webp",
+      "assets/e10-1.640-Wp-RAgd1.webp",
+      "assets/e10-2.640-atsvrkAC.webp",
+      "assets/e11-1.640-APaRSxLv.webp",
+      "assets/e11-2.640-CQCZIk9f.webp",
+      "assets/e12-1.640-CtPultjj.webp",
+      "assets/e12-2.640-Syn45EuC.webp",
+      "assets/e2.640-Cmdedq_H.webp",
+      "assets/e3-1.640-aYL_srob.webp",
+      "assets/e3-2.640-BG0l-r81.webp",
+      "assets/e4-1.640-Dz33tZnL.webp",
+      "assets/e4-2.640-2duMVZKj.webp",
+      "assets/e5-1.640-SUrEineN.webp",
+      "assets/e5-2.640-QySGJNDd.webp",
+      "assets/e6-1.640-lRKkq3up.webp",
+      "assets/e6-2.640-DvTdCWwo.webp",
+      "assets/e7-1.640-BCr8dA9k.webp",
+      "assets/e8-2.640-CGPkH-vS.webp",
+      "assets/e9-1.640-DxLsDBY7.webp",
+      "assets/e9-2.640-DsjiYF6E.webp",
+      "assets/h1-1.640-CU6TnA42.webp",
+      "assets/h1-2.640-BiBMFTC8.webp",
+      "assets/hd-rmp1w.640-DzVKnSDw.webp",
+      "assets/hd-vmm0412.640-C6lYgiM6.webp",
+      "assets/logo-aispeech.640-Day6Qa4s.webp",
+      "assets/logo-hravc.640-D2nc9JAj.webp",
+      "assets/w1-1.640-Cyoin9u8.webp",
+      "assets/w1-3.640-BDIfccjr.webp",
+      "assets/w2-1.640-DR5S_ohK.webp",
+      "assets/w2-3.640-Dr1W8HVp.webp",
+      "assets/w3-1.640-eU88C3r1.webp",
+      "assets/w3-3.640-DEJUTbpG.webp",
+      "assets/qrcode-XOgRVnLD.jpg",
+      "assets/company-address-map-BqPCDykR.webp"
+    ]
+  },
+  "src/assets/images/a1-1.webp": {
+    "file": "assets/a1-1-BXr3magi.webp",
+    "src": "src/assets/images/a1-1.webp"
+  },
+  "src/assets/images/a1-2.webp": {
+    "file": "assets/a1-2-D1_yyeb5.webp",
+    "src": "src/assets/images/a1-2.webp"
+  },
+  "src/assets/images/a1-3.webp": {
+    "file": "assets/a1-3-CztXd8gX.webp",
+    "src": "src/assets/images/a1-3.webp"
+  },
+  "src/assets/images/a1-4.webp": {
+    "file": "assets/a1-4-ClIaPjkb.webp",
+    "src": "src/assets/images/a1-4.webp"
+  },
+  "src/assets/images/a10-1.webp": {
+    "file": "assets/a10-1-B0Ho6b2d.webp",
+    "src": "src/assets/images/a10-1.webp"
+  },
+  "src/assets/images/a10-2.webp": {
+    "file": "assets/a10-2-5VJf5mko.webp",
+    "src": "src/assets/images/a10-2.webp"
+  },
+  "src/assets/images/a10-3.webp": {
+    "file": "assets/a10-3-C7-WK6NK.webp",
+    "src": "src/assets/images/a10-3.webp"
+  },
+  "src/assets/images/a10-4.webp": {
+    "file": "assets/a10-4-BTNrAM8O.webp",
+    "src": "src/assets/images/a10-4.webp"
+  },
+  "src/assets/images/a10-5.webp": {
+    "file": "assets/a10-5-BuYxQSU5.webp",
+    "src": "src/assets/images/a10-5.webp"
+  },
+  "src/assets/images/a11-1.webp": {
+    "file": "assets/a11-1-4A5Di881.webp",
+    "src": "src/assets/images/a11-1.webp"
+  },
+  "src/assets/images/a11-2.webp": {
+    "file": "assets/a11-2-CwjYS6fJ.webp",
+    "src": "src/assets/images/a11-2.webp"
+  },
+  "src/assets/images/a11-3.webp": {
+    "file": "assets/a11-3-5pWS6npd.webp",
+    "src": "src/assets/images/a11-3.webp"
+  },
+  "src/assets/images/a11-4.webp": {
+    "file": "assets/a11-4-BwKHpVEC.webp",
+    "src": "src/assets/images/a11-4.webp"
+  },
+  "src/assets/images/a12-1.webp": {
+    "file": "assets/a12-1-BA4s1o01.webp",
+    "src": "src/assets/images/a12-1.webp"
+  },
+  "src/assets/images/a12-2.webp": {
+    "file": "assets/a12-2-BomP4ajf.webp",
+    "src": "src/assets/images/a12-2.webp"
+  },
+  "src/assets/images/a18-1.webp": {
+    "file": "assets/a18-1-CemlLIF1.webp",
+    "src": "src/assets/images/a18-1.webp"
+  },
+  "src/assets/images/a18-2.webp": {
+    "file": "assets/a18-2-BF6W2aNW.webp",
+    "src": "src/assets/images/a18-2.webp"
+  },
+  "src/assets/images/a19-1.webp": {
+    "file": "assets/a19-1-nBG-vfZJ.webp",
+    "src": "src/assets/images/a19-1.webp"
+  },
+  "src/assets/images/a19-2.webp": {
+    "file": "assets/a19-2-Dg2coOYS.webp",
+    "src": "src/assets/images/a19-2.webp"
+  },
+  "src/assets/images/a19-3.webp": {
+    "file": "assets/a19-3-DonbuZkp.webp",
+    "src": "src/assets/images/a19-3.webp"
+  },
+  "src/assets/images/a19-4.webp": {
+    "file": "assets/a19-4-CKgxv5oH.webp",
+    "src": "src/assets/images/a19-4.webp"
+  },
+  "src/assets/images/a2-1.webp": {
+    "file": "assets/a2-1-D5j-DeG0.webp",
+    "src": "src/assets/images/a2-1.webp"
+  },
+  "src/assets/images/a2-2.webp": {
+    "file": "assets/a2-2-Bh8FO3MA.webp",
+    "src": "src/assets/images/a2-2.webp"
+  },
+  "src/assets/images/a2-3.webp": {
+    "file": "assets/a2-3-CjIaqJp1.webp",
+    "src": "src/assets/images/a2-3.webp"
+  },
+  "src/assets/images/a20-1.webp": {
+    "file": "assets/a20-1-B3xSqPOo.webp",
+    "src": "src/assets/images/a20-1.webp"
+  },
+  "src/assets/images/a20-2.webp": {
+    "file": "assets/a20-2-BSP5F47f.webp",
+    "src": "src/assets/images/a20-2.webp"
+  },
+  "src/assets/images/a20-3.webp": {
+    "file": "assets/a20-3-C5zc0Dz0.webp",
+    "src": "src/assets/images/a20-3.webp"
+  },
+  "src/assets/images/a20-4.webp": {
+    "file": "assets/a20-4-BqvRADta.webp",
+    "src": "src/assets/images/a20-4.webp"
+  },
+  "src/assets/images/a3-1.webp": {
+    "file": "assets/a3-1-BWvlvgPd.webp",
+    "src": "src/assets/images/a3-1.webp"
+  },
+  "src/assets/images/a3-2.webp": {
+    "file": "assets/a3-2-CpFnfJkG.webp",
+    "src": "src/assets/images/a3-2.webp"
+  },
+  "src/assets/images/a3-3.webp": {
+    "file": "assets/a3-3-Dz7js2nZ.webp",
+    "src": "src/assets/images/a3-3.webp"
+  },
+  "src/assets/images/a3-4.webp": {
+    "file": "assets/a3-4-CE8pnCuB.webp",
+    "src": "src/assets/images/a3-4.webp"
+  },
+  "src/assets/images/a4-1.webp": {
+    "file": "assets/a4-1-DOOkYuWw.webp",
+    "src": "src/assets/images/a4-1.webp"
+  },
+  "src/assets/images/a4-2.webp": {
+    "file": "assets/a4-2-D08TIasy.webp",
+    "src": "src/assets/images/a4-2.webp"
+  },
+  "src/assets/images/a4-3.webp": {
+    "file": "assets/a4-3-CFRyYOT_.webp",
+    "src": "src/assets/images/a4-3.webp"
+  },
+  "src/assets/images/a4-4.webp": {
+    "file": "assets/a4-4-Fwl9u5Xz.webp",
+    "src": "src/assets/images/a4-4.webp"
+  },
+  "src/assets/images/a5-1.webp": {
+    "file": "assets/a5-1-CHqGuYjz.webp",
+    "src": "src/assets/images/a5-1.webp"
+  },
+  "src/assets/images/a5-2.webp": {
+    "file": "assets/a5-2-Bvq-KGDU.webp",
+    "src": "src/assets/images/a5-2.webp"
+  },
+  "src/assets/images/a5-3.webp": {
+    "file": "assets/a5-3-BeiCLkUD.webp",
+    "src": "src/assets/images/a5-3.webp"
+  },
+  "src/assets/images/a5-4.webp": {
+    "file": "assets/a5-4-BiJmBJVd.webp",
+    "src": "src/assets/images/a5-4.webp"
+  },
+  "src/assets/images/a6-1.webp": {
+    "file": "assets/a6-1-FeBUPbGv.webp",
+    "src": "src/assets/images/a6-1.webp"
+  },
+  "src/assets/images/a6-2.webp": {
+    "file": "assets/a6-2-Wp4wYDPM.webp",
+    "src": "src/assets/images/a6-2.webp"
+  },
+  "src/assets/images/a6-3.webp": {
+    "file": "assets/a6-3-DhF3zOEu.webp",
+    "src": "src/assets/images/a6-3.webp"
+  },
+  "src/assets/images/a6-4.webp": {
+    "file": "assets/a6-4-CAcaQTR7.webp",
+    "src": "src/assets/images/a6-4.webp"
+  },
+  "src/assets/images/a7-1.webp": {
+    "file": "assets/a7-1-DblUr2XM.webp",
+    "src": "src/assets/images/a7-1.webp"
+  },
+  "src/assets/images/a7-2.webp": {
+    "file": "assets/a7-2-DS26GqNw.webp",
+    "src": "src/assets/images/a7-2.webp"
+  },
+  "src/assets/images/a7-3.webp": {
+    "file": "assets/a7-3-DFjtXNET.webp",
+    "src": "src/assets/images/a7-3.webp"
+  },
+  "src/assets/images/a7-4.webp": {
+    "file": "assets/a7-4-DofqXBsC.webp",
+    "src": "src/assets/images/a7-4.webp"
+  },
+  "src/assets/images/a8-1.webp": {
+    "file": "assets/a8-1-CMzfCTiD.webp",
+    "src": "src/assets/images/a8-1.webp"
+  },
+  "src/assets/images/a8-2.webp": {
+    "file": "assets/a8-2-DUXj-9Ft.webp",
+    "src": "src/assets/images/a8-2.webp"
+  },
+  "src/assets/images/a8-3.webp": {
+    "file": "assets/a8-3-CmtqsUki.webp",
+    "src": "src/assets/images/a8-3.webp"
+  },
+  "src/assets/images/a8-4.webp": {
+    "file": "assets/a8-4-REtcM0Ot.webp",
+    "src": "src/assets/images/a8-4.webp"
+  },
+  "src/assets/images/a9-1.webp": {
+    "file": "assets/a9-1-BVifZ4Hs.webp",
+    "src": "src/assets/images/a9-1.webp"
+  },
+  "src/assets/images/a9-2.webp": {
+    "file": "assets/a9-2-jkGWzMEF.webp",
+    "src": "src/assets/images/a9-2.webp"
+  },
+  "src/assets/images/a9-3.webp": {
+    "file": "assets/a9-3-B7JkdM7R.webp",
+    "src": "src/assets/images/a9-3.webp"
+  },
+  "src/assets/images/a9-4.webp": {
+    "file": "assets/a9-4-BBqKAYSz.webp",
+    "src": "src/assets/images/a9-4.webp"
+  },
+  "src/assets/images/company-address-map.webp": {
+    "file": "assets/company-address-map-BqPCDykR.webp",
+    "src": "src/assets/images/company-address-map.webp"
+  },
+  "src/assets/images/e1.webp": {
+    "file": "assets/e1-Bf-y9ean.webp",
+    "src": "src/assets/images/e1.webp"
+  },
+  "src/assets/images/e10-1.webp": {
+    "file": "assets/e10-1-CfO3K4sM.webp",
+    "src": "src/assets/images/e10-1.webp"
+  },
+  "src/assets/images/e10-2.webp": {
+    "file": "assets/e10-2-CD47jULw.webp",
+    "src": "src/assets/images/e10-2.webp"
+  },
+  "src/assets/images/e11-1.webp": {
+    "file": "assets/e11-1-YS9NLdY2.webp",
+    "src": "src/assets/images/e11-1.webp"
+  },
+  "src/assets/images/e11-2.webp": {
+    "file": "assets/e11-2-ob7odWrF.webp",
+    "src": "src/assets/images/e11-2.webp"
+  },
+  "src/assets/images/e12-1.webp": {
+    "file": "assets/e12-1-DZzFVt0t.webp",
+    "src": "src/assets/images/e12-1.webp"
+  },
+  "src/assets/images/e12-2.webp": {
+    "file": "assets/e12-2-5bZo3ybk.webp",
+    "src": "src/assets/images/e12-2.webp"
+  },
+  "src/assets/images/e13-jpeg2000-faq.webp": {
+    "file": "assets/e13-jpeg2000-faq-BydmxNP9.webp",
+    "src": "src/assets/images/e13-jpeg2000-faq.webp"
+  },
+  "src/assets/images/e2.webp": {
+    "file": "assets/e2-C4s42sPH.webp",
+    "src": "src/assets/images/e2.webp"
+  },
+  "src/assets/images/e3-1.webp": {
+    "file": "assets/e3-1-t4E9dX7J.webp",
+    "src": "src/assets/images/e3-1.webp"
+  },
+  "src/assets/images/e3-2.webp": {
+    "file": "assets/e3-2-DbN14xEt.webp",
+    "src": "src/assets/images/e3-2.webp"
+  },
+  "src/assets/images/e4-1.webp": {
+    "file": "assets/e4-1-CQq5Jzvz.webp",
+    "src": "src/assets/images/e4-1.webp"
+  },
+  "src/assets/images/e4-2.webp": {
+    "file": "assets/e4-2-C40CEplp.webp",
+    "src": "src/assets/images/e4-2.webp"
+  },
+  "src/assets/images/e5-1.webp": {
+    "file": "assets/e5-1-CKwUVwIi.webp",
+    "src": "src/assets/images/e5-1.webp"
+  },
+  "src/assets/images/e5-2.webp": {
+    "file": "assets/e5-2-E1Iw5FgY.webp",
+    "src": "src/assets/images/e5-2.webp"
+  },
+  "src/assets/images/e6-1.webp": {
+    "file": "assets/e6-1-BpMdPo72.webp",
+    "src": "src/assets/images/e6-1.webp"
+  },
+  "src/assets/images/e6-2.webp": {
+    "file": "assets/e6-2-ByKuw8Ho.webp",
+    "src": "src/assets/images/e6-2.webp"
+  },
+  "src/assets/images/e7-1.webp": {
+    "file": "assets/e7-1-DErZjUKJ.webp",
+    "src": "src/assets/images/e7-1.webp"
+  },
+  "src/assets/images/e7-2.webp": {
+    "file": "assets/e7-2-D4RAHfA4.webp",
+    "src": "src/assets/images/e7-2.webp"
+  },
+  "src/assets/images/e8-1.webp": {
+    "file": "assets/e8-1-CANbO8Ko.webp",
+    "src": "src/assets/images/e8-1.webp"
+  },
+  "src/assets/images/e8-2.webp": {
+    "file": "assets/e8-2-D66vb_Ue.webp",
+    "src": "src/assets/images/e8-2.webp"
+  },
+  "src/assets/images/e9-1.webp": {
+    "file": "assets/e9-1-B-e_W8kk.webp",
+    "src": "src/assets/images/e9-1.webp"
+  },
+  "src/assets/images/e9-2.webp": {
+    "file": "assets/e9-2-Bg7RDHGq.webp",
+    "src": "src/assets/images/e9-2.webp"
+  },
+  "src/assets/images/gen/a1-3.640.webp": {
+    "file": "assets/a1-3.640-DbmnhjJZ.webp",
+    "src": "src/assets/images/gen/a1-3.640.webp"
+  },
+  "src/assets/images/gen/a1-4.640.webp": {
+    "file": "assets/a1-4.640-DsTnZLLH.webp",
+    "src": "src/assets/images/gen/a1-4.640.webp"
+  },
+  "src/assets/images/gen/a10-1.640.webp": {
+    "file": "assets/a10-1.640-D0SWUNRq.webp",
+    "src": "src/assets/images/gen/a10-1.640.webp"
+  },
+  "src/assets/images/gen/a10-2.640.webp": {
+    "file": "assets/a10-2.640-B1jXnm7C.webp",
+    "src": "src/assets/images/gen/a10-2.640.webp"
+  },
+  "src/assets/images/gen/a10-3.640.webp": {
+    "file": "assets/a10-3.640-DVM0Xf4M.webp",
+    "src": "src/assets/images/gen/a10-3.640.webp"
+  },
+  "src/assets/images/gen/a10-4.640.webp": {
+    "file": "assets/a10-4.640-37_xRrRh.webp",
+    "src": "src/assets/images/gen/a10-4.640.webp"
+  },
+  "src/assets/images/gen/a10-5.640.webp": {
+    "file": "assets/a10-5.640-eQFPlslj.webp",
+    "src": "src/assets/images/gen/a10-5.640.webp"
+  },
+  "src/assets/images/gen/a11-1.640.webp": {
+    "file": "assets/a11-1.640-B3oIEyAQ.webp",
+    "src": "src/assets/images/gen/a11-1.640.webp"
+  },
+  "src/assets/images/gen/a11-2.640.webp": {
+    "file": "assets/a11-2.640-CR2WUF-w.webp",
+    "src": "src/assets/images/gen/a11-2.640.webp"
+  },
+  "src/assets/images/gen/a11-3.640.webp": {
+    "file": "assets/a11-3.640-DS5CoetQ.webp",
+    "src": "src/assets/images/gen/a11-3.640.webp"
+  },
+  "src/assets/images/gen/a11-4.640.webp": {
+    "file": "assets/a11-4.640-F-ghIEGg.webp",
+    "src": "src/assets/images/gen/a11-4.640.webp"
+  },
+  "src/assets/images/gen/a12-1.640.webp": {
+    "file": "assets/a12-1.640-D1UqmSot.webp",
+    "src": "src/assets/images/gen/a12-1.640.webp"
+  },
+  "src/assets/images/gen/a12-2.640.webp": {
+    "file": "assets/a12-2.640-Dfm7uw21.webp",
+    "src": "src/assets/images/gen/a12-2.640.webp"
+  },
+  "src/assets/images/gen/a18-1.640.webp": {
+    "file": "assets/a18-1.640-Xzco29vr.webp",
+    "src": "src/assets/images/gen/a18-1.640.webp"
+  },
+  "src/assets/images/gen/a18-2.640.webp": {
+    "file": "assets/a18-2.640-dFZ_BB8l.webp",
+    "src": "src/assets/images/gen/a18-2.640.webp"
+  },
+  "src/assets/images/gen/a19-2.640.webp": {
+    "file": "assets/a19-2.640-DQabIjIM.webp",
+    "src": "src/assets/images/gen/a19-2.640.webp"
+  },
+  "src/assets/images/gen/a19-3.640.webp": {
+    "file": "assets/a19-3.640-DmSE5cVK.webp",
+    "src": "src/assets/images/gen/a19-3.640.webp"
+  },
+  "src/assets/images/gen/a2-1.640.webp": {
+    "file": "assets/a2-1.640-Bntr-098.webp",
+    "src": "src/assets/images/gen/a2-1.640.webp"
+  },
+  "src/assets/images/gen/a2-3.640.webp": {
+    "file": "assets/a2-3.640-DF3iOM2L.webp",
+    "src": "src/assets/images/gen/a2-3.640.webp"
+  },
+  "src/assets/images/gen/a20-1.640.webp": {
+    "file": "assets/a20-1.640-BAqnRCfB.webp",
+    "src": "src/assets/images/gen/a20-1.640.webp"
+  },
+  "src/assets/images/gen/a20-2.640.webp": {
+    "file": "assets/a20-2.640-C2ICmXXA.webp",
+    "src": "src/assets/images/gen/a20-2.640.webp"
+  },
+  "src/assets/images/gen/a20-3.640.webp": {
+    "file": "assets/a20-3.640-vvYJKN4Z.webp",
+    "src": "src/assets/images/gen/a20-3.640.webp"
+  },
+  "src/assets/images/gen/a20-4.640.webp": {
+    "file": "assets/a20-4.640-BTK8kT_5.webp",
+    "src": "src/assets/images/gen/a20-4.640.webp"
+  },
+  "src/assets/images/gen/a3-1.640.webp": {
+    "file": "assets/a3-1.640-D2fZVwzj.webp",
+    "src": "src/assets/images/gen/a3-1.640.webp"
+  },
+  "src/assets/images/gen/a3-2.640.webp": {
+    "file": "assets/a3-2.640-BFFVpeMS.webp",
+    "src": "src/assets/images/gen/a3-2.640.webp"
+  },
+  "src/assets/images/gen/a3-3.640.webp": {
+    "file": "assets/a3-3.640-gQP08TzG.webp",
+    "src": "src/assets/images/gen/a3-3.640.webp"
+  },
+  "src/assets/images/gen/a3-4.640.webp": {
+    "file": "assets/a3-4.640-Cbab2sUN.webp",
+    "src": "src/assets/images/gen/a3-4.640.webp"
+  },
+  "src/assets/images/gen/a4-1.640.webp": {
+    "file": "assets/a4-1.640-7fDEPa4G.webp",
+    "src": "src/assets/images/gen/a4-1.640.webp"
+  },
+  "src/assets/images/gen/a4-2.640.webp": {
+    "file": "assets/a4-2.640-V6rVyjw7.webp",
+    "src": "src/assets/images/gen/a4-2.640.webp"
+  },
+  "src/assets/images/gen/a4-3.640.webp": {
+    "file": "assets/a4-3.640-CmJMjxTV.webp",
+    "src": "src/assets/images/gen/a4-3.640.webp"
+  },
+  "src/assets/images/gen/a4-4.640.webp": {
+    "file": "assets/a4-4.640-fyfNLkYf.webp",
+    "src": "src/assets/images/gen/a4-4.640.webp"
+  },
+  "src/assets/images/gen/a5-1.640.webp": {
+    "file": "assets/a5-1.640-ClJKbTkc.webp",
+    "src": "src/assets/images/gen/a5-1.640.webp"
+  },
+  "src/assets/images/gen/a5-2.640.webp": {
+    "file": "assets/a5-2.640-Cxe_gEaq.webp",
+    "src": "src/assets/images/gen/a5-2.640.webp"
+  },
+  "src/assets/images/gen/a6-1.640.webp": {
+    "file": "assets/a6-1.640-DChDuouR.webp",
+    "src": "src/assets/images/gen/a6-1.640.webp"
+  },
+  "src/assets/images/gen/a6-2.640.webp": {
+    "file": "assets/a6-2.640-By4y26vz.webp",
+    "src": "src/assets/images/gen/a6-2.640.webp"
+  },
+  "src/assets/images/gen/a6-3.640.webp": {
+    "file": "assets/a6-3.640-C3Z9dGXo.webp",
+    "src": "src/assets/images/gen/a6-3.640.webp"
+  },
+  "src/assets/images/gen/a6-4.640.webp": {
+    "file": "assets/a6-4.640-Ek-LHO0F.webp",
+    "src": "src/assets/images/gen/a6-4.640.webp"
+  },
+  "src/assets/images/gen/a7-1.640.webp": {
+    "file": "assets/a7-1.640-JF-VtaFP.webp",
+    "src": "src/assets/images/gen/a7-1.640.webp"
+  },
+  "src/assets/images/gen/a7-2.640.webp": {
+    "file": "assets/a7-2.640-BqR99Qck.webp",
+    "src": "src/assets/images/gen/a7-2.640.webp"
+  },
+  "src/assets/images/gen/a7-3.640.webp": {
+    "file": "assets/a7-3.640-BfGX_FH5.webp",
+    "src": "src/assets/images/gen/a7-3.640.webp"
+  },
+  "src/assets/images/gen/a7-4.640.webp": {
+    "file": "assets/a7-4.640-D3DIcn8T.webp",
+    "src": "src/assets/images/gen/a7-4.640.webp"
+  },
+  "src/assets/images/gen/a8-2.640.webp": {
+    "file": "assets/a8-2.640-CqlCJkTj.webp",
+    "src": "src/assets/images/gen/a8-2.640.webp"
+  },
+  "src/assets/images/gen/a8-3.640.webp": {
+    "file": "assets/a8-3.640-CDcdFQXp.webp",
+    "src": "src/assets/images/gen/a8-3.640.webp"
+  },
+  "src/assets/images/gen/a9-1.640.webp": {
+    "file": "assets/a9-1.640-BT46gG6E.webp",
+    "src": "src/assets/images/gen/a9-1.640.webp"
+  },
+  "src/assets/images/gen/a9-3.640.webp": {
+    "file": "assets/a9-3.640-BOny1TvD.webp",
+    "src": "src/assets/images/gen/a9-3.640.webp"
+  },
+  "src/assets/images/gen/a9-4.640.webp": {
+    "file": "assets/a9-4.640-DHCR-b4-.webp",
+    "src": "src/assets/images/gen/a9-4.640.webp"
+  },
+  "src/assets/images/gen/company-address-map.640.webp": {
+    "file": "assets/company-address-map.640-BNgokGrt.webp",
+    "src": "src/assets/images/gen/company-address-map.640.webp"
+  },
+  "src/assets/images/gen/e1.640.webp": {
+    "file": "assets/e1.640-BIeuDM6G.webp",
+    "src": "src/assets/images/gen/e1.640.webp"
+  },
+  "src/assets/images/gen/e10-1.640.webp": {
+    "file": "assets/e10-1.640-Wp-RAgd1.webp",
+    "src": "src/assets/images/gen/e10-1.640.webp"
+  },
+  "src/assets/images/gen/e10-2.640.webp": {
+    "file": "assets/e10-2.640-atsvrkAC.webp",
+    "src": "src/assets/images/gen/e10-2.640.webp"
+  },
+  "src/assets/images/gen/e11-1.640.webp": {
+    "file": "assets/e11-1.640-APaRSxLv.webp",
+    "src": "src/assets/images/gen/e11-1.640.webp"
+  },
+  "src/assets/images/gen/e11-2.640.webp": {
+    "file": "assets/e11-2.640-CQCZIk9f.webp",
+    "src": "src/assets/images/gen/e11-2.640.webp"
+  },
+  "src/assets/images/gen/e12-1.640.webp": {
+    "file": "assets/e12-1.640-CtPultjj.webp",
+    "src": "src/assets/images/gen/e12-1.640.webp"
+  },
+  "src/assets/images/gen/e12-2.640.webp": {
+    "file": "assets/e12-2.640-Syn45EuC.webp",
+    "src": "src/assets/images/gen/e12-2.640.webp"
+  },
+  "src/assets/images/gen/e2.640.webp": {
+    "file": "assets/e2.640-Cmdedq_H.webp",
+    "src": "src/assets/images/gen/e2.640.webp"
+  },
+  "src/assets/images/gen/e3-1.640.webp": {
+    "file": "assets/e3-1.640-aYL_srob.webp",
+    "src": "src/assets/images/gen/e3-1.640.webp"
+  },
+  "src/assets/images/gen/e3-2.640.webp": {
+    "file": "assets/e3-2.640-BG0l-r81.webp",
+    "src": "src/assets/images/gen/e3-2.640.webp"
+  },
+  "src/assets/images/gen/e4-1.640.webp": {
+    "file": "assets/e4-1.640-Dz33tZnL.webp",
+    "src": "src/assets/images/gen/e4-1.640.webp"
+  },
+  "src/assets/images/gen/e4-2.640.webp": {
+    "file": "assets/e4-2.640-2duMVZKj.webp",
+    "src": "src/assets/images/gen/e4-2.640.webp"
+  },
+  "src/assets/images/gen/e5-1.640.webp": {
+    "file": "assets/e5-1.640-SUrEineN.webp",
+    "src": "src/assets/images/gen/e5-1.640.webp"
+  },
+  "src/assets/images/gen/e5-2.640.webp": {
+    "file": "assets/e5-2.640-QySGJNDd.webp",
+    "src": "src/assets/images/gen/e5-2.640.webp"
+  },
+  "src/assets/images/gen/e6-1.640.webp": {
+    "file": "assets/e6-1.640-lRKkq3up.webp",
+    "src": "src/assets/images/gen/e6-1.640.webp"
+  },
+  "src/assets/images/gen/e6-2.640.webp": {
+    "file": "assets/e6-2.640-DvTdCWwo.webp",
+    "src": "src/assets/images/gen/e6-2.640.webp"
+  },
+  "src/assets/images/gen/e7-1.640.webp": {
+    "file": "assets/e7-1.640-BCr8dA9k.webp",
+    "src": "src/assets/images/gen/e7-1.640.webp"
+  },
+  "src/assets/images/gen/e8-2.640.webp": {
+    "file": "assets/e8-2.640-CGPkH-vS.webp",
+    "src": "src/assets/images/gen/e8-2.640.webp"
+  },
+  "src/assets/images/gen/e9-1.640.webp": {
+    "file": "assets/e9-1.640-DxLsDBY7.webp",
+    "src": "src/assets/images/gen/e9-1.640.webp"
+  },
+  "src/assets/images/gen/e9-2.640.webp": {
+    "file": "assets/e9-2.640-DsjiYF6E.webp",
+    "src": "src/assets/images/gen/e9-2.640.webp"
+  },
+  "src/assets/images/gen/h1-1.640.webp": {
+    "file": "assets/h1-1.640-CU6TnA42.webp",
+    "src": "src/assets/images/gen/h1-1.640.webp"
+  },
+  "src/assets/images/gen/h1-2.640.webp": {
+    "file": "assets/h1-2.640-BiBMFTC8.webp",
+    "src": "src/assets/images/gen/h1-2.640.webp"
+  },
+  "src/assets/images/gen/hd-rmp1w.640.webp": {
+    "file": "assets/hd-rmp1w.640-DzVKnSDw.webp",
+    "src": "src/assets/images/gen/hd-rmp1w.640.webp"
+  },
+  "src/assets/images/gen/hd-vmm0412.640.webp": {
+    "file": "assets/hd-vmm0412.640-C6lYgiM6.webp",
+    "src": "src/assets/images/gen/hd-vmm0412.640.webp"
+  },
+  "src/assets/images/gen/logo-aispeech.640.webp": {
+    "file": "assets/logo-aispeech.640-Day6Qa4s.webp",
+    "src": "src/assets/images/gen/logo-aispeech.640.webp"
+  },
+  "src/assets/images/gen/logo-hravc.640.webp": {
+    "file": "assets/logo-hravc.640-D2nc9JAj.webp",
+    "src": "src/assets/images/gen/logo-hravc.640.webp"
+  },
+  "src/assets/images/gen/w1-1.640.webp": {
+    "file": "assets/w1-1.640-Cyoin9u8.webp",
+    "src": "src/assets/images/gen/w1-1.640.webp"
+  },
+  "src/assets/images/gen/w1-3.640.webp": {
+    "file": "assets/w1-3.640-BDIfccjr.webp",
+    "src": "src/assets/images/gen/w1-3.640.webp"
+  },
+  "src/assets/images/gen/w2-1.640.webp": {
+    "file": "assets/w2-1.640-DR5S_ohK.webp",
+    "src": "src/assets/images/gen/w2-1.640.webp"
+  },
+  "src/assets/images/gen/w2-3.640.webp": {
+    "file": "assets/w2-3.640-Dr1W8HVp.webp",
+    "src": "src/assets/images/gen/w2-3.640.webp"
+  },
+  "src/assets/images/gen/w3-1.640.webp": {
+    "file": "assets/w3-1.640-eU88C3r1.webp",
+    "src": "src/assets/images/gen/w3-1.640.webp"
+  },
+  "src/assets/images/gen/w3-3.640.webp": {
+    "file": "assets/w3-3.640-DEJUTbpG.webp",
+    "src": "src/assets/images/gen/w3-3.640.webp"
+  },
+  "src/assets/images/h1-1.webp": {
+    "file": "assets/h1-1-Dzi3kLyK.webp",
+    "src": "src/assets/images/h1-1.webp"
+  },
+  "src/assets/images/h1-2.webp": {
+    "file": "assets/h1-2-4GmVOH4s.webp",
+    "src": "src/assets/images/h1-2.webp"
+  },
+  "src/assets/images/hd-rmp1w.webp": {
+    "file": "assets/hd-rmp1w-CX_OS045.webp",
+    "src": "src/assets/images/hd-rmp1w.webp"
+  },
+  "src/assets/images/hd-vmm0412.webp": {
+    "file": "assets/hd-vmm0412-BkPrW2SS.webp",
+    "src": "src/assets/images/hd-vmm0412.webp"
+  },
+  "src/assets/images/logo-aispeech.webp": {
+    "file": "assets/logo-aispeech-B8eWMcZx.webp",
+    "src": "src/assets/images/logo-aispeech.webp"
+  },
+  "src/assets/images/logo-hravc.webp": {
+    "file": "assets/logo-hravc-DqvgDFm0.webp",
+    "src": "src/assets/images/logo-hravc.webp"
+  },
+  "src/assets/images/logo-wanshi.webp": {
+    "file": "assets/logo-wanshi-kauP_2BV.webp",
+    "src": "src/assets/images/logo-wanshi.webp"
+  },
+  "src/assets/images/qrcode.jpg": {
+    "file": "assets/qrcode-XOgRVnLD.jpg",
+    "src": "src/assets/images/qrcode.jpg"
+  },
+  "src/assets/images/w1-1.webp": {
+    "file": "assets/w1-1-D09_ti0g.webp",
+    "src": "src/assets/images/w1-1.webp"
+  },
+  "src/assets/images/w1-2.webp": {
+    "file": "assets/w1-2-CZ1Hic_L.webp",
+    "src": "src/assets/images/w1-2.webp"
+  },
+  "src/assets/images/w1-3.webp": {
+    "file": "assets/w1-3-CxN5WHVG.webp",
+    "src": "src/assets/images/w1-3.webp"
+  },
+  "src/assets/images/w2-1.webp": {
+    "file": "assets/w2-1-D35BymT5.webp",
+    "src": "src/assets/images/w2-1.webp"
+  },
+  "src/assets/images/w2-2.webp": {
+    "file": "assets/w2-2-kSV5K1TG.webp",
+    "src": "src/assets/images/w2-2.webp"
+  },
+  "src/assets/images/w2-3.webp": {
+    "file": "assets/w2-3-BRBT7IW3.webp",
+    "src": "src/assets/images/w2-3.webp"
+  },
+  "src/assets/images/w3-1.webp": {
+    "file": "assets/w3-1-CtQR_VuI.webp",
+    "src": "src/assets/images/w3-1.webp"
+  },
+  "src/assets/images/w3-2.webp": {
+    "file": "assets/w3-2-Bbb3Omaa.webp",
+    "src": "src/assets/images/w3-2.webp"
+  },
+  "src/assets/images/w3-3.webp": {
+    "file": "assets/w3-3-CEmEFnMV.webp",
+    "src": "src/assets/images/w3-3.webp"
+  },
+  "src/assets/pdf/B100_DM0403.pdf": {
+    "file": "assets/B100_DM0403-6gZf4Hjp.pdf",
+    "src": "src/assets/pdf/B100_DM0403.pdf"
+  },
+  "src/assets/pdf/MC04.pdf": {
+    "file": "assets/MC04-DPGQKDpe.pdf",
+    "src": "src/assets/pdf/MC04.pdf"
+  },
+  "src/assets/pdf/byom.pdf": {
+    "file": "assets/byom-Dk6sTI0Z.pdf",
+    "src": "src/assets/pdf/byom.pdf"
+  },
+  "src/assets/pdf/c40t.pdf": {
+    "file": "assets/c40t-CUyNR_4D.pdf",
+    "src": "src/assets/pdf/c40t.pdf"
+  },
+  "src/assets/pdf/c60.pdf": {
+    "file": "assets/c60-ycM__7_8.pdf",
+    "src": "src/assets/pdf/c60.pdf"
+  },
+  "src/assets/pdf/d1.pdf": {
+    "file": "assets/d1-OacNBzMa.pdf",
+    "src": "src/assets/pdf/d1.pdf"
+  },
+  "src/assets/pdf/dc20poe.pdf": {
+    "file": "assets/dc20poe-CRjwoa58.pdf",
+    "src": "src/assets/pdf/dc20poe.pdf"
+  },
+  "src/assets/pdf/m12.pdf": {
+    "file": "assets/m12-DBXgeP6m.pdf",
+    "src": "src/assets/pdf/m12.pdf"
+  },
+  "src/assets/pdf/ma600d.pdf": {
+    "file": "assets/ma600d-CcC0Ig9X.pdf",
+    "src": "src/assets/pdf/ma600d.pdf"
+  },
+  "src/assets/pdf/mc08.pdf": {
+    "file": "assets/mc08-CuGdlGZx.pdf",
+    "src": "src/assets/pdf/mc08.pdf"
+  },
+  "src/assets/pdf/mc10.pdf": {
+    "file": "assets/mc10-1tnXfgv6.pdf",
+    "src": "src/assets/pdf/mc10.pdf"
+  },
+  "src/assets/pdf/mcs06.pdf": {
+    "file": "assets/mcs06-CLpqq1OS.pdf",
+    "src": "src/assets/pdf/mcs06.pdf"
+  },
+  "src/assets/pdf/mk300.pdf": {
+    "file": "assets/mk300-DY_pEmEx.pdf",
+    "src": "src/assets/pdf/mk300.pdf"
+  },
+  "src/assets/pdf/mt100.pdf": {
+    "file": "assets/mt100-B2Qd8L2P.pdf",
+    "src": "src/assets/pdf/mt100.pdf"
+  },
+  "src/assets/pdf/mt200.pdf": {
+    "file": "assets/mt200-DQ3oduq8.pdf",
+    "src": "src/assets/pdf/mt200.pdf"
+  },
+  "src/assets/videos/e1.mp4": {
+    "file": "assets/e1-BRihBq5Z.mp4",
+    "src": "src/assets/videos/e1.mp4"
+  },
+  "src/assets/videos/e2.mp4": {
+    "file": "assets/e2-C0oyFsEE.mp4",
+    "src": "src/assets/videos/e2.mp4"
+  },
+  "src/pages/ArticleDetailPage.tsx": {
+    "file": "assets/ArticleDetailPage-DzcYAMzA.js",
+    "name": "ArticleDetailPage",
+    "src": "src/pages/ArticleDetailPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-motion-CQ962ZbV.js",
+      "_Header-Bh0033q7.js",
+      "index.html",
+      "_articles-DGP1O8S8.js",
+      "_vendor-react-BsrHlMGs.js",
+      "_vendor-ui-CPRtFFM5.js"
+    ]
+  },
+  "src/pages/BrandProductPage.tsx": {
+    "file": "assets/BrandProductPage-CQFrk72-.js",
+    "name": "BrandProductPage",
+    "src": "src/pages/BrandProductPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-motion-CQ962ZbV.js",
+      "_Header-Bh0033q7.js",
+      "index.html",
+      "_vendor-react-BsrHlMGs.js",
+      "_vendor-ui-CPRtFFM5.js"
+    ]
+  },
+  "src/pages/CaseDetailPage.tsx": {
+    "file": "assets/CaseDetailPage-CF6O5zhS.js",
+    "name": "CaseDetailPage",
+    "src": "src/pages/CaseDetailPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-motion-CQ962ZbV.js",
+      "_vendor-react-BsrHlMGs.js",
+      "_Header-Bh0033q7.js",
+      "index.html",
+      "_vendor-ui-CPRtFFM5.js"
+    ]
+  },
+  "src/pages/CasesListPage.tsx": {
+    "file": "assets/CasesListPage-D6urEAyE.js",
+    "name": "CasesListPage",
+    "src": "src/pages/CasesListPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-motion-CQ962ZbV.js",
+      "_vendor-react-BsrHlMGs.js",
+      "_Header-Bh0033q7.js",
+      "index.html",
+      "_vendor-ui-CPRtFFM5.js"
+    ]
+  },
+  "src/pages/ContactPage.tsx": {
+    "file": "assets/ContactPage-D1IwHV7e.js",
+    "name": "ContactPage",
+    "src": "src/pages/ContactPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-motion-CQ962ZbV.js",
+      "_vendor-react-BsrHlMGs.js",
+      "index.html",
+      "_Header-Bh0033q7.js",
+      "_vendor-ui-CPRtFFM5.js"
+    ]
+  },
+  "src/pages/FaqPage.tsx": {
+    "file": "assets/FaqPage-CYrgente.js",
+    "name": "FaqPage",
+    "src": "src/pages/FaqPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-motion-CQ962ZbV.js",
+      "_vendor-react-BsrHlMGs.js",
+      "_Header-Bh0033q7.js",
+      "index.html",
+      "_vendor-ui-CPRtFFM5.js"
+    ]
+  },
+  "src/pages/InsightsListPage.tsx": {
+    "file": "assets/InsightsListPage-B3Y2xYbl.js",
+    "name": "InsightsListPage",
+    "src": "src/pages/InsightsListPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-motion-CQ962ZbV.js",
+      "_vendor-react-BsrHlMGs.js",
+      "_Header-Bh0033q7.js",
+      "index.html",
+      "_articles-DGP1O8S8.js",
+      "_tools-A9FLuXL0.js",
+      "_vendor-ui-CPRtFFM5.js"
+    ]
+  },
+  "src/pages/MailPage.tsx": {
+    "file": "assets/MailPage-B7IQa13q.js",
+    "name": "MailPage",
+    "src": "src/pages/MailPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-motion-CQ962ZbV.js",
+      "index.html",
+      "_vendor-react-BsrHlMGs.js",
+      "_vendor-ui-CPRtFFM5.js"
+    ]
+  },
+  "src/pages/ProductDetailPage.tsx": {
+    "file": "assets/ProductDetailPage-CfBQXInV.js",
+    "name": "ProductDetailPage",
+    "src": "src/pages/ProductDetailPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-motion-CQ962ZbV.js",
+      "_vendor-react-BsrHlMGs.js",
+      "_Header-Bh0033q7.js",
+      "index.html",
+      "_vendor-ui-CPRtFFM5.js"
+    ],
+    "assets": [
+      "assets/mc10-1tnXfgv6.pdf",
+      "assets/ma600d-CcC0Ig9X.pdf",
+      "assets/mcs06-CLpqq1OS.pdf",
+      "assets/c40t-CUyNR_4D.pdf",
+      "assets/mt100-B2Qd8L2P.pdf",
+      "assets/dc20poe-CRjwoa58.pdf",
+      "assets/mc08-CuGdlGZx.pdf",
+      "assets/m12-DBXgeP6m.pdf",
+      "assets/c60-ycM__7_8.pdf",
+      "assets/B100_DM0403-6gZf4Hjp.pdf",
+      "assets/MC04-DPGQKDpe.pdf",
+      "assets/mk300-DY_pEmEx.pdf",
+      "assets/d1-OacNBzMa.pdf",
+      "assets/byom-Dk6sTI0Z.pdf",
+      "assets/mt200-DQ3oduq8.pdf"
+    ]
+  },
+  "src/pages/ProductsListPage.tsx": {
+    "file": "assets/ProductsListPage-CBenW_u3.js",
+    "name": "ProductsListPage",
+    "src": "src/pages/ProductsListPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-motion-CQ962ZbV.js",
+      "_vendor-react-BsrHlMGs.js",
+      "_Header-Bh0033q7.js",
+      "index.html",
+      "_vendor-ui-CPRtFFM5.js"
+    ]
+  },
+  "src/pages/ToolPage.tsx": {
+    "file": "assets/ToolPage-Cp35CX_O.js",
+    "name": "ToolPage",
+    "src": "src/pages/ToolPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-motion-CQ962ZbV.js",
+      "_vendor-react-BsrHlMGs.js",
+      "_Header-Bh0033q7.js",
+      "index.html",
+      "_tools-A9FLuXL0.js",
+      "_vendor-ui-CPRtFFM5.js"
+    ]
+  }
+}

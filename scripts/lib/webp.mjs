@@ -9,8 +9,8 @@
  *   VP8L （无损）紧接签名的 4 字节里 14 位宽-1 / 14 位高-1
  *   VP8X （扩展）24 位画布宽-1 / 高-1
  *
- * 供 gen-image-variants.mjs / optimize-images.mjs / doctor.mjs 共用，
- * 避免三份副本各自漂移。
+ * 供 gen-image-variants.mjs / optimize-images.mjs 共用，
+ * 避免两份副本各自漂移。
  */
 export function webpSize(buf) {
   if (buf.length < 30) return null;

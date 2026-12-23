@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JPEG2000分布式系统工程部署与常见问题 - 恒迪视讯</title>
+  <meta name="description" content="JPEG2000 分布式 AV over IP 系统落地时最常被问到的五个问题：网络交换机的强制要求、现场没有 PoE 供电怎么办、接了光纤却不通怎么排查、控制器的 VIDEO LAN 要不要手动配 IP，以及第三方中控如何对接整套系统。" />
+  <link rel="canonical" href="https://www.techhdi.com/insights/jpeg2000-system-engineering-faq" />
+  <meta property="og:title" content="JPEG2000分布式系统工程部署与常见问题 - 恒迪视讯" />
+  <meta property="og:description" content="JPEG2000 分布式 AV over IP 系统落地时最常被问到的五个问题：网络交换机的强制要求、现场没有 PoE 供电怎么办、接了光纤却不通怎么排查、控制器的 VIDEO LAN 要不要手动配 IP，以及第三方中控如何对接整套系统。" />
+  <meta property="og:url" content="https://www.techhdi.com/insights/jpeg2000-system-engineering-faq" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:site_name" content="恒迪视讯" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="JPEG2000分布式系统工程部署与常见问题 - 恒迪视讯" />
+  <meta name="twitter:description" content="JPEG2000 分布式 AV over IP 系统落地时最常被问到的五个问题：网络交换机的强制要求、现场没有 PoE 供电怎么办、接了光纤却不通怎么排查、控制器的 VIDEO LAN 要不要手动配 IP，以及第三方中控如何对接整套系统。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" href="/hd-logo.webp" type="image/webp" />
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/fontawesome/css/fontawesome.min.css">
+  <link rel="stylesheet" href="/fontawesome/css/solid.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "JPEG2000分布式系统工程部署与常见问题",
+  "description": "JPEG2000 分布式 AV over IP 系统落地时最常被问到的五个问题：网络交换机的强制要求、现场没有 PoE 供电怎么办、接了光纤却不通怎么排查、控制器的 VIDEO LAN 要不要手动配 IP，以及第三方中控如何对接整套系统。",
+  "datePublished": "2026-12-22",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Organization",
+    "name": "杭州恒迪视讯技术有限公司"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "杭州恒迪视讯技术有限公司"
+  },
+  "mainEntityOfPage": "https://www.techhdi.com/insights/jpeg2000-system-engineering-faq"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://www.techhdi.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "见解",
+      "item": "https://www.techhdi.com/insights"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "JPEG2000分布式系统工程部署与常见问题",
+      "item": "https://www.techhdi.com/insights/jpeg2000-system-engineering-faq"
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DjmilgL9.css">
+  <!-- analytics:start -->
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?bf92043506d1a8aac015fcd3ba3d7968";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WD0HCYTRMT"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag("js", new Date());
+      gtag("config", "G-WD0HCYTRMT");
+    </script>
+    <!-- analytics:end -->
+</head>
+<body>
+  <noscript>
+    <h1>JPEG2000分布式系统工程部署与常见问题</h1>
+    <p>恒迪视讯 / 2026-12-22 / 约 4 分钟</p>
+    <p>JPEG2000 分布式 AV over IP 系统落地时最常被问到的五个问题：网络交换机的强制要求、现场没有 PoE 供电怎么办、接了光纤却不通怎么排查、控制器的 VIDEO LAN 要不要手动配 IP，以及第三方中控如何对接整套系统。</p>
+    <h2></h2>
+    <p>JPEG2000 分布式 AV over IP 系统的稳定运行，不只是选对编解码器，还取决于网络、供电与控制三件事是否配合到位。下面五个问题来自实际项目的部署与调试现场，覆盖交换机配置、供电方案、光纤切换及第三方中控对接要点。</p>
+    <h2>网络交换机有什么强制要求？</h2>
+    <p>必须使用支持千兆带宽、8KB 巨帧（Jumbo Frame）和 IGMP Snooping 的三层网管型交换机（同一 AV VLAN 内需开启一个 IGMP Querier 并关闭未知组播泛洪）。普通非网管办公交换机不可用。</p>
+    <h2>如果现场交换机不支持 PoE 供电怎么办？</h2>
+    <p>三款设备包装内均标配对应的直流电源适配器（NH-BJ12ARU-2T 与 NH-BJ12ARU-2R 配 DC 12V/2.5A，NG-CTL100A 配 DC 12V/1A 带锁电源），未接入 PoE 交换机时使用本地电源供电即可；接入 PoE 交换机时则无需外接电源。</p>
+    <h2>NH-BJ12ARU-2R 接了光纤但无法连线如何排查？</h2>
+    <p>设备出厂默认传输介质为铜口模式（CPP）。使用光纤布线时，需在前面板菜单的 Fiber/Copper 页面将其切换为光纤模式（FIB），确保设置与实际线缆一致。</p>
+    <h2>NG-CTL100A 的 VIDEO LAN 口需要手动配置 IP 吗？</h2>
+    <p>不需要。VIDEO LAN 口建议保持出厂自动管理模式（默认 169.254.8.100），由控制器自动为编解码节点分配地址；日常集成仅需按现场网段配置 CONTROL LAN 口（默认 192.168.6.100 / http://controller.local）即可。</p>
+    <h2>第三方中控系统如何对接整套系统？</h2>
+    <p>第三方中控（如 Crestron、Extron、AMX、Q-SYS、Biamp Tesira、Control4、Home Assistant 等）只需通过 TCP 23（Telnet）连接 NG-CTL100A 的 CONTROL LAN IP，即可按编解码编号统一调度全网切换、开关画、静音、冻结及拼接墙场景；单机模式亦支持直连节点 80 端口控制。</p>
+    <p>如需更多交流请联系：guo@techhdi.com | 18814845538</p>
+  </noscript>
+  <div id="root"></div>
+  <script type="module" crossorigin src="/assets/index-C_vJbC9C.js"></script>
+</body>
+</html>

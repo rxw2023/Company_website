@@ -4,7 +4,7 @@
  * 安全设计（重要）：浏览器端**不持有**任何 API Key。
  * 请求打到本站同源的 /api-ai/，由服务端补上 Authorization 头：
  *   - 开发环境：vite.config.ts 的 dev proxy 注入（读取 .env.local 的 SILICONFLOW_API_KEY）
- *   - 生产环境：nginx 反代注入（见 DEPLOYMENT_GUIDE.md）
+ *   - 生产环境：nginx 反代注入（见 docs/DEPLOYMENT.md）
  * 因此密钥永远不会出现在打包产物里。请勿改回 VITE_ 前缀的变量。
  *
  * 知识库：system prompt 由 src/data/products.json 单一事实源生成，

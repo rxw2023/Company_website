@@ -1,0 +1,864 @@
+[
+  {
+    "id": "imu42",
+    "brand": "hengdi",
+    "brandName": "HRAVC",
+    "model": "iMU42",
+    "name": "HRAVC iMU42 18Gbps 会议切换器",
+    "cardName": "iMU42 18Gbps 会议切换器",
+    "tagline": "HDMI / USB-C 4K 视频切换 · UVC 免驱采集 · 4 路 USB 外设共享 · 音频加嵌 / 解嵌 · 集中控制",
+    "seoDescription": "HRAVC iMU42 18Gbps 会议切换器：4K60 4:4:4 全信号链处理，2 路全功能 USB-C + 2 路 HDMI 输入、双路 HDMI 输出，集成 UVC 免驱采集、4 路 USB 外设共享与平衡音频加嵌 / 解嵌，支持 Web / TCP / RS232 / GPIO 等 6 种控制方式，全金属机身 26mm 薄型设计，适用于企业会议室与教学场景。",
+    "category": "控制·投屏",
+    "heroImage": "h1-1",
+    "gallery": [
+      "h1-1",
+      "h1-2"
+    ],
+    "chips": [
+      "4K@60 4:4:4 无压缩",
+      "18Gbps 全信号链",
+      "4 进 2 出 HDMI / USB-C",
+      "100W USB-C 快充",
+      "UVC 即插即用采集",
+      "6 种控制方式并存"
+    ],
+    "overview": "iMU42 是一款面向企业会议室与教学场景的 4K60 会议切换器。整机采用 18Gbps 全信号链处理，提供 4 路 HDMI / USB-C 信号输入与 2 路 HDMI 输出，并集成 UVC 视频采集、4 路 USB 外设共享、平衡音频加嵌 / 解嵌与多种控制方式。集成工程师可用一台设备完成从信号接入、切换显示到软终端协作的完整链路搭建，显著简化机柜结构与调试工作量。",
+    "scenarios": [
+      "企业会议室双屏显示 · 软终端会议 · BYOD 投屏",
+      "培训教室 / 多功能厅多路信号投切 · 投影 + 大屏",
+      "高校讨论室分组讨论 · 多主机接入 · 集中管控",
+      "报告厅 / 调度中心 4K 主显 · 音频扩声 · 中控联动"
+    ],
+    "advantages": [
+      {
+        "title": "真 4K60 4:4:4，全链路 18Gbps",
+        "body": "594MHz 像素时钟完整承载 4K@60Hz 4:4:4 色度采样；HDMI 2.0 与 DP1.4a Alt Mode 信号全链路 18Gbps 处理，点对点无压缩传输，从输入端到显示端不发生降频、降色与压缩伪影。",
+        "value": "大屏文字、图表边缘锐利，远距离投影无可视频质劣化。"
+      },
+      {
+        "title": "一线接入，桌面极简",
+        "body": "全功能 USB-C 输入同时承载 4K60 视频、USB 3.2 数据与 PD 充电（单路 100W / 双路 50W）。笔记本、平板用户仅需一根 USB-C 线即可完成投屏、外设调用与充电，无需转接器与电源适配器。",
+        "value": "减少转接器与线材数量，降低一线运维与耗材成本。"
+      },
+      {
+        "title": "音视频协作一体化",
+        "body": "集成 UVC 采集（经 USB-C Service 输出）、4 路 USB 3.2 外设共享与凤凰插平衡音频加嵌 / 解嵌。会议终端可直接将切换画面作为摄像头源，音频随画面同步进出。",
+        "value": "免去额外采集卡与 USB HUB，单机支撑完整软终端会议链路。"
+      },
+      {
+        "title": "双路输出，显示灵活",
+        "body": "2 路 HDMI 4K60 输出，支持自动切换与手动切换，两路输出均支持 CEC。可同时驱动投影机与液晶大屏，或按「主显示 + 监看 / 备份」方式配置。",
+        "value": "适配双屏会议室、报告厅主备显等关键显示场景。"
+      },
+      {
+        "title": "控制开放，易于集成",
+        "body": "Web 网页、TCP/IP、RS232、GPIO、前面板按键、USB-C Service 六种控制方式并存；双网口支持接入现有中控与网络管理架构，状态可查询、动作可编程。",
+        "value": "与任意中控平台对接，纳入统一权限分级与运维体系。"
+      },
+      {
+        "title": "稳定紧凑，部署友好",
+        "body": "全金属机身，26mm 薄型设计，240 × 138mm 占地，整机 1kg；DC 24V / 7.5A 供电，典型功耗 20W（不含 USB-C 充电），散热与承重要求低。",
+        "value": "可桌面平放、屏后支架或桌底隐蔽安装，适应既有机房家具条件。"
+      }
+    ],
+    "frontPanel": {
+      "title": "前面板详解",
+      "image": "h1-1",
+      "items": [
+        {
+          "name": "电源与状态控制",
+          "desc": "PWR 电源开关、BLANK 一键黑屏；IN1–IN4 / OUT1 / OUT2 状态指示灯实时显示各路输入与输出状态，现场调试一目了然。"
+        },
+        {
+          "name": "IN1 / IN2 USB-C 输入",
+          "desc": "全功能 USB-C 输入：4K60 视频 + USB 3.2 数据 + PD 充电（单路 100W / 双路 50W），笔记本、平板一线接入、即插即投。"
+        },
+        {
+          "name": "IN3 HDMI 2.0 输入",
+          "desc": "4K@60 4:4:4 标准 HDMI 视频输入，兼容台式机、会议终端、高清播放盒等信号源；与 DATA 口配对构成完整 BYOD 通道。"
+        },
+        {
+          "name": "DATA USB-C 主机数据口",
+          "desc": "USB 3.2 主机数据上行口，与 HDMI 输入配合使用，为接入主机提供外设共享与数据通道，适配 USB-C 输出的台式机与一体机。"
+        },
+        {
+          "name": "IN4 HDMI 输入 + USB-A",
+          "desc": "第二路 HDMI 视频输入，并配 USB-A 主机数据口，适配仅提供 USB-A 接口的传统台式机，新旧终端混合接入无需转接。"
+        }
+      ],
+      "tip": "前面板 4 路输入中，IN1 / IN2 为全功能 USB-C（视频 + 数据 + 充电），IN3 / IN4 为 HDMI 视频输入并分别以 DATA（USB-C）/ USB-A 提供主机数据上行；面板按键支持输入切换与一键黑屏，调试阶段可直接在本机完成基础功能验证。"
+    },
+    "rearPanel": {
+      "title": "后面板详解",
+      "image": "h1-2",
+      "items": [
+        {
+          "name": "音频输入 / 输出",
+          "desc": "凤凰插平衡音频端子：麦克风等模拟音源输入，功放 / 有源音箱输出；支持随 HDMI 加嵌与独立解嵌，LPCM 2.0。"
+        },
+        {
+          "name": "HDMI OUT 1 / 2",
+          "desc": "双路 4K60 HDMI 输出，均支持 CEC；可接投影机、液晶大屏或二次信号分配器，支撑双屏与主备显示架构。"
+        },
+        {
+          "name": "USB DEVICE × 4",
+          "desc": "4 路 USB 3.2 外设接口（摄像头、全向麦克风、U 盘、键鼠），随输入源自动切换共享，即插即用免配置。"
+        },
+        {
+          "name": "RS232 + GPIO",
+          "desc": "串口（T / R）与 GPIO（IN / OUT）控制端子，对接中控系统、传感器与第三方联动设备，支持时序与场景编程。"
+        },
+        {
+          "name": "SERVICE + ETHERNET + 供电",
+          "desc": "USB-C Service：UVC 采集输出 / 调试指令；双网口：Web 网页与 TCP/IP 控制；DC 24V / 7.5A 电源输入。"
+        }
+      ],
+      "tip": "后面板按音频 → 视频输出 → USB 外设 → 控制 → 网络 → 供电分区排布，接线时建议分区捆扎并预留 100mm 走线余量；RS232 与 GPIO 共用凤凰端子区，接入中控时注意共地处理。"
+    },
+    "applications": [
+      {
+        "title": "企业标准会议室",
+        "body": "接入：笔记本 USB-C 一线完成 4K60 投屏、外设调用与 100W 充电；台式机经 HDMI + USB-C（DATA）接入。显示：双屏架构 —— HDMI OUT 1 驱动液晶大屏，OUT 2 驱动投影或辅助屏。协作：鹅颈麦 / 全向麦经平衡音频进出；USB 摄像头与全向麦克风经 USB DEVICE 共享；软终端经 SERVICE 获取 UVC 画面。"
+      },
+      {
+        "title": "高校讨论室 / 培训教室",
+        "body": "接入：多路 BYOD 混合接入（USB-C / HDMI），学生与教师终端即插即投，输入切换支持自动与手动。显示：投影 + 教学一体机双显，或分组讨论多屏同步。管控：管理员经 Web 网页 / TCP/IP 对多间教室集中管控；RS232 / GPIO 与教室中控、环境系统联动。"
+      }
+    ],
+    "specs": [
+      {
+        "name": "信号处理",
+        "value": "594MHz（18Gbps）全信号链；HDMI 2.0；DP1.4a Alt Mode；音频 LPCM 2.0"
+      },
+      {
+        "name": "视频能力",
+        "value": "4K@60Hz 4:4:4 无压缩传输；输入支持自动切换与手动切换"
+      },
+      {
+        "name": "输入口",
+        "value": "2 × USB-C（全功能：4K60 视频 + USB 3.2 数据 + PD 充电）；1 × HDMI（+ USB-C 主机数据口）；1 × HDMI（+ USB-A 主机数据口）；1 × 凤凰插平衡音频"
+      },
+      {
+        "name": "输出口",
+        "value": "2 × HDMI（4K60，均支持 CEC）；1 × 凤凰插平衡音频"
+      },
+      {
+        "name": "USB 设备",
+        "value": "4 × USB 3.2（USB DEVICE，随输入源切换共享）"
+      },
+      {
+        "name": "UVC 采集",
+        "value": "支持；经 USB-C Service 输出至控制电脑，标准 UVC 摄像头信号，免驱"
+      },
+      {
+        "name": "USB 充电",
+        "value": "USB-C 输入单路 100W 或双路 50W"
+      },
+      {
+        "name": "控制方式",
+        "value": "Web 网页 · TCP/IP · RS232 · GPIO · 前面板按键 · USB-C Service"
+      },
+      {
+        "name": "网络",
+        "value": "2 × RJ45（10/100/1000Base-T），USB-C 输入源可经本设备上网"
+      },
+      {
+        "name": "音频",
+        "value": "平衡音频加嵌 / 解嵌，凤凰插接口，LPCM 2.0"
+      },
+      {
+        "name": "电源 / 功耗",
+        "value": "DC 24V / 7.5A；整机 20W（不含 USB-C 充电）/ 120W（含 100W USB-C 充电）"
+      },
+      {
+        "name": "尺寸 / 重量",
+        "value": "240 × 138 × 26 mm（L × W × H）；1kg"
+      }
+    ],
+    "wiring": [
+      "安装方式：桌面平放、屏后支架或桌底隐蔽安装，建议保留 ≥50mm 散热空间。",
+      "HDMI 线材：4K60 18Gbps 场景请使用 HDMI 2.0 认证线缆；超过 5m 建议选用光纤 HDMI 线或信号延长器。",
+      "USB-C 线材：全功能线缆需支持 USB 3.2 数据与 100W E-Marker 供电，避免使用仅充电线。",
+      "音频接线：平衡音频使用屏蔽双绞线，与强电走线保持 ≥300mm 间距，做好共地。",
+      "控制接入：RS232 建议直连中控主机；双网口可划分控制 VLAN，与会议终端网络隔离。"
+    ],
+    "pdf": "/docs/imu42-brochure.pdf",
+    "pdfReady": true
+  },
+  {
+    "id": "nh-bj12aru-2t",
+    "brand": "wanshi",
+    "brandName": "VANCSYS",
+    "model": "NH-BJ12ARU-2T",
+    "name": "玩视智能 VANCSYS NH-BJ12ARU-2T 4K60 JPEG2000 光铜一体 AV over IP 编码器",
+    "cardName": "NH-BJ12ARU-2T 4K60 JPEG2000 光铜一体编码器",
+    "tagline": "标准千兆网视觉无损 4K60 编码 · 光铜双口合一 · USB 2.0 KVM · 继电器/GPIO 触点控制 · 可选 Dante AV-A",
+    "seoDescription": "玩视智能 VANCSYS NH-BJ12ARU-2T 是 4K60 4:4:4 JPEG2000 AV over IP 全功能编码器：HDMI 2.0b / HDCP 2.2 18Gbps 输入，标准 1G 千兆网视觉无损传输，光铜双口合一（RJ45 + SFP），带 HDMI 本地环出、USB 2.0 KVM、ARC/eARC 音频回传与 2 路继电器/GPIO，PoE 或 DC 12V 供电，最大功耗 8.52W。",
+    "category": "分布式 AV over IP",
+    "heroImage": "w1-1",
+    "heroAspect": "16/7",
+    "gallery": [
+      "w1-1",
+      "w1-2",
+      "w1-3"
+    ],
+    "chips": [
+      "4K@60 4:4:4 视觉无损",
+      "JPEG2000 · 标准 1G 千兆网",
+      "光铜双口合一",
+      "HDMI 本地环出",
+      "USB 2.0 KVM 透传",
+      "PoE 供电 · 8.52W"
+    ],
+    "overview": "NH-BJ12ARU-2T 是面向企业总部、高校报告厅、指挥控制中心及智慧法庭打造的全功能 4K60 4:4:4 JPEG2000 分布式编码器。黑色金属机身支持 PoE 或本地 12V 直流供电（最大功耗 8.52W），可将单路 18Gbps HDMI 2.0b 信号通过现有标准千兆网络稳定分发至任意数量的解码显示终端，并同时提供本地 HDMI 环出、音频回传与 KVM 透传。",
+    "scenarios": [
+      "企业总部 / 分公司会议室 · 跨楼层与跨楼宇分布式信号分发",
+      "高校报告厅 / 阶梯教室 · 多屏同步显示与 KVM 联动",
+      "指挥控制中心 / 智慧法庭 · 多信号源集中上屏与坐席调度",
+      "分布式矩阵与 9×9 拼接墙 · 点对点延长或组播分发"
+    ],
+    "advantages": [
+      {
+        "title": "标准千兆网跑 4K60 4:4:4",
+        "body": "采用 JPEG2000 编码，在标准 1G 千兆以太网上实现视觉无损 4K@60Hz 4:4:4 传输，HDMI 2.0b / HDCP 2.2、18Gbps 视频带宽，无需万兆主干或专用矩阵。",
+        "value": "复用现有千兆三层网管交换机，省去万兆升级与固定槽位矩阵的投入。"
+      },
+      {
+        "title": "光铜双口合一，一型覆盖短距与长距",
+        "body": "单机同时集成 RJ45 千兆铜口（CAT5e/6/6A/7 最远 100m）与 SFP 光纤插槽（按单机配置），室内短距与跨楼宇长距共用同一型号，不再外挂光电转换器。",
+        "value": "减少 SKU 备货与故障点，长距离布线一次到位。"
+      },
+      {
+        "title": "本地 HDMI 环出与全链路音频回传",
+        "body": "1 路 HDMI OUT 本地环出便于就地监看或级联；支持 ARC / eARC、S/PDIF 光纤与模拟音频回传，兼容 LPCM 7.1、Dolby Digital/TrueHD、DTS-HD 等格式；可选预装 Dante AV-A 授权，未授权默认支持 AES67。",
+        "value": "本地屏与远端大屏同步显示，音频无需二次布线。"
+      },
+      {
+        "title": "USB 2.0 KVM 与触点控制一体化",
+        "body": "1× USB 2.0 Host + 2× USB 2.0 Device，支持键鼠与摄像头透传；集成双向 RS-232、双向宽频 IR（20–60kHz）、CEC、2 路隔离继电器与 2 路 GPIO。",
+        "value": "一根网线同时承载音视频、KVM 与外设控制，简化桌插与机柜布线。"
+      },
+      {
+        "title": "PoE 或本地供电，安装更自由",
+        "body": "支持 PoE 受电（PD 模式）或 DC 12V/2.5A 适配器，最大功耗 8.52W；204 × 136 × 25.5mm 黑色金属机身，可桌面平放或挂耳上架。",
+        "value": "桌下或弱电井直接取 PoE，无需单独布设强电。"
+      }
+    ],
+    "frontPanel": {
+      "title": "前面板详解",
+      "image": "w1-2",
+      "aspect": "8/1",
+      "items": [
+        {
+          "name": "复位与状态指示",
+          "desc": "RESET 复位孔；POWER 电源、LINK 网络连接 LED，前端即可判断供电与组网状态。"
+        },
+        {
+          "name": "三位数码管与 CH SELECT",
+          "desc": "3 位 LED 数码管显示设备 ID / 通道号，CH SELECT 上下键用于通道选择与现场核对。"
+        },
+        {
+          "name": "USB 2.0 DEVICE ×2",
+          "desc": "2 路 USB 2.0 Type-A 设备口（编号 1、2），连接键盘、鼠标、U 盘等外设，随 KVM 通道透传。"
+        },
+        {
+          "name": "USB HOST",
+          "desc": "1 路 USB 2.0 Host 口接信号源主机（PC / 笔记本），实现键鼠与摄像头数据透传。"
+        },
+        {
+          "name": "ENC 标识",
+          "desc": "面板右上角 ENC 标识区分编码端，与解码端 2R 的 DEC 面板一眼可辨。"
+        }
+      ],
+      "tip": "编码器前面板朝外安装时，建议与解码器按机柜位置统一编号贴标；设备 ID 由 NG-CTL100A 统一分配，现场可用 CH SELECT 快速核对通道。"
+    },
+    "rearPanel": {
+      "title": "后面板详解",
+      "image": "w1-3",
+      "aspect": "8/1",
+      "items": [
+        {
+          "name": "电源与网络",
+          "desc": "DC 12V 电源口（配 12V/2.5A 适配器）与 LAN(PoE) 千兆网口，支持 PoE 受电；FIBER 为 SFP 光纤插槽，室内走铜缆、跨楼宇走光纤。"
+        },
+        {
+          "name": "视频输入与环出",
+          "desc": "HDMI IN（Type A）接 4K60 4:4:4 信号源；HDMI OUT 本地环出供就近监看或级联；SPDIF OUT 提供光纤音频输出。"
+        },
+        {
+          "name": "模拟音频",
+          "desc": "AUDIO IN / OUT 各为 L/R 立体声凤凰端子，支持模拟音频嵌入与解嵌，配合 ARC / eARC 满足会议扩声与回传需求。"
+        },
+        {
+          "name": "RS-232 与 IR",
+          "desc": "RS-232（TX / RX / GND）双向透传或本地控制；IR IN / IR OUT 为 3.5mm 双向宽频红外接口（20–60kHz）。"
+        },
+        {
+          "name": "继电器与数字 I/O",
+          "desc": "2 路隔离继电器（默认常开，最大 1A 30VDC）+ 2 路 GPIO（12V/5V 可配），用于灯光、电动幕、升降等外设联动。"
+        }
+      ],
+      "tip": "后面板按「电源 → 网络 → 视频 → 音频 → 控制」分区排布，接线时建议分区捆扎；HDMI 输入线 4K60 建议 ≤5m，超长或跨楼宇请走光纤链路。"
+    },
+    "applications": [
+      {
+        "title": "企业总部多会议室分布式分发",
+        "body": "编码器部署在各会议室或机房的信号源侧，HDMI 接会议终端、PC 或播放器；通过千兆三层网管交换机把画面分发至各楼层的 NH-BJ12ARU-2R 解码器。HDMI 本地环出供会议室大屏同步显示，NG-CTL100A 统一完成矩阵切换与 KVM 坐席调度。"
+      },
+      {
+        "title": "指挥中心 / 智慧法庭多源上屏",
+        "body": "多台 NH-BJ12ARU-2T 采集坐席主机、视频会议终端与摄像机画面，经组播送入解码器上拼接墙；USB KVM 坐席可跨屏调取信号源，继电器 / GPIO 联动灯光与音视频设备，RS-232 / IR 控制显示终端。"
+      }
+    ],
+    "specs": [
+      {
+        "name": "视频协议与带宽",
+        "value": "HDMI 2.0b / HDCP 2.2，18Gbps 视频带宽"
+      },
+      {
+        "name": "压缩标准与网络",
+        "value": "JPEG2000，标准 1G 千兆以太网"
+      },
+      {
+        "name": "最高分辨率",
+        "value": "4K@60Hz 4:4:4"
+      },
+      {
+        "name": "色深与色彩空间",
+        "value": "输入 8/10/12-bit，输出 8-bit；RGB 4:4:4、YCbCr 4:4:4 / 4:2:2 / 4:2:0"
+      },
+      {
+        "name": "HDMI 音频格式",
+        "value": "LPCM 2.0/5.1/7.1CH、Dolby Digital/Plus/EX、Dolby TrueHD、DTS、DTS-96/24、DTS-EX、DSD、DTS High Res、DTS-HD Master"
+      },
+      {
+        "name": "音频回传",
+        "value": "ARC / eARC / S/PDIF 光纤 / 模拟音频（C2C 数字或 A2A 模拟；A2A 仅单播）"
+      },
+      {
+        "name": "网络音频",
+        "value": "Dante AV-A（可选预装授权）；未授权默认支持 AES67"
+      },
+      {
+        "name": "传输介质与距离",
+        "value": "铜口（CAT5e/6/6A/7 最远 100m）或 SFP 光口（单机可选）"
+      },
+      {
+        "name": "建议 HDMI 线长",
+        "value": "4K60 ≤ 5m；4K30 ≤ 10m；1080p60 ≤ 15m"
+      },
+      {
+        "name": "拓扑与传输模式",
+        "value": "点对点、视频矩阵、最高 9×9 拼接墙；支持单播与组播"
+      },
+      {
+        "name": "供电与最大功耗",
+        "value": "PoE 受电（PD）或 DC 12V/2.5A（AC 100–240V 50/60Hz）；最大功耗 8.52W"
+      },
+      {
+        "name": "静电防护",
+        "value": "IEC 61000-4-2：±8kV 空气放电 / ±4kV 接触放电"
+      },
+      {
+        "name": "尺寸与材质",
+        "value": "204 × 136 × 25.5 mm，黑色金属机身"
+      }
+    ],
+    "wiring": [
+      "交换机要求：千兆三层网管型，开启 IGMP Snooping 与 8KB 巨帧（Jumbo Frame）；同一 AV VLAN 内配置 IGMP Querier 并关闭未知组播泛洪，普通非网管交换机不可用。",
+      "线材：CAT5e/6/6A/7 铜缆单段 ≤100m；4K60 信号 HDMI 线建议 ≤5m（4K30 ≤10m、1080p60 ≤15m），超长改用光纤链路。",
+      "供电：接入 PoE 交换机时无需外接电源；否则使用标配 DC 12V/2.5A 适配器（最大功耗 8.52W）。",
+      "光纤：跨楼宇或超过 100m 时选配 SFP 光纤模块，按现场距离选择单模 / 多模与波长，并与解码端成对配置。",
+      "调试：先由 NG-CTL100A 自动发现并分配 ID，再在 Web 界面拖拽配对；ID 建议与机柜贴标一致，方便后续运维。"
+    ],
+    "package": [
+      "NH-BJ12ARU-2T 编码器 ×1",
+      "DC 12V/2.5A 电源适配器 ×1",
+      "安装挂耳 ×2"
+    ],
+    "pdf": "/docs/nh-bj12aru-2t-manual.pdf",
+    "pdfReady": true
+  },
+  {
+    "id": "nh-bj12aru-2r",
+    "brand": "wanshi",
+    "brandName": "VANCSYS",
+    "model": "NH-BJ12ARU-2R",
+    "name": "玩视智能 VANCSYS NH-BJ12ARU-2R 4K60 JPEG2000 光铜一体 AV over IP 解码器",
+    "cardName": "NH-BJ12ARU-2R 4K60 JPEG2000 光铜一体解码器",
+    "tagline": "标准千兆网 4K60 4:4:4 解码 · 光铜双口合一 · 9×9 拼接墙 · USB KVM · PoE 供电",
+    "seoDescription": "玩视智能 VANCSYS NH-BJ12ARU-2R 是 4K60 4:4:4 JPEG2000 AV over IP 全功能解码器：与 2T 编码器配套，标准 1G 千兆网解码输出，光铜双口合一（RJ45 + 光纤），支持最高 9×9 拼接墙、USB 1.1/2.0 KVM、ARC/eARC 音频回传与触点控制，PoE 供电最大功耗 7.08W，机身净重 0.63kg。",
+    "category": "分布式 AV over IP",
+    "heroImage": "w2-1",
+    "heroAspect": "16/7",
+    "gallery": [
+      "w2-1",
+      "w2-2",
+      "w2-3"
+    ],
+    "chips": [
+      "4K@60 4:4:4 视觉无损",
+      "JPEG2000 · 标准 1G 千兆网",
+      "最高 9×9 拼接墙",
+      "光铜双口合一",
+      "USB KVM 透传",
+      "PoE 供电 · 7.08W"
+    ],
+    "overview": "NH-BJ12ARU-2R 是与 NH-BJ12ARU-2T 配套的全功能 4K60 4:4:4 JPEG2000 分布式解码器。单机同时集成 RJ45 千兆铜口与光纤插槽，满足室内短距与跨楼宇长距混合布线；支持 PoE 受电（最大功耗仅 7.08W）、最高 9×9 拼接墙、USB KVM 与触点控制。",
+    "scenarios": [
+      "显示终端 / 拼接墙侧解码上屏 · 点对点延长或组播分发",
+      "指挥中心 9×9 大屏拼接 · 边框补偿与画面漫游",
+      "会议室 / 教室末端显示 · 键鼠 KVM 回传操作",
+      "跨楼宇显示节点 · 光纤接入免光电转换器"
+    ],
+    "advantages": [
+      {
+        "title": "标准千兆网 4K60 解码，细节不妥协",
+        "body": "与 2T 编码器配套，在标准 1G 千兆网上输出 4K@60Hz 4:4:4 视觉无损画面，HDMI 2.0b / HDCP 2.2、18Gbps 视频带宽，精细图文与动态画面完整还原。",
+        "value": "沿用现有三层网管交换机即可组网，无需升级万兆。"
+      },
+      {
+        "title": "铜口 / 光纤合一，部署距离自由",
+        "body": "单机集成 1× LAN/PoE 铜口（≤100m）与光纤插槽，出厂默认铜口模式（CPP），光纤部署时在菜单中切换为光纤模式（FIB）。",
+        "value": "一套型号覆盖室内与跨楼宇，减少备件与光电转换器。"
+      },
+      {
+        "title": "最高 9×9 拼接墙，智能分组管理",
+        "body": "支持点对点、分布式矩阵与最高 81 屏拼接，配合 NG-CTL100A 完成边框补偿与分组管理。",
+        "value": "大屏拼接无需独立拼接处理器与额外线缆。"
+      },
+      {
+        "title": "USB KVM 与全链路音频回传",
+        "body": "提供 USB 1.1 键鼠口与 USB 2.0 摄像头 / 存储口，支持 ARC / eARC / S/PDIF / 模拟音频回传，可选 Dante AV-A。",
+        "value": "一根网线同时承载视频、键鼠与音频，工位与会议室布线最简。"
+      },
+      {
+        "title": "PoE 供电，末端安装更省",
+        "body": "PoE 受电或 DC 12V/2.5A 适配器，最大功耗 7.08W；204 × 136 × 25.5mm 机身净重 0.63kg，通过 CE / FCC / UL 认证。",
+        "value": "屏后或吊顶安装只需一根网线，无需强电。"
+      }
+    ],
+    "frontPanel": {
+      "title": "前面板详解",
+      "image": "w2-2",
+      "aspect": "8/1",
+      "items": [
+        {
+          "name": "复位与状态指示",
+          "desc": "RESET 复位孔；POWER 电源、LINK 网络连接 LED，通电即知设备与组网状态。"
+        },
+        {
+          "name": "三位数码管与 CH SELECT",
+          "desc": "3 位 LED 数码管显示设备 ID / 通道号，CH SELECT 上下键用于通道选择与现场核对。"
+        },
+        {
+          "name": "USB 1.1 DEVICE ×2（1、2 号）",
+          "desc": "2 路 USB 1.1 Type-A 设备口，接键盘、鼠标，用于 KVM 操作远端信号源。"
+        },
+        {
+          "name": "USB 2.0 DEVICE ×2（3、4 号）",
+          "desc": "2 路 USB 2.0 Type-A 设备口，接摄像头、U 盘等高速外设，随通道透传。"
+        },
+        {
+          "name": "DEC 标识",
+          "desc": "面板右上角 DEC 标识区分解码端，与编码端 2T 的 ENC 面板一眼可辨。"
+        }
+      ],
+      "tip": "2R 前面板为 4 路 USB 设备口（1–2 号 USB 1.1 接键鼠，3–4 号 USB 2.0 接摄像头 / 存储）；首次使用光纤时请确认菜单已切到 Fiber（FIB）模式。"
+    },
+    "rearPanel": {
+      "title": "后面板详解",
+      "image": "w2-3",
+      "aspect": "8/1",
+      "items": [
+        {
+          "name": "电源与网络",
+          "desc": "DC 12V 电源口（配 12V/2.5A 适配器）与 LAN(PoE) 千兆网口支持 PoE 受电；FIBER 为光纤插槽，光纤接入需在菜单切换到对应介质。"
+        },
+        {
+          "name": "HDMI 输出与 SPDIF 输入",
+          "desc": "HDMI OUT（Type A）输出解码画面至显示终端；SPDIF 光纤输入用于数字音频接入。"
+        },
+        {
+          "name": "模拟音频",
+          "desc": "AUDIO IN / OUT 各为 L/R 立体声凤凰端子，支持模拟音频解嵌输出与本地音频嵌入。"
+        },
+        {
+          "name": "RS-232 与 IR",
+          "desc": "RS-232（TX / RX / GND）双向透传；IR IN / IR OUT 为 3.5mm 双向宽频红外接口（20–60kHz）。"
+        },
+        {
+          "name": "继电器与数字 I/O",
+          "desc": "2 路继电器 + 2 路数字 I/O 凤凰端子，用于屏幕升降、灯光等外设联动，参数见规格表。"
+        }
+      ],
+      "tip": "2R 与 2T 成对使用；出厂默认铜口传输（CPP），现场走光纤时请先切到 FIB 模式再调试。后面板按分区排布，建议与编码端统一编号贴标。"
+    },
+    "applications": [
+      {
+        "title": "多屏会议室与拼接墙",
+        "body": "NG-CTL100A 将多个 2T 编码节点与 2R 解码节点编组：单台解码器驱动一块屏，多台解码器拼成 9×9 以内的拼接墙；中控可按场景一键调用预设布局，KVM 键鼠在坐席间漫游。"
+      },
+      {
+        "title": "跨楼宇 / 跨园区画面传输",
+        "body": "主楼与副楼的会议室或大厅分别部署 2T 与 2R，经 SFP 光纤接入园区三层网管交换机；解码端同时输出 HDMI 与模拟音频到本地扩声系统，光纤链路免去光电转换器。"
+      }
+    ],
+    "specs": [
+      {
+        "name": "视频协议与带宽",
+        "value": "HDMI 2.0b / HDCP 2.2，18Gbps 视频带宽"
+      },
+      {
+        "name": "压缩标准与网络",
+        "value": "JPEG2000，标准 1G 千兆以太网"
+      },
+      {
+        "name": "最高输出分辨率",
+        "value": "4K@60Hz 4:4:4"
+      },
+      {
+        "name": "色深与色彩空间",
+        "value": "输入 8/10/12-bit，输出 8-bit；RGB 4:4:4、YCbCr 4:4:4 / 4:2:2 / 4:2:0"
+      },
+      {
+        "name": "HDMI 音频格式",
+        "value": "LPCM 2.0/5.1/7.1CH、Dolby Digital/Plus/EX、Dolby TrueHD、DTS、DTS-96/24、DTS-EX、DSD、DTS High Res、DTS-HD Master"
+      },
+      {
+        "name": "音频回传与网络音频",
+        "value": "ARC / eARC / S/PDIF 光纤 / 模拟音频回传；可选预装 Dante AV-A 授权"
+      },
+      {
+        "name": "传输介质与距离",
+        "value": "1× LAN/PoE（RJ45，CAT5e/6/6A/7 最远 100m）+ 1× 光纤插槽（默认 CPP / 可切 FIB）"
+      },
+      {
+        "name": "建议 HDMI 线长",
+        "value": "4K60 ≤ 5m；4K30 ≤ 10m；1080p60 ≤ 15m"
+      },
+      {
+        "name": "拓扑与传输模式",
+        "value": "点对点、视频矩阵、最高 9×9 拼接墙；单播与组播"
+      },
+      {
+        "name": "USB 接口",
+        "value": "前面板 2× USB 1.1 + 2× USB 2.0 Device（Type A）"
+      },
+      {
+        "name": "供电与最大功耗",
+        "value": "PoE 受电（PD）或 DC 12V/2.5A（AC 100–240V 50/60Hz）；最大功耗 7.08W"
+      },
+      {
+        "name": "环境与安规认证",
+        "value": "工作 0–40°C，存储 -20–60°C，湿度 20–90% RH 无凝露；CE / FCC / UL 认证"
+      },
+      {
+        "name": "静电防护",
+        "value": "IEC 61000-4-2：±8kV 空气放电 / ±4kV 接触放电"
+      },
+      {
+        "name": "尺寸与重量",
+        "value": "204 × 136 × 25.5 mm，净重 0.63 kg"
+      }
+    ],
+    "wiring": [
+      "交换机要求：千兆三层网管型，开启 IGMP Snooping 与 8KB 巨帧；同一 AV VLAN 内配置 IGMP Querier 并关闭未知组播泛洪。",
+      "光纤切换：默认铜口模式（CPP），使用光纤时请在前面板菜单 Fiber/Copper 页面切换为 FIB，确保设置与实际线缆一致；光纤模块按距离选型。",
+      "供电：接入 PoE 交换机时无需外接电源；否则使用标配 DC 12V/2.5A 适配器（最大功耗 7.08W）。",
+      "线材：CAT5e/6/6A/7 铜缆单段 ≤100m；4K60 HDMI 输出线建议 ≤5m，超长请加信号延长器。",
+      "调试：设备发现与 ID 分配由 NG-CTL100A 统一完成；9×9 拼接场景建议先画出每块屏物理位置与解码器 ID 的对应表并贴标。"
+    ],
+    "package": [
+      "NH-BJ12ARU-2R 解码器 ×1",
+      "DC 12V/2.5A 电源适配器 ×1",
+      "安装挂耳 ×2"
+    ],
+    "pdf": "/docs/nh-bj12aru-2r-manual.pdf",
+    "pdfReady": true
+  },
+  {
+    "id": "ng-ctl100a",
+    "brand": "wanshi",
+    "brandName": "VANCSYS",
+    "model": "NG-CTL100A",
+    "name": "玩视智能 VANCSYS NG-CTL100A JPEG2000 AV over IP 系统集中控制器",
+    "cardName": "NG-CTL100A 系统集中控制器",
+    "tagline": "双千兆网口物理隔离 · 762×762 超大规模管理 · Web 拖拽矩阵 · 9×9 拼接墙与 KVM 漫游",
+    "seoDescription": "玩视智能 VANCSYS NG-CTL100A 是 JPEG2000 AV over IP 系统集中控制器：单台管理最多 762 路编码 + 762 路解码，双 1G 网口物理隔离（VIDEO LAN PoE + CONTROL LAN），Web 拖拽矩阵、9×9 拼接墙边框补偿、KVM 漫游，支持 Telnet / HTTPS / SSH / SFTP，最大功耗 1.8W。",
+    "category": "分布式 AV over IP",
+    "heroImage": "w3-1",
+    "heroAspect": "16/7",
+    "gallery": [
+      "w3-1",
+      "w3-2",
+      "w3-3"
+    ],
+    "chips": [
+      "762 编 + 762 解",
+      "双网口物理隔离",
+      "Web 拖拽矩阵",
+      "最高 9×9 拼接墙",
+      "KVM 坐席漫游",
+      "最大功耗 1.8W"
+    ],
+    "overview": "NG-CTL100A 是整套 JPEG2000 AV over IP 系统的控制中枢。接入同网段千兆网管交换机后自动发现所有编解码节点，提供浏览器可视化拖拽矩阵、9×9 拼接墙边框补偿、KVM 坐席漫游、Dante 音频路由及企业级安全防护。",
+    "scenarios": [
+      "大型园区 / 总部的 AV over IP 系统统一管控",
+      "指挥中心多屏拼接与 KVM 坐席调度",
+      "高校多教学楼分布式设备集中运维",
+      "与第三方中控（Crestron、Q-SYS 等）对接的协议网关"
+    ],
+    "advantages": [
+      {
+        "title": "762 编 + 762 解，超大规模纳管",
+        "body": "单台控制器最多管理 762 路编码器 ID + 762 路解码器 ID，兼容一 / 二代节点。",
+        "value": "一套系统从几间会议室扩展到楼宇级，无需增加管理服务器。"
+      },
+      {
+        "title": "双网口物理隔离，安全合规",
+        "body": "独立 VIDEO LAN（1G，PoE PD）接 AV 网络，CONTROL LAN（1G）接企业控制网；支持 HTTPS / SSH / SFTP、6 位密码与分角色权限管理。",
+        "value": "视频组播流量不进入办公网，安全边界清晰。"
+      },
+      {
+        "title": "零安装客户端，浏览器拖拽配置",
+        "body": "Web 界面支持 MJPEG 预览、拖拽切换与 9×9 拼接墙边框补偿，KVM 跨编码区漫游，Dante AV-A 节点音频路由统一配置。",
+        "value": "运维人员无需安装软件，现场即开即用。"
+      },
+      {
+        "title": "开放接口，易与第三方中控集成",
+        "body": "开放 Telnet（TCP 23）控制协议，自带 2× RS-232、4 路 GPIO 输出与 IR 收 / 发，可对接 Crestron、Extron、AMX、Q-SYS 等中控。",
+        "value": "纳入统一中控与运维平台，无需定制私有协议。"
+      },
+      {
+        "title": "紧凑低功耗，PoE 受电",
+        "body": "204 × 98.5 × 21.5mm，净重 508g；VIDEO LAN 口 PoE 受电或 DC 12V/1A 带锁电源，最大功耗 1.8W。",
+        "value": "机柜内即插即用，不占额外电源位。"
+      }
+    ],
+    "frontPanel": {
+      "title": "前面板详解",
+      "image": "w3-2",
+      "aspect": "8/1",
+      "items": [
+        {
+          "name": "RESET 与状态指示",
+          "desc": "RESET 复位孔；POWER 电源、STATUS 状态 LED，通电与运行状态一目了然。"
+        },
+        {
+          "name": "UPDATE 升级口",
+          "desc": "Micro USB 固件升级口，仅用于固件升级，正常运行时请保持断开。"
+        }
+      ],
+      "tip": "控制器采用双网口物理隔离：VIDEO LAN 接 AV 交换机（可 PoE 受电），CONTROL LAN 接企业控制网；日常集成只需为 CONTROL LAN 配置现场网段 IP。"
+    },
+    "rearPanel": {
+      "title": "后面板详解",
+      "image": "w3-3",
+      "aspect": "8/1",
+      "items": [
+        {
+          "name": "电源与双网口",
+          "desc": "DC 12V 输入（配 12V/1A 带锁电源）；VIDEO LAN（1G PoE PD）接 AV 网络，CONTROL LAN（1G）接控制网络。"
+        },
+        {
+          "name": "RS-232 ×2",
+          "desc": "2 路 3-pin 3.81mm 凤凰端子串口（编号 1、2），用于控制投影机、显示器等第三方设备。"
+        },
+        {
+          "name": "GPIO ×4 与电平拨码",
+          "desc": "6-pin 凤凰端子：4 路 GPIO 输出（IO1–IO4）+ GND + VOUT；IO LEVEL 拨码可选 5V / 12V，VOUT 最大 0.5A。"
+        },
+        {
+          "name": "IR IN / IR OUT",
+          "desc": "3.5mm 红外收发接口（IR IN 12V，20–60kHz），配合随机附带的 IR 接收线 / 发射线学习与控制红外设备。"
+        }
+      ],
+      "tip": "VIDEO LAN 建议保持出厂自动管理模式（默认 169.254.8.100），由控制器自动为编解码节点分配地址；CONTROL LAN 默认 192.168.6.100，可经 http://controller.local 访问。"
+    },
+    "applications": [
+      {
+        "title": "AV over IP 系统集中管控",
+        "body": "NG-CTL100A 的 VIDEO LAN 接入 AV 组播交换机（PoE 供电或本地电源），CONTROL LAN 接入企业办公网；自动发现全网 NH-BJ12ARU-2T / 2R 节点，按房间 / 楼层分组配置矩阵、拼接墙与 KVM 坐席。"
+      },
+      {
+        "title": "第三方中控联动",
+        "body": "中控主机经 TCP 23（Telnet）连接 CONTROL LAN 的 IP，按编解码编号统一调度全网切换、开关画、静音、冻结与拼接墙场景；主机 2 路 RS-232 与 4 路 GPIO 可直接控制显示终端、灯光继电器等设备。"
+      }
+    ],
+    "specs": [
+      {
+        "name": "系统管理容量",
+        "value": "最高 762 路编码器 ID + 762 路解码器 ID"
+      },
+      {
+        "name": "适用设备",
+        "value": "JPEG2000 AV over IP 系列编解码节点（NH-BJ12ARU-2T / NH-BJ12ARU-2R 等）"
+      },
+      {
+        "name": "网络带宽与距离",
+        "value": "100M / 1G；CAT5e/6/6A/7 最远 100m"
+      },
+      {
+        "name": "双网口配置",
+        "value": "2× 1G RJ45：VIDEO LAN（PoE PD，默认 169.254.8.100）+ CONTROL LAN（默认 192.168.6.100 / http://controller.local）"
+      },
+      {
+        "name": "VIDEO LAN IP 模式",
+        "value": "Auto（控制器自动分配）、DHCP、Static（静态配置）"
+      },
+      {
+        "name": "控制与安全协议",
+        "value": "Web GUI、TCP/IP（Telnet 23）、RS-232、IR、HTTPS、SSH、SFTP；6 位密码与分角色权限管理"
+      },
+      {
+        "name": "供电与最大功耗",
+        "value": "VIDEO LAN 口 PoE 受电或 DC 12V/1A 带锁电源适配器；最大功耗 1.8W"
+      },
+      {
+        "name": "静电防护",
+        "value": "IEC 61000-4-2：±8kV 空气放电 / ±4kV 接触放电"
+      },
+      {
+        "name": "环境参数",
+        "value": "工作 0–40°C（湿度 20–80% RH），存储 -20–60°C（湿度 10–90% RH 无凝露）"
+      },
+      {
+        "name": "尺寸与重量",
+        "value": "204 × 98.5 × 21.5 mm，净重 508 g，黑色金属机身"
+      }
+    ],
+    "wiring": [
+      "AV 交换机：千兆三层网管型，开启 IGMP Snooping 与 8KB 巨帧；同一 AV VLAN 内配置 IGMP Querier 并关闭未知组播泛洪。",
+      "双网规划：VIDEO LAN 建议保持出厂自动管理（默认 169.254.8.100），CONTROL LAN 按现场网段配置（默认 192.168.6.100，可访问 http://controller.local）。",
+      "供电：VIDEO LAN 口支持 PoE PD 受电，或使用标配 DC 12V/1A 带锁适配器，最大功耗 1.8W。",
+      "中控对接：Telnet（TCP 23）需在 Web 界面按需开启，与 2× RS-232、4 路 GPIO、IR 一起构成完整控制面。",
+      "升级维护：前面板 Micro USB 仅用于固件升级，正常运行请保持断开。"
+    ],
+    "package": [
+      "NG-CTL100A 控制器 ×1",
+      "IR 接收线（1.5m）×1",
+      "IR 发射线（1.5m）×1",
+      "3-pin 凤凰端子 ×2 + 6-pin 凤凰端子 ×1",
+      "安装挂耳 ×2 + KM3×4 螺丝 ×4",
+      "DC 12V/1A 带锁电源适配器 ×1"
+    ],
+    "pdf": "/docs/ng-ctl100a-manual.pdf",
+    "pdfReady": true
+  },
+  {
+    "id": "rm-p1w",
+    "brand": "wanshi",
+    "brandName": "VANCSYS",
+    "model": "RM-P1W",
+    "name": "玩视智能 VANCSYS RM-P1W 会议室综合管理套装",
+    "cardName": "RM-P1W 会议室综合管理套装",
+    "tagline": "桌面机框 + 通用管理器 + 信号管理器 · 供电/信号/6键中控一体化集成",
+    "seoDescription": "玩视智能 VANCSYS RM-P1W 会议室综合管理套装（Room Manager）：由 RM-FD320 桌面机框、RM-CK6VNP 通用管理器、RM-CS42ANU 信号管理器与理线盒组成，集成供电、HDMI/USB-C 信号切换与 6 键中控联动。",
+    "category": "智能中控",
+    "heroImage": "hd-rmp1w",
+    "gallery": [
+      "hd-rmp1w"
+    ],
+    "chips": [
+      "模块化桌插一体",
+      "HDMI / USB-C 切换",
+      "6 键物理控制面板",
+      "串口 / TCP / UDP / 继电器",
+      "支持无线开关/窗帘联动",
+      "Web 可视化逻辑配置"
+    ],
+    "overview": "RM-P1W 是玩视智能推出的模块化会议室综合管理套装（Room Manager），由 RM-FD320 桌面机框、RM-CK6VNP 通用管理器、RM-CS42ANU 信号管理器与 RM-CB50 理线收纳盒组成。它在桌面开孔内一体化集成供电插座、音视频信号切换、USB 外设共享与房间设备中控逻辑，让中小型会议室告别桌面杂乱线材与繁琐遥控器。",
+    "scenarios": [
+      "企业标准会议室 / 高管接待室一体化桌面信息盒改造",
+      "高校研讨室 / 培训室即插即投 + 一键开关设备",
+      "需要统一联动灯光、窗帘、大屏与空调的智能会议空间"
+    ],
+    "advantages": [
+      {
+        "title": "四大模块自由组合，桌下走线极简",
+        "body": "桌面只需预留 230 × 124 mm 开孔（台下深度 ≥250 mm），即可集成供电、信号切换、中控主机与理线收纳，支持固定抽线或临时插线两种安装形态。",
+        "value": "会议桌面整洁高级，彻底减少转接器与明线缠绕。"
+      },
+      {
+        "title": "信号切换与房间中控合一",
+        "body": "内置 HDMI/USB-C 信号切换与双路 HDMI 输出，搭配 6 个可编程背光物理按键，支持串口、TCP/UDP、继电器、红外、GPIO 以及无线开关/窗帘电机联动。",
+        "value": "参会者一键启动会议模式，灯光、大屏、信号自动到位。"
+      },
+      {
+        "title": "强大的事件触发与延迟逻辑",
+        "body": "通过 Web 浏览器即可配置按键、语音、感应器、信号插拔等 12 类触发事件，支持强制/复核/重置三种延迟等待及多列表联动与配置文件快速导入。",
+        "value": "批量部署多间同型会议室时，导出配置一键导入即可复用。"
+      }
+    ],
+    "frontPanel": {
+      "title": "顶部端口详解",
+      "image": "hd-rmp1w",
+      "items": [
+        {
+          "name": "HDMI / Type-C 输入与 USB",
+          "desc": "提供 HDMI + USB Host 与全功能 Type-C 输入，以及键鼠/会议麦 USB Device 与千兆网口。"
+        },
+        {
+          "name": "A/B 切换键与 6 键控制区",
+          "desc": "内置状态指示灯与 6 枚可自定义背光与功能的物理按键，盲操直观可靠。"
+        },
+        {
+          "name": "桌面交流电源与理线槽",
+          "desc": "提供 AC 电源插座与手机/平板充电口，配合隐藏式毛刷理线槽收纳线缆。"
+        }
+      ],
+      "tip": "桌面开孔尺寸为 230mm × 124mm，台下空间深度请预留 ≥ 250mm 以便连接底部线缆。"
+    },
+    "rearPanel": {
+      "title": "底部端口详解",
+      "image": "hd-rmp1w",
+      "items": [
+        {
+          "name": "通用管理器（RM-CK6VNP）",
+          "desc": "集成 AC 电源输入、COM1/COM2 串口、GPIO、继电器、IR 收发、12V/24V 输出与 LAN 口。"
+        },
+        {
+          "name": "信号管理器（RM-CS42ANU）",
+          "desc": "提供 HDMI 2-In、HDMI A/B 双路输出、RS-232 ×2、平衡音频输出、USB 外设、PD-In 100W 及双网口（含 PoE Out）。"
+        }
+      ],
+      "tip": "调试前建议将通用管理器设为静态 IP（如 192.168.88.201），信号管理器设为 192.168.88.202，便于批量导入配置。"
+    },
+    "applications": [
+      {
+        "title": "一键智能会议室联动",
+        "body": "笔记本插上桌面 Type-C 线后自动唤醒大屏、切换信号、联动无线开关调节灯光窗帘，同时将 USB 会议麦与摄像头共享给当前笔记本。"
+      }
+    ],
+    "specs": [
+      {
+        "name": "套装组成",
+        "value": "RM-FD320 机框 + RM-CK6VNP 通用管理器 + RM-CS42ANU 信号管理器 + RM-CB50 理线收纳盒"
+      },
+      {
+        "name": "桌面开孔尺寸",
+        "value": "230 × 124 mm（台下深度要求 ≥ 250 mm）"
+      },
+      {
+        "name": "信号与输出",
+        "value": "HDMI / Type-C 输入；双路 HDMI（A/B）输出；平衡音频输出；USB 3.0 共享"
+      },
+      {
+        "name": "控制接口",
+        "value": "RS-232、继电器、GPIO、IR 收发、TCP/UDP、无线控制模块"
+      },
+      {
+        "name": "出厂默认 IP",
+        "value": "通用/信号管理器默认 192.168.1.100（Admin / admin）"
+      }
+    ],
+    "wiring": [
+      "准备带 DHCP 服务的交换机（建议 ≥3 个 LAN 口），连接两个管理模块与调试电脑。",
+      "为两个管理模块分别设置固定静态 IP 后再恢复模块间网线连接。",
+      "如需对接单火智能开关控制灯光，请注意现场必须连接负载方可正常工作。"
+    ],
+    "pdf": "/docs/rm-p1w-guide.pdf",
+    "pdfReady": true
+  }
+]

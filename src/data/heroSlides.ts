@@ -11,6 +11,8 @@ export interface HeroSlide {
   fit?: 'contain' | 'cover';
   /** 左下角显示的名称，写「公司 + 产品名」，如「HRVAC VMM0412 视频处理器」 */
   name: string;
+  /** 2026-12 版新增：左下角对应的品牌 logo key（logo-aispeech / logo-hravc / logo-wanshi） */
+  logo?: string;
 }
 
 export interface HeroSlidesCatalog {

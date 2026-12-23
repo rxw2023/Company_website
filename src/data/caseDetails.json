@@ -3,7 +3,7 @@
   "details": [
     {
       "id": "e1",
-      "detailTitle": "行业案例分享 - 香港科技大学",
+      "detailTitle": "香港科技大学 - MC10吸顶麦+C60声像追踪教室方案",
       "detailTag": "声像追踪案例",
       "tagColor": "red",
       "images": [
@@ -33,7 +33,7 @@
     },
     {
       "id": "e2",
-      "detailTitle": "案例分享 - 上海交通大学",
+      "detailTitle": "上海交通大学 - MC10与DC20无感扩声教室方案",
       "detailTag": "会议扩声案例",
       "tagColor": "indigo",
       "images": [
@@ -63,7 +63,7 @@
     },
     {
       "id": "e3",
-      "detailTitle": "案例分享 - 上海虹口艺术幼儿园",
+      "detailTitle": "上海虹口艺术幼儿园 - MC10吸顶麦教室扩声方案",
       "detailTag": "舞台场景案例",
       "tagColor": "pink",
       "images": [
@@ -92,7 +92,7 @@
     },
     {
       "id": "e4",
-      "detailTitle": "案例分享 - 华东师范大学",
+      "detailTitle": "华东师范大学 - MC08讲师拾音屏蔽培训室扩声",
       "detailTag": "MC08",
       "tagColor": "green",
       "images": [
@@ -121,7 +121,7 @@
     },
     {
       "id": "e5",
-      "detailTitle": "案例分享 - 北京理工大学",
+      "detailTitle": "北京理工大学 - MC10吸顶麦阶梯教室扩声",
       "detailTag": "扇形教室案例",
       "tagColor": "blue",
       "images": [
@@ -150,7 +150,7 @@
     },
     {
       "id": "e6",
-      "detailTitle": "案例分享 - 成都大学",
+      "detailTitle": "成都大学 - MC10吸顶麦120平会见室扩声",
       "detailTag": "接待室案例",
       "tagColor": "gray",
       "images": [
@@ -179,7 +179,7 @@
     },
     {
       "id": "e7",
-      "detailTitle": "案例分享 - 苏州广电跨年演讲晚会",
+      "detailTitle": "苏州广电跨年演讲 - MA600D矩阵麦舞台拾音",
       "detailTag": "MA600D",
       "tagColor": "purple",
       "images": [
@@ -208,7 +208,7 @@
     },
     {
       "id": "e8",
-      "detailTitle": "案例分享 - 苏州独墅湖世尊酒店",
+      "detailTitle": "苏州独墅湖世尊酒店 - MC10吸顶麦会议厅扩声",
       "detailTag": "酒店",
       "tagColor": "yellow",
       "images": [
@@ -237,7 +237,7 @@
     },
     {
       "id": "e9",
-      "detailTitle": "案例分享 - 国泰基金",
+      "detailTitle": "国泰基金 - MC10吸顶麦大会议室美观拾音方案",
       "detailTag": "金融案例",
       "tagColor": "orange",
       "images": [
@@ -266,7 +266,7 @@
     },
     {
       "id": "e10",
-      "detailTitle": "案例分享 - 上海交通大学医学院附属仁济医院",
+      "detailTitle": "仁济医院 - MC10与AI摄像头远程会诊拾音方案",
       "detailTag": "声像追踪案例",
       "tagColor": "red",
       "images": [
@@ -295,7 +295,7 @@
     },
     {
       "id": "e11",
-      "detailTitle": "案例分享 - 国际陆港集团",
+      "detailTitle": "国际陆港集团 - MC10与MT100声像追踪远程会议",
       "detailTag": "声像追踪案例",
       "tagColor": "green",
       "images": [
@@ -324,7 +324,7 @@
     },
     {
       "id": "e12",
-      "detailTitle": "案例分享 - 成都新希望金融科技",
+      "detailTitle": "成都新希望金科 - 4台MC10展厅数字人语音交互",
       "detailTag": "展厅案例",
       "tagColor": "blue",
       "images": [

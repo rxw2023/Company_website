@@ -1,0 +1,1908 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://www.techhdi.com/insights/tools/bdm-display-calculator" />
+  <title>BDM 显示屏计算器</title>
+  <style>
+    :root {
+      --bg: #f3f5f0;
+      --surface: #ffffff;
+      --surface-soft: #e9eee8;
+      --surface-raised: #f8faf7;
+      --ink: #17231f;
+      --muted: #65736e;
+      --line: #d8dfda;
+      --accent: #176b58;
+      --accent-strong: #0f5143;
+      --accent-soft: #dceee7;
+      --warm: #f1b85b;
+      --warm-soft: #fff1d8;
+      --danger: #a84339;
+      --danger-soft: #f8e2df;
+      --shadow: 0 16px 42px rgba(31, 55, 45, 0.09);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1512;
+        --surface: #16201c;
+        --surface-soft: #1e2a25;
+        --surface-raised: #1b2722;
+        --ink: #edf4f0;
+        --muted: #a5b3ad;
+        --line: #31413a;
+        --accent: #68c7aa;
+        --accent-strong: #8edac3;
+        --accent-soft: #1d3d34;
+        --warm: #f2c473;
+        --warm-soft: #3a2e1b;
+        --danger: #f0a39c;
+        --danger-soft: #3a2421;
+        --shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(241, 184, 91, 0.16), transparent 27rem),
+        radial-gradient(circle at 88% 14%, rgba(23, 107, 88, 0.12), transparent 32rem),
+        var(--bg);
+      font-family: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    button,
+    input,
+    .mode-card,
+    .chip {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      color: #10241e;
+      background: linear-gradient(145deg, var(--warm), #f7d89c);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+    }
+
+    .brand-mark svg {
+      width: 25px;
+      height: 25px;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      flex: 0 0 auto;
+    }
+
+    .tab-button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .tab-button:hover {
+      background: color-mix(in srgb, var(--surface) 68%, transparent);
+    }
+
+    .tab-button[aria-selected="true"] {
+      color: var(--surface);
+      background: var(--accent-strong);
+      box-shadow: 0 5px 14px rgba(15, 81, 67, 0.18);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .tab-button[aria-selected="true"] {
+        color: #0e1713;
+      }
+    }
+
+    .page {
+      margin-top: 24px;
+      animation: enter 280ms ease both;
+    }
+
+    .page[hidden] {
+      display: none;
+    }
+
+    @keyframes enter {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: end;
+      margin: 34px 4px 20px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      color: var(--accent-strong);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      border-radius: 99px;
+      background: currentColor;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 8px;
+      font-size: clamp(28px, 4.5vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+    }
+
+    h2 {
+      margin-bottom: 8px;
+      font-size: clamp(22px, 3vw, 31px);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    h3 {
+      margin-bottom: 12px;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .version-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .version-badge i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .calculator-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .controls-card {
+      padding: 24px;
+    }
+
+    .results-card {
+      position: sticky;
+      top: 94px;
+      overflow: hidden;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 3px;
+      font-size: 22px;
+    }
+
+    .section-heading p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .quiet-button,
+    .primary-button,
+    .secondary-button {
+      appearance: none;
+      border: 0;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+      white-space: nowrap;
+    }
+
+    .quiet-button {
+      border: 1px solid var(--line);
+      background: var(--surface-raised);
+    }
+
+    .primary-button {
+      color: #fff;
+      background: var(--accent-strong);
+    }
+
+    .secondary-button {
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+    }
+
+    .quiet-button:hover,
+    .primary-button:hover,
+    .secondary-button:hover {
+      transform: translateY(-1px);
+    }
+
+    .primary-button:active,
+    .secondary-button:active,
+    .quiet-button:active {
+      transform: translateY(0);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    .chip:focus-visible,
+    .mode-card:has(input:focus-visible) {
+      outline: 3px solid color-mix(in srgb, var(--accent) 32%, transparent);
+      outline-offset: 2px;
+    }
+
+    .control-block {
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .control-block:first-of-type {
+      border-top: 0;
+      padding-top: 2px;
+    }
+
+    .control-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .control-label span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .segment {
+      display: inline-flex;
+      gap: 3px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+    }
+
+    .segment button {
+      appearance: none;
+      border: 0;
+      border-radius: 9px;
+      padding: 7px 12px;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .segment button[aria-pressed="true"] {
+      color: var(--surface);
+      background: var(--accent-strong);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .segment button[aria-pressed="true"] {
+        color: #0e1713;
+      }
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .mode-card {
+      position: relative;
+      min-height: 86px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-raised);
+      cursor: pointer;
+      transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-1px);
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+    }
+
+    .mode-card:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .mode-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .mode-card strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .mode-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: block;
+      min-width: 0;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .field-label b {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      height: 48px;
+      padding: 10px 54px 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--ink);
+      background: var(--surface);
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+
+    .input-wrap input:hover {
+      border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
+    }
+
+    .input-wrap input:disabled {
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+      border-style: dashed;
+      opacity: 1;
+    }
+
+    .input-unit {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 11px;
+      color: var(--muted);
+      background: var(--surface-raised);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+
+    .chip:hover {
+      color: var(--ink);
+      border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
+    }
+
+    .chip[aria-pressed="true"] {
+      color: var(--accent-strong);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .placement-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .helper {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .result-hero {
+      padding: 24px;
+      color: #ecfff8;
+      background:
+        radial-gradient(circle at 90% 5%, rgba(241, 184, 91, 0.32), transparent 13rem),
+        linear-gradient(145deg, #0e4f42, #176b58 64%, #205c50);
+    }
+
+    .result-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .result-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      color: #17332a;
+      background: #c7efdf;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .status-badge.warn {
+      color: #3c2611;
+      background: #ffdca3;
+    }
+
+    .status-badge.error {
+      color: #4a1d19;
+      background: #ffc8c1;
+    }
+
+    .status-badge i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .result-number {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      min-height: 68px;
+      margin-bottom: 5px;
+    }
+
+    .result-number output {
+      font-size: clamp(38px, 6vw, 58px);
+      font-weight: 750;
+      line-height: 1;
+      letter-spacing: -0.055em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-number .result-unit {
+      font-size: 15px;
+      font-weight: 700;
+      opacity: 0.84;
+    }
+
+    .result-caption {
+      min-height: 38px;
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.84;
+    }
+
+    .formula-strip {
+      margin-top: 20px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.12);
+      font-family: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+    }
+
+    .metric {
+      min-width: 0;
+      padding: 17px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .metric:nth-child(odd) {
+      border-right: 1px solid var(--line);
+    }
+
+    .metric:nth-last-child(-n+2) {
+      border-bottom: 0;
+    }
+
+    .metric-label {
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .metric-value {
+      font-size: 20px;
+      font-weight: 750;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-value small {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .result-note {
+      display: flex;
+      gap: 10px;
+      margin: 18px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .result-note.warn {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .result-note svg {
+      flex: 0 0 auto;
+      width: 17px;
+      height: 17px;
+      margin-top: 1px;
+    }
+
+    .schematic {
+      margin: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--surface-raised);
+      border: 1px solid var(--line);
+    }
+
+    .schematic-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .schematic-heading span {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .schematic svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .table-card,
+    .guide-card {
+      padding: 26px;
+    }
+
+    .table-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .ratio-summary {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .ratio-summary strong {
+      font-size: 18px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      background: var(--surface);
+    }
+
+    th,
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th {
+      color: var(--muted);
+      background: var(--surface-raised);
+      font-size: 11px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr {
+      transition: background 140ms ease;
+    }
+
+    tbody tr.active {
+      background: var(--accent-soft);
+    }
+
+    tbody tr.active td:first-child {
+      box-shadow: inset 4px 0 0 var(--accent);
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .table-note {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .note-tile {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface-raised);
+    }
+
+    .note-tile strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+
+    .note-tile p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .guide-section {
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-raised);
+    }
+
+    .guide-section h3 {
+      margin-bottom: 10px;
+    }
+
+    .guide-section p,
+    .guide-section li {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .guide-section p:last-child,
+    .guide-section ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .guide-section ul {
+      margin: 0;
+      padding-left: 19px;
+    }
+
+    .formula-box {
+      margin: 12px 0;
+      padding: 13px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.75;
+      overflow-wrap: anywhere;
+    }
+
+    .comparison-table {
+      min-width: 0;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 11px 12px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 24px;
+      padding: 0 4px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer a {
+      color: var(--accent-strong);
+      text-underline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 900px) {
+      .calculator-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .results-card {
+        position: static;
+      }
+
+      .topbar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .shell {
+        width: min(100% - 20px, 1180px);
+        padding-top: 10px;
+      }
+
+      .topbar {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+        padding: 13px;
+      }
+
+      .tabs {
+        width: 100%;
+      }
+
+      .tab-button {
+        flex: 1;
+        padding-inline: 8px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        margin-top: 25px;
+      }
+
+      .version-badge {
+        justify-self: start;
+      }
+
+      .controls-card,
+      .table-card,
+      .guide-card {
+        padding: 18px;
+        border-radius: 15px;
+      }
+
+      .mode-grid,
+      .input-grid,
+      .guide-grid,
+      .table-note {
+        grid-template-columns: 1fr;
+      }
+
+      .mode-card {
+        min-height: 0;
+      }
+
+      .placement-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .section-heading,
+      .table-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .brand-subtitle {
+        display: none;
+      }
+
+      .placement-grid,
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .metric:nth-child(odd) {
+        border-right: 0;
+      }
+
+      .metric:nth-last-child(2) {
+        border-bottom: 1px solid var(--line);
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .shell {
+        width: 100%;
+        padding: 0;
+      }
+
+      .topbar,
+      .quiet-button,
+      .primary-button,
+      .secondary-button,
+      .tabs {
+        display: none !important;
+      }
+
+      .page[hidden] {
+        display: block !important;
+      }
+
+      .card,
+      .note-tile,
+      .guide-section {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .results-card {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="4.5" y="7" width="23" height="15.5" rx="2.5" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 26h8M16 22.5V26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M11 12.5h10M11 16.5h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title">BDM 显示屏计算器</div>
+          <div class="brand-subtitle">AVIXA DISCAS · 基础决策计算</div>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="应用页面">
+        <button class="tab-button" id="calcTab" type="button" role="tab" aria-controls="calcPage" aria-selected="true">屏幕计算</button>
+        <button class="tab-button" id="tableTab" type="button" role="tab" aria-controls="tablePage" aria-selected="false">EH 对照表</button>
+        <button class="tab-button" id="guideTab" type="button" role="tab" aria-controls="guidePage" aria-selected="false">计算说明</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page" id="calcPage" role="tabpanel" aria-labelledby="calcTab">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">Basic Decision Making</div>
+            <h1>选屏前，先让最远的人也能看清。</h1>
+            <p>输入图像高度、观看距离和最小元素高度中的两项，软件会自动求第三项，并同步给出画幅、观看比与最近观看距离。</p>
+          </div>
+          <div class="version-badge"><i aria-hidden="true"></i>BDM 敏锐度常数 200</div>
+        </div>
+
+        <div class="calculator-layout">
+          <section class="card controls-card" aria-labelledby="inputHeading">
+            <div class="section-heading">
+              <div>
+                <h2 id="inputHeading">计算参数</h2>
+                <p>所有长度统一使用同一单位</p>
+              </div>
+              <button class="quiet-button" id="resetButton" type="button">恢复示例</button>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label">
+                <b>长度单位</b>
+                <span>图像高度、距离与眼高保持一致</span>
+              </div>
+              <div class="segment" id="unitSegment" aria-label="长度单位">
+                <button type="button" data-unit="mm" aria-pressed="true">毫米 mm</button>
+                <button type="button" data-unit="cm" aria-pressed="false">厘米 cm</button>
+                <button type="button" data-unit="m" aria-pressed="false">米 m</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label">
+                <b>要求解</b>
+                <span>目标项会自动锁定</span>
+              </div>
+              <div class="mode-grid" id="modeGrid">
+                <label class="mode-card">
+                  <input type="radio" name="calcMode" value="distance" checked>
+                  <strong>最远观看距离</strong>
+                  <small>已知画面高度 + EH</small>
+                </label>
+                <label class="mode-card">
+                  <input type="radio" name="calcMode" value="height">
+                  <strong>最小图像高度</strong>
+                  <small>已知最远距离 + EH</small>
+                </label>
+                <label class="mode-card">
+                  <input type="radio" name="calcMode" value="element">
+                  <strong>最小 EH</strong>
+                  <small>已知距离 + 画面高度</small>
+                </label>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="input-grid">
+                <label class="field" for="heightInput">
+                  <span class="field-label"><b>图像高度 H</b><span id="heightHint">输入</span></span>
+                  <span class="input-wrap">
+                    <input id="heightInput" type="number" inputmode="decimal" min="0" step="any" value="2000">
+                    <span class="input-unit" data-unit-label>mm</span>
+                  </span>
+                </label>
+                <label class="field" for="elementInput">
+                  <span class="field-label"><b>最小 EH</b><span id="elementHint">输入</span></span>
+                  <span class="input-wrap">
+                    <input id="elementInput" type="number" inputmode="decimal" min="0" step="any" value="2">
+                    <span class="input-unit">%</span>
+                  </span>
+                </label>
+                <label class="field" for="distanceInput">
+                  <span class="field-label"><b>最远观看距离 D</b><span id="distanceHint">自动</span></span>
+                  <span class="input-wrap">
+                    <input id="distanceInput" type="number" inputmode="decimal" min="0" step="any" value="8000" disabled>
+                    <span class="input-unit" data-unit-label>mm</span>
+                  </span>
+                </label>
+              </div>
+              <p class="helper">EH 表示图像中一个信息元素占画面活动区高度的百分比。例如字符高度为画面高度的 2% 时，输入 2。</p>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label">
+                <b>图像宽高比</b>
+                <span>输入十进制数值</span>
+              </div>
+              <div class="chips" id="ratioChips">
+                <button class="chip" type="button" data-ratio="1.78" aria-pressed="true">16:9 · 1.78</button>
+                <button class="chip" type="button" data-ratio="1.60" aria-pressed="false">16:10 · 1.60</button>
+                <button class="chip" type="button" data-ratio="1.33" aria-pressed="false">4:3 · 1.33</button>
+                <button class="chip" type="button" data-ratio="2.33" aria-pressed="false">21:9 · 2.33</button>
+              </div>
+              <label class="field" for="ratioInput" style="margin-top:10px">
+                <span class="input-wrap">
+                  <input id="ratioInput" type="number" inputmode="decimal" min="0" step="0.01" value="1.78">
+                  <span class="input-unit">宽 ÷ 高</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label">
+                <b>安装位置</b>
+                <span>用于计算最近观看距离</span>
+              </div>
+              <div class="placement-grid">
+                <label class="field" for="eyeInput">
+                  <span class="field-label"><b>标准眼高 E</b><span>坐姿示例</span></span>
+                  <span class="input-wrap">
+                    <input id="eyeInput" type="number" inputmode="decimal" min="0" step="any" value="1200">
+                    <span class="input-unit" data-unit-label>mm</span>
+                  </span>
+                </label>
+                <label class="field" for="bottomInput">
+                  <span class="field-label"><b>图像底边离地 B</b><span>离地高度</span></span>
+                  <span class="input-wrap">
+                    <input id="bottomInput" type="number" inputmode="decimal" min="0" step="any" value="900">
+                    <span class="input-unit" data-unit-label>mm</span>
+                  </span>
+                </label>
+              </div>
+              <p class="helper">页面建议：无项目数据时，坐姿可暂取 1200 mm，站姿可暂取 1500 mm。靠近计算需填写底边高度。</p>
+            </div>
+          </section>
+
+          <aside class="card results-card" aria-labelledby="resultHeading">
+            <div class="result-hero">
+              <div class="result-topline">
+                <span class="result-label" id="resultHeading">计算结果</span>
+                <span class="status-badge" id="statusBadge"><i aria-hidden="true"></i><span id="statusText">符合参考范围</span></span>
+              </div>
+              <div class="result-number" aria-live="polite">
+                <output id="mainResult">8,000</output>
+                <span class="result-unit" id="mainUnit">mm</span>
+              </div>
+              <p class="result-caption" id="resultCaption">最远观众距离</p>
+              <div class="formula-strip" id="formulaStrip">D = 2 × 2 × 2,000 = 8,000 mm</div>
+            </div>
+
+            <div class="metrics">
+              <div class="metric">
+                <div class="metric-label">观看比 D / H</div>
+                <div class="metric-value" id="ratioResult">4.00</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">图像宽度</div>
+                <div class="metric-value" id="widthResult">3,560 <small>mm</small></div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">图像对角线</div>
+                <div class="metric-value" id="diagResult">160.8 <small>英寸</small></div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">最近观看距离</div>
+                <div class="metric-value" id="closestResult">2,944 <small>mm</small></div>
+              </div>
+            </div>
+
+            <div class="result-note" id="resultNote">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M12 10.5v5M12 7.2v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span id="noteText">当前观看比为 4.00；EH 参考表对应最低元素高度为 2.00%。</span>
+            </div>
+
+            <div class="schematic" aria-label="屏幕安装剖面示意，不按比例">
+              <div class="schematic-heading">安装剖面示意 <span>示意图，不按比例</span></div>
+              <svg viewBox="0 0 540 230" role="img" aria-labelledby="schematicTitle schematicDesc">
+                <title id="schematicTitle">屏幕、眼高和最近观看距离关系</title>
+                <desc id="schematicDesc">示意图显示图像底边离地高度、图像高度、标准眼高和观看者位置。</desc>
+                <line x1="44" y1="194" x2="496" y2="194" stroke="var(--line)" stroke-width="2"/>
+                <line x1="92" y1="54" x2="92" y2="194" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+                <rect x="89" y="70" width="6" height="79" rx="3" fill="var(--accent)"/>
+                <line x1="72" y1="149" x2="116" y2="149" stroke="var(--accent)" stroke-width="2"/>
+                <line x1="72" y1="70" x2="116" y2="70" stroke="var(--accent)" stroke-width="2"/>
+                <line x1="62" y1="102" x2="493" y2="102" stroke="var(--warm)" stroke-width="2" stroke-dasharray="7 6"/>
+                <circle cx="408" cy="102" r="8" fill="var(--warm)" stroke="var(--surface)" stroke-width="3"/>
+                <path d="M408 110v70M394 166h28" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+                <line x1="116" y1="70" x2="398" y2="70" stroke="var(--muted)" stroke-width="1.5"/>
+                <line x1="116" y1="149" x2="398" y2="149" stroke="var(--muted)" stroke-width="1.5"/>
+                <path d="M376 70l12-4v8zM376 149l12-4v8z" fill="var(--muted)"/>
+                <text x="122" y="62" fill="var(--muted)" font-size="12">图像顶部</text>
+                <text x="122" y="167" fill="var(--muted)" font-size="12">图像底边离地 B</text>
+                <text x="417" y="96" fill="var(--muted)" font-size="12">标准眼高 E</text>
+                <text x="56" y="113" fill="var(--accent)" font-size="13" font-weight="700" transform="rotate(-90 56 113)">图像高度 H</text>
+                <text x="238" y="87" fill="var(--muted)" font-size="12" text-anchor="middle" id="schematicTopDiff">顶部与眼位差</text>
+                <text x="270" y="218" fill="var(--muted)" font-size="12" text-anchor="middle">观看距离 D</text>
+              </svg>
+            </div>
+
+            <div class="section-heading" style="margin:18px 18px 0;align-items:center">
+              <p>结果仅在当前设备计算，不上传数据。</p>
+              <div style="display:flex;gap:8px">
+                <button class="secondary-button" id="printButton" type="button">打印</button>
+                <button class="primary-button" id="copyButton" type="button">复制结果</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="tablePage" role="tabpanel" aria-labelledby="tableTab" hidden>
+        <div class="hero">
+          <div>
+            <div class="eyebrow">EH reference</div>
+            <h1>最小元素高度对照表</h1>
+            <p>依据 BDM 敏锐度常数 200。根据观看比 D/H，在对应区间内读取最低 EH；当前计算结果会自动高亮。</p>
+          </div>
+          <div class="ratio-summary"><span>当前观看比</span><strong id="tableRatio">4.00</strong></div>
+        </div>
+
+        <section class="card table-card">
+          <div class="section-heading">
+            <div>
+              <h2>观看比与最小 EH</h2>
+              <p>观看比越大，最小元素高度要求越高</p>
+            </div>
+            <button class="secondary-button" id="backToCalcButton" type="button">返回计算器</button>
+          </div>
+          <div class="table-wrap">
+            <table aria-describedby="tableDescription">
+              <thead>
+                <tr>
+                  <th>观看比至少</th>
+                  <th>观看比不超过</th>
+                  <th>最小 EH 至少</th>
+                  <th>使用提示</th>
+                </tr>
+              </thead>
+              <tbody id="ehTableBody"></tbody>
+            </table>
+          </div>
+          <p class="sr-only" id="tableDescription">观看比等于最远观看距离除以图像高度。表中给出不同观看比范围对应的最小元素高度百分比。</p>
+
+          <div class="table-note">
+            <div class="note-tile">
+              <strong>EH 是什么</strong>
+              <p>一个字符、文字或其他信息元素的高度，占整个活动图像高度的百分比。</p>
+            </div>
+            <div class="note-tile">
+              <strong>如何使用</strong>
+              <p>计算得到观看比后，在“不超过”列找到对应区间，取该行的最小 EH。</p>
+            </div>
+            <div class="note-tile">
+              <strong>超出表格时</strong>
+              <p>表格覆盖 0.80 至 10.00。超出范围时应重新评估距离或画面尺寸。</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="page" id="guidePage" role="tabpanel" aria-labelledby="guideTab" hidden>
+        <div class="hero">
+          <div>
+            <div class="eyebrow">Calculation guide</div>
+            <h1>三个公式，看懂 BDM 计算。</h1>
+            <p>BDM 用于会议、教学、信息展示等一般图文内容；需要分析医学影像、工程图纸等细节时，应使用 ADM 计算器。</p>
+          </div>
+        </div>
+
+        <section class="card guide-card">
+          <div class="guide-grid">
+            <div class="guide-section">
+              <h3>核心关系</h3>
+              <p>设 H 为图像高度，D 为最远观看距离，p 为 EH 百分数。BDM 敏锐度常数为 200。</p>
+              <div class="formula-box">D = H × p ÷ 100 × 200 = 2 × p × H
+H = D ÷ (2 × p)
+p = D ÷ (2 × H)</div>
+              <p>公式中的 p 使用百分数数值。例如 2% 输入 2，不输入 0.02。</p>
+            </div>
+
+            <div class="guide-section">
+              <h3>画幅与观看比</h3>
+              <div class="formula-box">观看比 R = D ÷ H
+图像宽度 W = 宽高比 A × H
+图像对角线 S = √(H² + W²)</div>
+              <p>16:9 输入 1.78，16:10 输入 1.60，4:3 输入 1.33。图像尺寸指活动显示内容区域，不是设备外壳。</p>
+            </div>
+
+            <div class="guide-section">
+              <h3>最近观看距离</h3>
+              <div class="formula-box">C = 1.732 × (H + B − E)</div>
+              <p>E 是标准眼高，B 是图像底边离地高度。若 H+B−E 小于图像高度的一半，标准认为最近观看距离无法定义，但最远距离仍可计算。</p>
+            </div>
+
+            <div class="guide-section">
+              <h3>单位与结果</h3>
+              <ul>
+                <li>图像高度、观看距离、眼高和底边高度必须使用同一单位。</li>
+                <li>对角线会同时按当前单位几何计算，并换算为英寸显示。</li>
+                <li>无项目眼高数据时，页面建议坐姿暂取 1200 mm、站姿暂取 1500 mm。</li>
+                <li>计算结果保留两位小数；现场设计应结合内容、对比度和实际视线复核。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="section-heading" style="margin-top:24px;margin-bottom:12px">
+            <div>
+              <h2 style="font-size:20px">BDM 与 ADM</h2>
+              <p>先判断内容属于基础决策还是分析决策</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>项目</th>
+                  <th>BDM 基础决策</th>
+                  <th>ADM 分析决策</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>典型内容</td>
+                  <td>会议、教室、一般图文</td>
+                  <td>医学影像、图纸、法证图像</td>
+                </tr>
+                <tr>
+                  <td>核心指标</td>
+                  <td>最小元素高度 EH</td>
+                  <td>垂直图像分辨率</td>
+                </tr>
+                <tr>
+                  <td>敏锐度常数</td>
+                  <td>200</td>
+                  <td>3438</td>
+                </tr>
+                <tr>
+                  <td>最低对比度</td>
+                  <td>15:1</td>
+                  <td>50:1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>计算依据：AVIXA DISCAS · ANSI/INFOCOMM V202.01 显示图像尺寸计算方法</span>
+      <span class="copyright">© 2026 杭州恒迪视讯技术有限公司 版权所有</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const referenceRows = [
+        { min: 0.80, max: 1.00, eh: 0.50 },
+        { min: 1.00, max: 1.50, eh: 0.75 },
+        { min: 1.50, max: 2.00, eh: 1.00 },
+        { min: 2.00, max: 3.00, eh: 1.50 },
+        { min: 3.00, max: 4.00, eh: 2.00 },
+        { min: 4.00, max: 5.00, eh: 2.50 },
+        { min: 5.00, max: 6.00, eh: 3.00 },
+        { min: 6.00, max: 7.00, eh: 3.50 },
+        { min: 7.00, max: 8.00, eh: 4.00 },
+        { min: 8.00, max: 9.00, eh: 4.50 },
+        { min: 9.00, max: 10.00, eh: 5.00 }
+      ];
+
+      const unitMeta = {
+        mm: { label: "mm", mmFactor: 1, digits: 0 },
+        cm: { label: "cm", mmFactor: 10, digits: 2 },
+        m: { label: "m", mmFactor: 1000, digits: 3 }
+      };
+
+      const defaults = {
+        mm: { height: 2000, distance: 8000, eye: 1200, bottom: 900 },
+        cm: { height: 200, distance: 800, eye: 120, bottom: 90 },
+        m: { height: 2, distance: 8, eye: 1.2, bottom: 0.9 }
+      };
+
+      const els = {
+        calcTab: document.getElementById("calcTab"),
+        tableTab: document.getElementById("tableTab"),
+        guideTab: document.getElementById("guideTab"),
+        calcPage: document.getElementById("calcPage"),
+        tablePage: document.getElementById("tablePage"),
+        guidePage: document.getElementById("guidePage"),
+        heightInput: document.getElementById("heightInput"),
+        elementInput: document.getElementById("elementInput"),
+        distanceInput: document.getElementById("distanceInput"),
+        ratioInput: document.getElementById("ratioInput"),
+        eyeInput: document.getElementById("eyeInput"),
+        bottomInput: document.getElementById("bottomInput"),
+        heightHint: document.getElementById("heightHint"),
+        elementHint: document.getElementById("elementHint"),
+        distanceHint: document.getElementById("distanceHint"),
+        heightLabel: document.querySelector('label[for="heightInput"] .input-unit'),
+        distanceLabel: document.querySelector('label[for="distanceInput"] .input-unit'),
+        eyeLabel: document.querySelector('label[for="eyeInput"] .input-unit'),
+        bottomLabel: document.querySelector('label[for="bottomInput"] .input-unit'),
+        unitButtons: [...document.querySelectorAll("#unitSegment button")],
+        modeInputs: [...document.querySelectorAll('input[name="calcMode"]')],
+        ratioChips: [...document.querySelectorAll("#ratioChips .chip")],
+        mainResult: document.getElementById("mainResult"),
+        mainUnit: document.getElementById("mainUnit"),
+        resultCaption: document.getElementById("resultCaption"),
+        formulaStrip: document.getElementById("formulaStrip"),
+        ratioResult: document.getElementById("ratioResult"),
+        widthResult: document.getElementById("widthResult"),
+        diagResult: document.getElementById("diagResult"),
+        closestResult: document.getElementById("closestResult"),
+        statusBadge: document.getElementById("statusBadge"),
+        statusText: document.getElementById("statusText"),
+        resultNote: document.getElementById("resultNote"),
+        noteText: document.getElementById("noteText"),
+        ehTableBody: document.getElementById("ehTableBody"),
+        tableRatio: document.getElementById("tableRatio"),
+        schematicTopDiff: document.getElementById("schematicTopDiff"),
+        resetButton: document.getElementById("resetButton"),
+        printButton: document.getElementById("printButton"),
+        copyButton: document.getElementById("copyButton"),
+        backToCalcButton: document.getElementById("backToCalcButton")
+      };
+
+      let currentUnit = "mm";
+      let currentMode = "distance";
+      let latestSnapshot = null;
+
+      const localNumber = new Intl.NumberFormat("zh-CN", {
+        maximumFractionDigits: 2,
+        minimumFractionDigits: 0
+      });
+
+      function numberValue(input) {
+        const value = Number.parseFloat(input.value);
+        return Number.isFinite(value) ? value : NaN;
+      }
+
+      function format(value, digits = 2) {
+        if (!Number.isFinite(value)) return "—";
+        return new Intl.NumberFormat("zh-CN", {
+          maximumFractionDigits: digits,
+          minimumFractionDigits: digits === 0 ? 0 : Math.min(digits, 2)
+        }).format(value);
+      }
+
+      function updateUnitLabels() {
+        const label = unitMeta[currentUnit].label;
+        [els.heightLabel, els.distanceLabel, els.eyeLabel, els.bottomLabel].forEach((element) => {
+          element.textContent = label;
+        });
+        els.unitButtons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.unit === currentUnit));
+        });
+      }
+
+      function updateModeFields() {
+        els.heightInput.disabled = currentMode === "height";
+        els.distanceInput.disabled = currentMode !== "height";
+        els.elementInput.disabled = currentMode === "element";
+
+        els.heightHint.textContent = currentMode === "height" ? "自动" : "输入";
+        els.distanceHint.textContent = currentMode === "height" ? "输入" : "自动";
+        els.elementHint.textContent = currentMode === "element" ? "自动" : "输入";
+      }
+
+      function rowForRatio(ratio) {
+        if (!Number.isFinite(ratio)) return -1;
+        return referenceRows.findIndex((row) => ratio >= row.min - 0.00001 && ratio <= row.max + 0.00001);
+      }
+
+      function buildTable() {
+        els.ehTableBody.innerHTML = referenceRows.map((row, index) => `
+          <tr data-index="${index}">
+            <td class="num">${row.min.toFixed(2)}</td>
+            <td class="num">${row.max.toFixed(2)}</td>
+            <td class="num"><strong>${row.eh.toFixed(2)}%</strong></td>
+            <td>${row.max <= 3 ? "较近距离观看" : row.max <= 6 ? "常规会议/教学" : "远距离观看"}</td>
+          </tr>
+        `).join("");
+      }
+
+      function highlightTable(ratio) {
+        const activeIndex = rowForRatio(ratio);
+        [...els.ehTableBody.querySelectorAll("tr")].forEach((row, index) => {
+          const active = index === activeIndex;
+          row.classList.toggle("active", active);
+          row.setAttribute("aria-current", active ? "true" : "false");
+        });
+        return activeIndex;
+      }
+
+      function setMetric(element, value, unit) {
+        element.innerHTML = value === "—"
+          ? "—"
+          : `${value} <small>${unit}</small>`;
+      }
+
+      function setStatus(kind, text) {
+        els.statusBadge.classList.remove("warn", "error");
+        if (kind === "warn") els.statusBadge.classList.add("warn");
+        if (kind === "error") els.statusBadge.classList.add("error");
+        els.statusText.textContent = text;
+      }
+
+      function calculate() {
+        const inputHeight = numberValue(els.heightInput);
+        const inputDistance = numberValue(els.distanceInput);
+        const inputElement = numberValue(els.elementInput);
+        const aspect = numberValue(els.ratioInput);
+        const eye = numberValue(els.eyeInput);
+        const bottom = numberValue(els.bottomInput);
+        const unit = unitMeta[currentUnit];
+
+        let height = inputHeight;
+        let distance = inputDistance;
+        let element = inputElement;
+
+        if (currentMode === "distance") {
+          distance = 2 * inputElement * inputHeight;
+          els.distanceInput.value = Number.isFinite(distance) ? Number(distance.toFixed(6)) : "";
+        } else if (currentMode === "height") {
+          height = inputDistance / (2 * inputElement);
+          els.heightInput.value = Number.isFinite(height) ? Number(height.toFixed(6)) : "";
+        } else {
+          element = inputDistance / (2 * inputHeight);
+          els.elementInput.value = Number.isFinite(element) ? Number(element.toFixed(6)) : "";
+        }
+
+        const validCore =
+          Number.isFinite(height) && height > 0 &&
+          Number.isFinite(distance) && distance > 0 &&
+          Number.isFinite(element) && element > 0 &&
+          Number.isFinite(aspect) && aspect > 0;
+
+        if (!validCore) {
+          els.mainResult.textContent = "—";
+          els.mainUnit.textContent = "";
+          els.resultCaption.textContent = "请填写大于零的有效数值";
+          els.formulaStrip.textContent = "输入无效，无法计算";
+          setMetric(els.ratioResult, "—", "");
+          setMetric(els.widthResult, "—", "");
+          setMetric(els.diagResult, "—", "");
+          setMetric(els.closestResult, "—", "");
+          els.tableRatio.textContent = "—";
+          setStatus("error", "输入有误");
+          els.resultNote.classList.add("warn");
+          els.noteText.textContent = "请检查图像高度、观看距离、EH 和宽高比，所有数值都应大于零。";
+          highlightTable(NaN);
+          latestSnapshot = null;
+          return;
+        }
+
+        const ratio = distance / height;
+        const width = height * aspect;
+        const diagonal = Math.sqrt((height * height) + (width * width));
+        const diagonalInches = diagonal * unit.mmFactor / 25.4;
+        const topAboveEye = height + bottom - eye;
+        const closestValid = Number.isFinite(topAboveEye) && topAboveEye >= 0.5 * height;
+        const closest = 1.732 * topAboveEye;
+        const rowIndex = highlightTable(ratio);
+        const row = rowIndex >= 0 ? referenceRows[rowIndex] : null;
+        const formulaMinElement = ratio / 2;
+        const unitText = unit.label;
+
+        const modeMeta = {
+          distance: {
+            value: distance,
+            unit: unitText,
+            caption: "最远观众距离",
+            formula: `D = 2 × ${format(element, 2)} × ${format(height, unit.digits)} = ${format(distance, unit.digits)} ${unitText}`
+          },
+          height: {
+            value: height,
+            unit: unitText,
+            caption: "最小图像高度",
+            formula: `H = ${format(distance, unit.digits)} ÷ (2 × ${format(element, 2)}) = ${format(height, unit.digits)} ${unitText}`
+          },
+          element: {
+            value: element,
+            unit: "%",
+            caption: "最小元素高度 EH",
+            formula: `EH = ${format(distance, unit.digits)} ÷ (2 × ${format(height, unit.digits)}) = ${format(element, 2)}%`
+          }
+        }[currentMode];
+
+        els.mainResult.textContent = format(modeMeta.value, modeMeta.unit === "%" ? 2 : unit.digits);
+        els.mainUnit.textContent = modeMeta.unit;
+        els.resultCaption.textContent = modeMeta.caption;
+        els.formulaStrip.textContent = modeMeta.formula;
+        setMetric(els.ratioResult, format(ratio, 2), "");
+        setMetric(els.widthResult, format(width, unit.digits), unitText);
+        setMetric(els.diagResult, format(diagonalInches, 1), "英寸");
+        setMetric(
+          els.closestResult,
+          closestValid ? format(closest, unit.digits) : "不可定义",
+          closestValid ? unitText : ""
+        );
+        els.tableRatio.textContent = format(ratio, 2);
+        els.schematicTopDiff.textContent = `顶部高出眼位 ${format(topAboveEye, unit.digits)} ${unitText}`;
+
+        let statusKind = "ok";
+        let statusText = "符合参考范围";
+        let note = "";
+
+        if (!row) {
+          statusKind = "warn";
+          statusText = "超出 EH 参考表";
+          note = `当前观看比为 ${format(ratio, 2)}，超出 0.80–10.00 的参考范围。建议重新评估观看距离或图像尺寸。`;
+        } else if (element + 0.00001 < formulaMinElement) {
+          statusKind = "warn";
+          statusText = "EH 低于建议值";
+          note = `当前观看比为 ${format(ratio, 2)}；按公式最低 EH 约为 ${format(formulaMinElement, 2)}%，当前为 ${format(element, 2)}%。`;
+        } else {
+          note = `当前观看比为 ${format(ratio, 2)}；EH 参考表对应最低元素高度为 ${format(row.eh, 2)}%，当前 EH 为 ${format(element, 2)}%。`;
+        }
+
+        if (!closestValid) {
+          statusKind = "warn";
+          statusText = "最近距离不可定义";
+          note += " H+B−E 小于图像高度的一半，因此最近观看距离无法按标准定义。";
+        }
+
+        setStatus(statusKind, statusText);
+        els.resultNote.classList.toggle("warn", statusKind !== "ok");
+        els.noteText.textContent = note;
+
+        latestSnapshot = {
+          mode: modeMeta.caption,
+          result: `${format(modeMeta.value, modeMeta.unit === "%" ? 2 : unit.digits)} ${modeMeta.unit}`,
+          height: `${format(height, unit.digits)} ${unitText}`,
+          distance: `${format(distance, unit.digits)} ${unitText}`,
+          element: `${format(element, 2)}%`,
+          ratio: format(ratio, 2),
+          width: `${format(width, unit.digits)} ${unitText}`,
+          diagonal: `${format(diagonalInches, 1)} 英寸`,
+          closest: closestValid ? `${format(closest, unit.digits)} ${unitText}` : "不可定义",
+          note
+        };
+      }
+
+      function switchUnit(nextUnit) {
+        if (nextUnit === currentUnit || !unitMeta[nextUnit]) return;
+        const oldFactor = unitMeta[currentUnit].mmFactor;
+        const newFactor = unitMeta[nextUnit].mmFactor;
+        [els.heightInput, els.distanceInput, els.eyeInput, els.bottomInput].forEach((input) => {
+          const value = numberValue(input);
+          if (Number.isFinite(value)) {
+            input.value = Number((value * oldFactor / newFactor).toFixed(8));
+          }
+        });
+        currentUnit = nextUnit;
+        updateUnitLabels();
+        calculate();
+      }
+
+      function applyDefaults() {
+        const values = defaults[currentUnit];
+        els.heightInput.value = values.height;
+        els.distanceInput.value = values.distance;
+        els.eyeInput.value = values.eye;
+        els.bottomInput.value = values.bottom;
+        els.elementInput.value = 2;
+        els.ratioInput.value = 1.78;
+        currentMode = "distance";
+        els.modeInputs.forEach((input) => {
+          input.checked = input.value === currentMode;
+        });
+        els.ratioChips.forEach((chip) => {
+          chip.setAttribute("aria-pressed", String(Number(chip.dataset.ratio) === 1.78));
+        });
+        updateModeFields();
+        calculate();
+      }
+
+      function activatePage(pageName) {
+        const pages = {
+          calc: [els.calcTab, els.calcPage],
+          table: [els.tableTab, els.tablePage],
+          guide: [els.guideTab, els.guidePage]
+        };
+        Object.entries(pages).forEach(([name, [tab, page]]) => {
+          const active = name === pageName;
+          tab.setAttribute("aria-selected", String(active));
+          page.hidden = !active;
+        });
+      }
+
+      [els.heightInput, els.elementInput, els.distanceInput, els.ratioInput, els.eyeInput, els.bottomInput].forEach((input) => {
+        input.addEventListener("input", () => {
+          if (input === els.ratioInput) {
+            const value = numberValue(input);
+            els.ratioChips.forEach((chip) => {
+              chip.setAttribute("aria-pressed", String(Math.abs(Number(chip.dataset.ratio) - value) < 0.005));
+            });
+          }
+          calculate();
+        });
+      });
+
+      els.modeInputs.forEach((input) => {
+        input.addEventListener("change", () => {
+          if (!input.checked) return;
+          currentMode = input.value;
+          updateModeFields();
+          calculate();
+        });
+      });
+
+      els.unitButtons.forEach((button) => {
+        button.addEventListener("click", () => switchUnit(button.dataset.unit));
+      });
+
+      els.ratioChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          els.ratioInput.value = chip.dataset.ratio;
+          els.ratioChips.forEach((item) => {
+            item.setAttribute("aria-pressed", String(item === chip));
+          });
+          calculate();
+        });
+      });
+
+      els.resetButton.addEventListener("click", applyDefaults);
+      els.printButton.addEventListener("click", () => window.print());
+      els.backToCalcButton.addEventListener("click", () => activatePage("calc"));
+      els.calcTab.addEventListener("click", () => activatePage("calc"));
+      els.tableTab.addEventListener("click", () => activatePage("table"));
+      els.guideTab.addEventListener("click", () => activatePage("guide"));
+
+      els.copyButton.addEventListener("click", async () => {
+        if (!latestSnapshot) return;
+        const text = [
+          "BDM 显示屏计算结果",
+          `${latestSnapshot.mode}：${latestSnapshot.result}`,
+          `图像高度：${latestSnapshot.height}`,
+          `最远观看距离：${latestSnapshot.distance}`,
+          `最小元素高度 EH：${latestSnapshot.element}`,
+          `观看比：${latestSnapshot.ratio}`,
+          `图像宽度：${latestSnapshot.width}`,
+          `图像对角线：${latestSnapshot.diagonal}`,
+          `最近观看距离：${latestSnapshot.closest}`,
+          `说明：${latestSnapshot.note}`
+        ].join("\n");
+        const originalText = els.copyButton.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          els.copyButton.textContent = "已复制";
+        } catch {
+          const area = document.createElement("textarea");
+          area.value = text;
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          area.remove();
+          els.copyButton.textContent = "已复制";
+        }
+        window.setTimeout(() => {
+          els.copyButton.textContent = originalText;
+        }, 1300);
+      });
+
+      buildTable();
+      updateUnitLabels();
+      updateModeFields();
+      calculate();
+    })();
+  </script>
+</body>
+</html>

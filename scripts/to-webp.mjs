@@ -2,10 +2,10 @@
 /**
  * 把 png / jpg / jpeg / gif / bmp 转成 WebP（网站只收 WebP 的入口脚本）。
  *
- * 为什么必须有这一步：站点的图片管线（optimize-images / gen-image-variants /
- * doctor 的尺寸校验）**只认 .webp**。设计给的图、官网扒下来的图通常还是 png/jpg，
+ * 为什么必须有这一步：站点的图片管线（optimize-images / gen-image-variants）
+ * 主要面向 WebP。设计给的图、官网扒下来的图通常还是 png/jpg，
  * 直接丢进 src/assets/images/ 会得到一个更糟的结果 ——
- * 文件进了仓库、doctor 看不见它（只扫 .webp），页面还得靠 PNG 原图渲染。
+ * 文件进了仓库，页面还得下载 PNG 原图，也没有对应的卡片变体。
  *
  * 这个脚本负责「进门前那一步」：
  *   1. ffmpeg 转码为 WebP（默认质量 82，q 越高越清晰、体积越大）
@@ -19,10 +19,10 @@
  *   pnpm towebp 下载 --quality 90                 # 提高画质（默认 82）
  *   pnpm towebp 下载 --force                      # 覆盖已存在的同名 .webp
  *
- * 转完记得接着做两件事（见 BRAND_GUIDE.md「加图片」）：
+ * 转完记得接着做两件事（见 docs/CONTENT_GUIDE.md「加图片」）：
  *   1. 文件名改成资源 key 规范，如 w1-1.webp / h1-1.webp
- *   2. 在 src/data/productImages.ts 里 import 并登记 key
- * 然后 `pnpm run doctor` 会告诉你还差什么。
+ *   2. 在业务 JSON 里用这个文件名（不含扩展名）作为图片 key
+ * 然后运行 `pnpm run verify` 并检查对应页面。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -194,7 +194,7 @@ function main() {
   if (done) {
     console.log(
       '[webp] 源文件保留未删（确认无误后自行清理）。\n' +
-        '[webp] 下一步：按资源 key 规范重命名 → 登记到 productImages.ts → pnpm run doctor'
+        '[webp] 下一步：按资源 key 规范重命名 → 在业务 JSON 中引用 key → pnpm run verify'
     );
   }
   if (failed) process.exitCode = 1;

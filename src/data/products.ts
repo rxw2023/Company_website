@@ -4,10 +4,10 @@
  * 数据本体在 ./products.json。首页卡片、产品详情、站内搜索、sitemap、
  * 预渲染 SEO、AI 客服知识库、index.html 的 ItemList 全部从这里派生。
  *
- * 为什么放 JSON 而不是 .ts：Node 构建脚本（prerender.js / sitemap-generator.js /
- * scripts/doctor.mjs）也要读同一份数据，JSON 对浏览器和 Node 都零成本。
+ * 为什么放 JSON 而不是 .ts：Node 构建脚本（prerender.js / sitemap-generator.js）
+ * 也要读同一份数据，JSON 对浏览器和 Node 都零成本。
  *
- * 改产品信息 → 只改 products.json → 跑 `pnpm run doctor` 校验 → 重新构建。
+ * 改产品信息 → 只改 products.json → 跑 `pnpm run verify` → 检查对应页面。
  */
 import catalog from './products.json';
 
@@ -20,6 +20,8 @@ export interface KeySpec {
 
 export interface Product {
   id: string;
+  /** 2026-12 线上版的语义化 URL slug，如 ma600d / mt200；旧 id 链接由 nginx 301 过来 */
+  slug?: string;
   /**
    * 所属品牌 id，取值必须是 src/data/brands.json 里登记过的品牌。
    * 省略时视为主品牌（brands.json 里 isPrimary 的那个），
@@ -39,7 +41,7 @@ export interface Product {
   images: string[];
   /** 彩页文件名，对应 assets/pdf/<pdf> */
   pdf: string;
-  /** 已知的资料问题，doctor 会提示 */
+  /** 已知的资料问题备注 */
   pdfNote?: string;
   /** 首页卡片文案 */
   cardDesc: string;
@@ -61,7 +63,7 @@ export interface Bundle {
   condition: string;
   products: string[];
   note: string;
-  /** 需求标签。取值必须来自 TAGS，doctor 会校验 */
+  /** 需求标签。取值必须来自 TAGS */
   tags: string[];
   /** 面积下限（㎡）。null = 不限制 */
   areaMin: number | null;
@@ -70,6 +72,7 @@ export interface Bundle {
 }
 
 interface Catalog {
+  seoDescription?: string;
   site: {
     url: string;
     name: string;
@@ -91,6 +94,7 @@ const typed = catalog as unknown as Catalog;
 
 export const SITE = typed.site;
 export const CATEGORIES: readonly string[] = typed.categories;
+export const PRODUCT_SEO_DESCRIPTION: string = typed.seoDescription ?? '';
 
 /** 按官网展示顺序排列的产品列表 */
 export const PRODUCTS: readonly Product[] = typed.products;
@@ -100,20 +104,29 @@ export const BUNDLES: readonly Bundle[] = typed.bundles;
 
 /**
  * 选型器的匹配逻辑与标签定义在 bundleMatch.ts —— 本文件 import 了 JSON，
- * Node 无法直接加载（缺 import attribute），motion-check 就断言不了。
- * 那边是纯逻辑模块，按本仓库的惯例（fieldMath / soundFieldMath）由使用方直接引用。
+ * 那边是只依赖类型的纯逻辑模块，便于独立验证和复用。
  */
 
 const BY_ID: Record<string, Product> = Object.fromEntries(
   PRODUCTS.map((p) => [p.id, p])
 );
+const BY_SLUG: Record<string, Product> = Object.fromEntries(
+  PRODUCTS.filter((p) => p.slug).map((p) => [p.slug as string, p])
+);
 
-export function getProduct(id: string): Product | undefined {
-  return BY_ID[id];
+/** 同时支持旧数字 id（a1）与新 slug（mc10），与线上 nginx 301 后的 URL 保持一致 */
+export function getProduct(idOrSlug: string | undefined): Product | undefined {
+  if (!idOrSlug) return undefined;
+  return BY_SLUG[idOrSlug] ?? BY_ID[idOrSlug];
 }
 
-export function productPath(id: string): string {
-  return `/product/${id}`;
+export function getProductId(idOrSlug: string | undefined): string | undefined {
+  return getProduct(idOrSlug)?.id;
+}
+
+export function productPath(idOrSlug: string): string {
+  const p = getProduct(idOrSlug);
+  return `/product/${p?.slug ?? idOrSlug}`;
 }
 
 /**

@@ -10,6 +10,15 @@ import LoadingScreen from "@/components/LoadingScreen";
 const ProductDetailPage = lazy(() => import("@/pages/ProductDetailPage"));
 const CaseDetailPage = lazy(() => import("@/pages/CaseDetailPage"));
 const FaqPage = lazy(() => import("@/pages/FaqPage"));
+// 产品中心 / 案例列表 / 见解 / 工具 / 品牌产品 / 联系 / 邮箱
+const ProductsListPage = lazy(() => import("@/pages/ProductsListPage"));
+const CasesListPage = lazy(() => import("@/pages/CasesListPage"));
+const InsightsListPage = lazy(() => import("@/pages/InsightsListPage"));
+const ArticleDetailPage = lazy(() => import("@/pages/ArticleDetailPage"));
+const ToolPage = lazy(() => import("@/pages/ToolPage"));
+const BrandProductPage = lazy(() => import("@/pages/BrandProductPage"));
+const ContactPage = lazy(() => import("@/pages/ContactPage"));
+const MailPage = lazy(() => import("@/pages/MailPage"));
 
 function PageLoading() {
   return (
@@ -79,11 +88,8 @@ export default function App() {
      * 系统的「减弱动态效果」偏好 —— 自动跳过位移/缩放等 transform 动画，
      * 只保留透明度过渡。
      *
-     * 注意：以下三类**不受此配置管控**，各自做了显式降级：
-     *   · 命令式动画（animate()）—— LoadingScreen 进度条
-     *   · 直接绑定的 motion value（useScroll/useTransform）—— 首页 hero 与 CTA 视差
-     *   · Canvas 绘制 —— SoundField 声场、Ma600dCurtain 拾音场帷幕
-     * 另有纯 CSS 动画与过渡，由 src/index.css 的 prefers-reduced-motion 兜底。
+     * 另有命令式动画（LoadingScreen 进度条）、framer-motion 的 motion value
+     * 与纯 CSS 动画/过渡，由各自逻辑和 src/index.css 的 prefers-reduced-motion 兜底。
      */
     <MotionConfig reducedMotion="user">
       <SkipToContent />
@@ -95,6 +101,16 @@ export default function App() {
           <Route path="/product/:id" element={<ProductDetailPage />} />
           <Route path="/case/:id" element={<CaseDetailPage />} />
           <Route path="/faq" element={<FaqPage />} />
+          <Route path="/products" element={<ProductsListPage />} />
+          <Route path="/products/:brand" element={<ProductsListPage />} />
+          <Route path="/cases" element={<CasesListPage />} />
+          <Route path="/insights" element={<InsightsListPage />} />
+          <Route path="/insights/tools/:slug" element={<ToolPage />} />
+          <Route path="/insights/:slug" element={<ArticleDetailPage />} />
+          <Route path="/hravc/:slug" element={<BrandProductPage />} />
+          <Route path="/vancsys/:slug" element={<BrandProductPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/mail" element={<MailPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>

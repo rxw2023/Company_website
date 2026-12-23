@@ -29,6 +29,10 @@ function sitemapPlugin() {
 
       const { site, products } = readData('products.json');
       const { cases } = readData('cases.json');
+      const { brands } = readData('brands.json');
+      const brandProducts = readData('brandProducts.json');
+      const { articles } = readData('articles.json');
+      const { tools } = readData('tools.json');
 
       // 构建日期作为 lastmod（内容在构建时重新生成）
       const lastmod = new Date().toISOString().slice(0, 10);
@@ -36,14 +40,37 @@ function sitemapPlugin() {
       const urls = [
         { loc: '/', priority: '1.0', changefreq: 'weekly' },
         { loc: '/faq', priority: '0.8', changefreq: 'monthly' },
+        { loc: '/products', priority: '0.9', changefreq: 'weekly' },
+        // 品牌产品中心：主品牌已由 /products 承担，其余品牌各自一页
+        ...brands
+          .filter((b) => !b.isPrimary)
+          .map((b) => ({ loc: `/products/${b.id}`, priority: '0.8', changefreq: 'weekly' })),
+        { loc: '/cases', priority: '0.8', changefreq: 'weekly' },
+        { loc: '/contact', priority: '0.7', changefreq: 'monthly' },
         ...products.map((p) => ({
-          loc: `/product/${p.id}`,
+          loc: `/product/${p.slug ?? p.id}`,
           priority: '0.9',
           changefreq: 'monthly',
         })),
         ...cases.map((c) => ({
-          loc: `/case/${c.id}`,
+          loc: `/case/${c.slug ?? c.id}`,
           priority: '0.7',
+          changefreq: 'monthly',
+        })),
+        { loc: '/insights', priority: '0.8', changefreq: 'weekly' },
+        ...articles.map((a) => ({
+          loc: `/insights/${a.id}`,
+          priority: '0.7',
+          changefreq: 'monthly',
+        })),
+        ...tools.map((t) => ({
+          loc: `/insights/tools/${t.id}`,
+          priority: '0.6',
+          changefreq: 'monthly',
+        })),
+        ...brandProducts.map((p) => ({
+          loc: `${p.brand === 'wanshi' ? '/vancsys' : '/hravc'}/${p.id}`,
+          priority: '0.8',
           changefreq: 'monthly',
         })),
       ];
@@ -69,7 +96,7 @@ ${urls
       }
       fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap);
       console.log(
-        `[Sitemap] Generated ${urls.length} URLs (${products.length} 产品 + ${cases.length} 案例) → dist/sitemap.xml`
+        `[Sitemap] Generated ${urls.length} URLs (${products.length} 产品 + ${cases.length} 案例 + ${articles.length} 文章 + ${brandProducts.length} 品牌长详情 + ${tools.length} 工具) → dist/sitemap.xml`
       );
     },
   };

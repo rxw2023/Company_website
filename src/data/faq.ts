@@ -16,9 +16,11 @@ export interface FaqItem {
 }
 
 interface FaqCatalog {
+  seoDescription?: string;
   items: FaqItem[];
 }
 
 const typed = catalog as unknown as FaqCatalog;
 
 export const FAQ_ITEMS: readonly FaqItem[] = typed.items;
+export const FAQ_SEO_DESCRIPTION: string = typed.seoDescription ?? '';

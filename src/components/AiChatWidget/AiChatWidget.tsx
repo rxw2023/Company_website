@@ -125,7 +125,7 @@ export default function AiChatWidget() {
               borderRadius: '50%',
               background: C.primary,
               opacity: 0.18,
-              animation: 'hd-pulse-ring 2.4s cubic-bezier(0.22,1,0.36,1) infinite',
+              display: 'none',
               pointerEvents: 'none',
             }}
           />
@@ -133,7 +133,7 @@ export default function AiChatWidget() {
         <motion.button
           onClick={() => setIsOpen(!isOpen)}
           initial={false}
-          whileHover={{ scale: 1.08, y: -1 }}
+          whileHover={{ scale: 1.03, y: -2 }}
           whileTap={{ scale: 0.94 }}
           transition={{ type: 'spring', stiffness: 400, damping: 22 }}
           aria-label={isOpen ? '关闭助手' : '打开知识助手'}
@@ -141,9 +141,9 @@ export default function AiChatWidget() {
             position: 'relative',
             width: 56, height: 56, borderRadius: '50%',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: `linear-gradient(135deg, ${C.primary} 0%, ${C.primaryActive} 100%)`,
+            background: C.primary,
             border: 'none', cursor: 'pointer',
-            boxShadow: '0 10px 28px -8px rgba(169,88,62,0.55), 0 2px 6px -2px rgba(20,20,19,0.18)',
+            boxShadow: '0 10px 28px -8px rgba(169,88,62,0.55), 0 2px 6px -2px rgba(0,0,0,0.18)',
             pointerEvents: 'auto',
           }}
         >
@@ -197,14 +197,14 @@ export default function AiChatWidget() {
               maxHeight: 'calc(100vh - 120px)',
               background: C.canvas,
               border: `1px solid ${C.hairline}`,
-              boxShadow: '0 24px 60px -20px rgba(20,20,19,0.28), 0 4px 12px -4px rgba(20,20,19,0.10)',
+              boxShadow: '0 24px 60px -20px rgba(0,0,0,0.28), 0 4px 12px -4px rgba(0,0,0,0.10)',
             }}
           >
             {/* 头部 */}
             <div
               className="flex items-center justify-between px-4 py-3 shrink-0"
               style={{
-                background: `linear-gradient(135deg, ${C.primary} 0%, ${C.primaryActive} 100%)`,
+                background: C.primary,
                 borderBottom: `1px solid ${C.hairline}`,
               }}
             >
@@ -218,7 +218,7 @@ export default function AiChatWidget() {
                 <div>
                   <p style={{
                     color: '#fff', fontSize: 15, fontWeight: 500, lineHeight: 1.2,
-                    fontFamily: '"Cormorant Garamond", Georgia, serif',
+                    fontFamily: 'var(--font-display)',
                     letterSpacing: '-0.01em',
                   }}>
                     恒迪知识助手

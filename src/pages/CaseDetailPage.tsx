@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { Header } from '../components/Header';
+import { useParams } from 'react-router-dom';
+import Header from '../components/Header';
 import Navigation from '../components/Navigation';
 import { motion } from 'framer-motion';
 import SeoHead from '../components/SeoHead';
+import NotFoundPage from './NotFoundPage';
 import {
   responsiveImageByUrl,
   CASE_IMAGE_SIZES,
@@ -11,7 +12,7 @@ import {
 } from '../data/responsiveImage';
 import { CASE_IMAGE_BY_KEY, CASE_VIDEO_BY_KEY } from '../data/productImages';
 import { getCaseDetail } from '../data/caseDetails';
-import { getCase, casePath } from '../data/cases';
+import { getCase, getCaseId, casePath } from '../data/cases';
 import type { CaseTagColor } from '../data/caseDetails';
 function ImageLightbox({ 
   isOpen, 
@@ -126,7 +127,6 @@ const tagColorClasses: Record<CaseTagColor, string> = {
 };
 export default function CaseDetailPage() {
   const { id } = useParams();
-  const navigate = useNavigate();
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [showLightbox, setShowLightbox] = useState(false);
   const [currentLightboxIndex, setCurrentLightboxIndex] = useState(0);
@@ -146,12 +146,15 @@ export default function CaseDetailPage() {
    * 详情级与卡片级分两个文件（见 src/data/caseDetails.ts 的说明）。
    * 页面需要两边：正文来自 detail，meta description 来自 card。
    */
-  const caseItem = getCaseDetail(id);
-  const card = getCase(id);
+  // 新版案例 URL 是语义化 slug（/case/hkust），旧数字 id（/case/e1）也要能用：
+  // 先经 getCaseId 归一到 id，再分别查详情与卡片。都查不到才落到 404。
+  const caseId = getCaseId(id) ?? id;
+  const caseItem = getCaseDetail(caseId);
+  const card = getCase(caseId);
   /**
    * JSON 里只存资源 key，这里映射成打包后的 URL。
-   * 映射表里查不到的 key 会得到 undefined —— 过滤掉而不是渲染出 src={undefined}，
-   * doctor 会另外校验「cases.json 里的每个 key 都在映射表里」。
+   * 映射表里查不到的 key 会得到 undefined —— 过滤掉而不是渲染出 src={undefined}。
+   * 新增案例图片后请确认 cases.json / caseDetails.json 中的 key 都有对应文件。
    */
   const images = (caseItem?.images ?? [])
     .map((key) => CASE_IMAGE_BY_KEY[key])
@@ -160,8 +163,7 @@ export default function CaseDetailPage() {
     .map((key) => CASE_VIDEO_BY_KEY[key])
     .filter((url): url is string => Boolean(url));
   if (!caseItem || !card) {
-    navigate('/');
-    return null;
+    return <NotFoundPage />;
   }
   const openLightbox = (index: number) => {
     setCurrentLightboxIndex(index);
@@ -209,14 +211,14 @@ export default function CaseDetailPage() {
       />
       <Navigation />
       <div id="main-content" tabIndex={-1} className="min-h-screen text-[var(--warm-body)] pt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 sm:py-24">
           <Header 
             showAiSpeechLogo={true}
           />
           <div className="mt-6 sm:mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
             {/* 图片展示区域 */}
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-[var(--warm-ink)] flex items-center gap-2">
+              <h3 className="text-2xl font-semibold text-[var(--warm-ink)] flex items-center gap-2">
                 <i className="fa-solid fa-images text-[var(--warm-primary)]"></i>
                 案例图片
               </h3>
@@ -251,7 +253,7 @@ export default function CaseDetailPage() {
                       <img 
                         {...responsiveImageByUrl(image, THUMB_SIZES)}
                         src={image} 
-                        alt={`缩略图 ${index + 1}`}
+                        alt={`${caseItem.detailTitle} 图片 ${index + 1}`}
                         className="w-full h-full object-cover"
                         loading="lazy"
                         decoding="async"
@@ -263,7 +265,7 @@ export default function CaseDetailPage() {
               {/* 视频展示区域 */}
               {videos.length > 0 && (
                 <div className="space-y-3">
-                  <h3 className="text-lg font-semibold text-[var(--warm-ink)] flex items-center gap-2">
+                  <h3 className="text-2xl font-semibold text-[var(--warm-ink)] flex items-center gap-2">
                     <i className="fa-solid fa-video text-[var(--warm-primary)]"></i>
                     案例视频
                   </h3>
@@ -282,7 +284,7 @@ export default function CaseDetailPage() {
             {/* 案例信息区域 */}
             <div>
               <div className="flex items-center gap-3 mb-6 flex-wrap">
-                <h1 className="text-xl sm:text-2xl font-bold">{caseItem.detailTitle}</h1>
+                <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.02em]">{caseItem.detailTitle}</h1>
                 {caseItem.detailTag && (
                   <span className={`${tagColorClasses[caseItem.tagColor || 'red']} text-white text-sm px-3 py-1 rounded transition-colors`}>
                     {caseItem.detailTag}

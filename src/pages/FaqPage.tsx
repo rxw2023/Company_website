@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Header } from '../components/Header';
+import Header from '../components/Header';
 import Navigation from '../components/Navigation';
 import SeoHead from '../components/SeoHead';
-import { FAQ_ITEMS as faqData } from '../data/faq';
+import { FAQ_ITEMS as faqData, FAQ_SEO_DESCRIPTION } from '../data/faq';
 
 
 
@@ -36,7 +36,7 @@ export default function FaqPage() {
     <div id="main-content" tabIndex={-1} className="min-h-screen bg-[var(--warm-canvas)] text-[var(--warm-body)] pt-16">
       <SeoHead
         title="常见问题 FAQ"
-        description="恒迪视讯常见问题解答，涵盖公司服务、思必驰AISPEECH产品特点、安装技术、应用场景等，快速了解专业音视频解决方案。"
+        description={FAQ_SEO_DESCRIPTION}
         url="/faq"
         breadcrumbs={[
           { name: '首页', url: '/' },
@@ -46,12 +46,12 @@ export default function FaqPage() {
       {/* FAQ Schema */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+      <div className="max-w-4xl mx-auto px-6 lg:px-8 py-16 sm:py-24">
         <Header />
 
         <div className="mt-8">
-          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--warm-ink)] mb-2">常见问题</h1>
-          <p className="text-[var(--warm-muted)] mb-8">关于恒迪视讯与思必驰AISPEECH产品的常见问题解答</p>
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.02em] text-[var(--warm-ink)] mb-2">常见问题</h1>
+          <p className="text-[var(--warm-muted)] mb-8">关于恒迪视讯、思必驰 AISPEECH 与玩视智能 VANCSYS 音视频产品的常见问题解答</p>
 
           {/* 分类筛选 */}
           <div className="flex flex-wrap gap-2 mb-8">
@@ -61,7 +61,7 @@ export default function FaqPage() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all active:scale-95 ${
                   activeCategory === cat
-                    ? 'bg-[var(--warm-ink)] text-white'
+                ? 'bg-[var(--warm-primary)] text-white'
                     : 'bg-[var(--warm-canvas)] border border-[var(--warm-hairline)] text-[var(--warm-body)] hover:border-[var(--warm-primary)]'
                 }`}
               >
@@ -75,7 +75,7 @@ export default function FaqPage() {
             {filtered.map((item, index) => (
               <div
                 key={index}
-                className="bg-[var(--warm-canvas)] rounded-xl border border-[var(--warm-hairline)] overflow-hidden"
+                className="bg-[var(--warm-surface)] rounded-xl border border-transparent overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.04)]"
               >
                 <button
                   className="w-full text-left px-5 py-4 flex justify-between items-start gap-4 hover:bg-[var(--warm-card-hover)] transition-colors"
@@ -97,11 +97,11 @@ export default function FaqPage() {
 
           {/* 联系引导 */}
           <div className="mt-12 bg-[var(--warm-surface)] rounded-xl p-6 text-center">
-            <h2 className="font-semibold text-lg mb-2 text-[var(--warm-ink)]">还有其他问题？</h2>
+            <h2 className="text-2xl font-semibold mb-2 text-[var(--warm-ink)]">还有其他问题？</h2>
             <p className="text-[var(--warm-muted)] text-sm mb-4">联系我们的专业顾问，获取个性化解决方案</p>
             <a
               href="tel:18814845538"
-              className="inline-block bg-[var(--warm-primary)] text-white px-6 py-2.5 rounded-[8px] text-sm font-medium hover:bg-[var(--warm-primary-active)] transition-all active:scale-[0.97]"
+              className="inline-block bg-[var(--warm-primary)] text-white px-6 py-3 rounded-full text-[17px] leading-none font-medium shadow-[0_4px_14px_rgba(0,113,227,0.30)] hover:bg-[var(--warm-primary-active)] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,113,227,0.40)] transition-all active:scale-[0.96]"
             >
               致电 18814845538
             </a>

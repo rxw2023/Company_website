@@ -13,9 +13,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        body: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        display: ['var(--font-display)'],
+        body: ['var(--font-body)'],
+        mono: ['var(--font-mono)'],
       },
       colors: {
         // 引用 src/index.css 里的 CSS 自定义属性，不再重复写死色值。
@@ -38,8 +38,13 @@ export default {
         },
       },
       borderRadius: {
-        'btn': '8px',
-        'card': '12px',
+        // Apple：按钮 999px（全圆角）、卡片 24px、输入框 12px、产品图 18px
+        'btn': '999px',
+        'card': '24px',
+        'lg': '12px',
+        'xl': '24px',
+        '2xl': '24px',
+        '3xl': '32px',
       },
     },
   },

@@ -1,5 +1,6 @@
 {
   "$comment": "FAQ 单一事实源。FaqPage（展示）与 Navigation（站内搜索索引）都从这里读取，避免两处各存一份而漂移。分类不单独声明：FaqPage 按 items 里 category 的首次出现顺序推导（prefetch 的分组同理），原先并列的 categories 数组已证明与推导结果完全一致、且无人读取，故删除。",
+  "seoDescription": "恒迪视讯常见问题：代理品牌与主营产品、会议室选型、安装与级联、售后支持，以及 MC10 / MA600D / MCS06 / C40T / C60 / M12 等设备的常见技术问答；并新增玩视智能 VANCSYS JPEG2000 AV over IP 系统的交换机配置、PoE 供电、光纤切换与第三方中控对接等工程部署问答。",
   "items": [
     {
       "category": "公司与服务",
@@ -105,6 +106,31 @@
       "category": "应用场景",
       "question": "已有哪些知名客户案例？",
       "answer": "恒迪视讯已服务香港科技大学、上海交通大学、华东师范大学、北京理工大学、成都大学、上海交通大学医学院附属仁济医院、国泰基金、苏州独墅湖世尊酒店、国际陆港集团等多家知名机构。"
+    },
+    {
+      "category": "AV over IP 工程部署",
+      "question": "网络交换机有什么强制要求？",
+      "answer": "必须使用支持千兆带宽、8KB 巨帧（Jumbo Frame）和 IGMP Snooping 的三层网管型交换机（同一 AV VLAN 内需开启一个 IGMP Querier 并关闭未知组播泛洪）。普通非网管办公交换机不可用。"
+    },
+    {
+      "category": "AV over IP 工程部署",
+      "question": "如果现场交换机不支持 PoE 供电怎么办？",
+      "answer": "三款设备包装内均标配对应的直流电源适配器（NH-BJ12ARU-2T 与 NH-BJ12ARU-2R 配 DC 12V/2.5A，NG-CTL100A 配 DC 12V/1A 带锁电源），未接入 PoE 交换机时使用本地电源供电即可；接入 PoE 交换机时则无需外接电源。"
+    },
+    {
+      "category": "AV over IP 工程部署",
+      "question": "NH-BJ12ARU-2R 接了光纤但无法连线如何排查？",
+      "answer": "设备出厂默认传输介质为铜口模式（CPP）。使用光纤布线时，需在前面板菜单的 Fiber/Copper 页面将其切换为光纤模式（FIB），确保设置与实际线缆一致。"
+    },
+    {
+      "category": "AV over IP 工程部署",
+      "question": "NG-CTL100A 的 VIDEO LAN 口需要手动配置 IP 吗？",
+      "answer": "不需要。VIDEO LAN 口建议保持出厂自动管理模式（默认 169.254.8.100），由控制器自动为编解码节点分配地址；日常集成仅需按现场网段配置 CONTROL LAN 口（默认 192.168.6.100 / http://controller.local）即可。"
+    },
+    {
+      "category": "AV over IP 工程部署",
+      "question": "第三方中控系统如何对接整套系统？",
+      "answer": "第三方中控（如 Crestron、Extron、AMX、Q-SYS、Biamp Tesira、Control4、Home Assistant 等）只需通过 TCP 23（Telnet）连接 NG-CTL100A 的 CONTROL LAN IP，即可按编解码编号统一调度全网切换、开关画、静音、冻结及拼接墙场景；单机模式亦支持直连节点 80 端口控制。"
     }
   ]
 }

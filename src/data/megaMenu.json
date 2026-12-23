@@ -1,0 +1,116 @@
+{
+  "groups": [
+    {
+      "id": "audio",
+      "label": "会议音频",
+      "en": "CONFERENCE AUDIO",
+      "blurb": "从吸顶阵列到桌面矩阵，覆盖会议室拾音、扩声与音箱。",
+      "columns": [
+        {
+          "id": "ceiling-mic",
+          "label": "吸顶麦克风",
+          "items": [
+            "a1",
+            "a3",
+            "a7",
+            "a11"
+          ]
+        },
+        {
+          "id": "matrix-mic",
+          "label": "矩阵麦克风",
+          "items": [
+            "a2",
+            "a12"
+          ]
+        },
+        {
+          "id": "speaker",
+          "label": "会议音箱",
+          "items": [
+            "a6",
+            "a8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "label": "视频追踪",
+      "en": "VIDEO TRACKING",
+      "blurb": "会议室摄像机与 AI 声像追踪主机，声音到哪里镜头到哪里。",
+      "columns": [
+        {
+          "id": "camera",
+          "label": "会议摄像机",
+          "items": [
+            "a4",
+            "a9"
+          ]
+        },
+        {
+          "id": "tracking",
+          "label": "声像追踪主机",
+          "items": [
+            "a5",
+            "a20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "av-over-ip",
+      "label": "分布式传输",
+      "en": "AV OVER IP",
+      "blurb": "标准千兆网视觉无损 4K60，JPEG2000 光铜一体编解码与集中控制。",
+      "columns": [
+        {
+          "id": "jpeg2000",
+          "label": "JPEG2000 编解码器",
+          "items": [
+            "w1",
+            "w2"
+          ]
+        },
+        {
+          "id": "controller",
+          "label": "系统控制器",
+          "items": [
+            "w3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "label": "控制与协作",
+      "en": "CONTROL & COLLAB",
+      "blurb": "会议室中控、桌面控制、信号切换与无线投屏一体机。",
+      "columns": [
+        {
+          "id": "room-control",
+          "label": "会议控制",
+          "items": [
+            "a10",
+            "w4"
+          ]
+        },
+        {
+          "id": "switcher",
+          "label": "信号切换",
+          "items": [
+            "h1"
+          ]
+        },
+        {
+          "id": "collaboration",
+          "label": "投屏与一体机",
+          "items": [
+            "a19",
+            "a18"
+          ]
+        }
+      ]
+    }
+  ]
+}

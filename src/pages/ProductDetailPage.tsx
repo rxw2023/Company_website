@@ -5,7 +5,9 @@ import { Header } from '../components/Header';
 import Navigation from '../components/Navigation';
 import { toast } from 'sonner';
 import SeoHead from '../components/SeoHead';
+import NotFoundPage from './NotFoundPage';
 import { responsiveImageByUrl, DETAIL_SIZES, THUMB_SIZES } from '../data/responsiveImage';
+import { SITE, getProduct, getProductId, productPath } from '../data/products';
 import { motion, AnimatePresence } from 'framer-motion';
 
 import a1Image1 from '../assets/images/a1-1.webp';
@@ -74,22 +76,28 @@ import a19Image2 from '../assets/images/a19-2.webp';
 import a19Image3 from '../assets/images/a19-3.webp';
 import a19Image4 from '../assets/images/a19-4.webp';
 
-import a1Pdf from '../assets/pdf/MC10吸顶麦克风.pdf';
-import a2Pdf from '../assets/pdf/MA600D矩阵麦克风.pdf';
-import a3Pdf from '../assets/pdf/MCS06拾扩一体吸顶麦克风.pdf';
-import a4Pdf from '../assets/pdf/C40T视频会议室摄像机.pdf';
-import a5Pdf from '../assets/pdf/AI智能声像追踪主机MT100.pdf';
-import a6Pdf from '../assets/pdf/AISPK-DC20PoE吸顶音箱.pdf';
-import a7Pdf from '../assets/pdf/高端吸顶麦克风-MC08.pdf';
-import a8Pdf from '../assets/pdf/企业级会议麦克风音箱M12.pdf';
-import a9Pdf from '../assets/pdf/AI追踪双目语音摄像头C60.pdf';
+import a20Image1 from '../assets/images/a20-1.webp';
+import a20Image2 from '../assets/images/a20-2.webp';
+import a20Image3 from '../assets/images/a20-3.webp';
+import a20Image4 from '../assets/images/a20-4.webp';
+
+import a1Pdf from '../assets/pdf/mc10.pdf';
+import a2Pdf from '../assets/pdf/ma600d.pdf';
+import a3Pdf from '../assets/pdf/mcs06.pdf';
+import a4Pdf from '../assets/pdf/c40t.pdf';
+import a5Pdf from '../assets/pdf/mt100.pdf';
+import a6Pdf from '../assets/pdf/dc20poe.pdf';
+import a7Pdf from '../assets/pdf/mc08.pdf';
+import a8Pdf from '../assets/pdf/m12.pdf';
+import a9Pdf from '../assets/pdf/c60.pdf';
 import a10Pdf from '../assets/pdf/B100_DM0403.pdf';
 import a11Pdf from '../assets/pdf/MC04.pdf';
-import a12Pdf from '../assets/pdf/MK300-结构尺寸六视图.pdf';
+import a12Pdf from '../assets/pdf/mk300.pdf';
 // ！D1 曾经错误地指向 MT100 的彩页（访客点 D1 的"下载产品彩页"会拿到 MT100 规格书）。
-// 已在事实源 products.json 修正，这里同步。`pnpm run doctor` 现在会守住这条对应关系。
-import a18Pdf from '../assets/pdf/会议办公大模型信创一体机D1.pdf';
-import a19Pdf from '../assets/pdf/BYOM投屏套装.pdf';
+// 已在事实源 products.json 修正，这里同步。
+import a18Pdf from '../assets/pdf/d1.pdf';
+import a19Pdf from '../assets/pdf/byom.pdf';
+import a20Pdf from '../assets/pdf/mt200.pdf';
 
 // 图片查看器组件 - 支持缩放拖拽
 function ImageLightbox({ 
@@ -1322,6 +1330,66 @@ a18:{
       },
     ],
   },
+  a20: {
+    id: 'a20',
+    name: '思必驰多模态AI声像追踪主机MT200',
+    description: 'AIVIS-MT200 是思必驰推出的高品质多模态 AI 声像追踪主机，适用于企业会议室、培训室、高校阶梯教室等空间。MT200 可搭载思必驰品牌 PTZ 摄像机（C40T / C60 / C80），并与思必驰旗舰吸顶阵列麦克风系统协同工作，通过深度融合声视觉跨模态空间坐标，实现"声音到哪里，镜头就到哪里"的自然导播体验。无需预设机位、无需人工切换，即可完成对当前发言人的精准锁定、平滑跟踪与多画面智能组合输出，更灵活地适应多人讨论、临时发言、站立交流、全场走动等复杂场景，让远端参会者快速、清晰地识别出当前发言人，显著提升大中型空间的画面叙事质量、远程沟通效率与直播/录播的专业度。',
+    images: [
+      a20Image1,
+      a20Image2,
+      a20Image3,
+      a20Image4
+    ],
+    brochureUrl: a20Pdf,
+    specs: [
+      {
+        category: '产品规格',
+        items: [
+          { name: '产品型号', value: 'AIVIS-MT200' },
+          { name: '产品颜色', value: '星曜橙' },
+          { name: '产品尺寸', value: '220mm × 190mm × 44.5mm' },
+          { name: '产品净重', value: '< 1.5kg' },
+          { name: '供电方式', value: 'PoE 供电 + DC 供电' },
+          { name: '电源', value: 'DC 12V' },
+          { name: '工作温度', value: '0°C ~ +40°C' },
+          { name: '存放温度', value: '-20°C ~ +60°C' }
+        ]
+      },
+      {
+        category: '核心功能',
+        items: [
+          { name: '声学-视觉空间坐标对齐', value: '融合吸顶麦克风声源定位与 PTZ 摄像机视觉感知，在真实物理空间内构建统一声像坐标系，快速判断"谁在说，在哪说"' },
+          { name: '发言人追踪摄像机控制', value: '获取吸顶麦实时 DOA 数据，精准控制 PTZ 摄像机摇移，自动调整镜头朝向和变焦参数，发言人调整坐姿也能保持居中呈现' },
+          { name: '无预置位多机位联动', value: '支持级联多台吸顶麦克风和双目跟踪 4K 摄像机 C80，基于跨模态坐标对齐结果实时完成机位自动调度' },
+          { name: '多场景图像算法调度', value: '可接入 C40T、C60 及 C80，覆盖大型会议室、培训室、研讨室等场景；支持为不同相机配置不同角色（画面响应、演讲者跟踪、白板特写）' },
+          { name: '画面偏移人物自动居中', value: '实时监测发言人姿态偏移与位置变化，可动态调整镜头保证人物始终处于视觉中心' },
+          { name: '多路视频智能整合', value: '多路视频流自动接入，基于 AI 图像算法智能融合多机位画面并输出合成呈现' },
+          { name: '精细化场景策略配置', value: '基于 C/S 架构提供可视化配置页面，一站式管理吸顶麦、PTZ 摄像机、声源区域、空间标定、画面预览与调度策略' }
+        ]
+      },
+      {
+        category: '视频规格',
+        items: [
+          { name: '视频输入', value: '最高支持 4KP30 输入' },
+          { name: '视频输出', value: '最高支持 4KP30 输出' },
+          { name: '视频切换', value: '内置 AI 算法，支持自动切换视频画面' },
+          { name: '发言人追踪', value: '无预置位自由跟踪，多机位智能自动导播' },
+          { name: 'NPU 算力', value: '6Tops' }
+        ]
+      },
+      {
+        category: '硬件接口',
+        items: [
+          { name: 'HDMI 接口', value: '1 路 HDMI-IN；2 路 HDMI-OUT，最高支持 4K@30fps' },
+          { name: 'VGA 接口', value: '1 路 VGA-OUT（预留），最高支持 1080p 输出' },
+          { name: 'USB 接口', value: '1 路 USB3.0 Host Type-C OUT；4 路 USB3.0 Device IN' },
+          { name: '网络接口', value: '2 路 RJ-45，100M/1000M 自适应以太网口，1 路标配 PoE' },
+          { name: '音频接口', value: '1 路 Line In（3.5MM，预留）；1 路 Line Out（3.5MM，预留）；1 路 Phone In（3.5MM，预留）' },
+          { name: 'TF 卡', value: '1 路外置 Micro SD 卡（预留）' }
+        ]
+      }
+    ],
+  },
 };
 // 相关产品轮播组件（独立组件，hooks 在顶层合法调用）
 function RelatedProducts({ products }: { products: { id: string; model: string; name: string; desc: string; image: string }[] }) {
@@ -1383,9 +1451,9 @@ function RelatedProducts({ products }: { products: { id: string; model: string; 
         {products.map((rp) => (
           <div
             key={rp.id}
-            className="bg-[var(--warm-canvas)] rounded-xl border border-[var(--warm-hairline)] hover:border-[var(--warm-primary)] transition-all duration-300 cursor-pointer overflow-hidden flex-shrink-0"
+            className="bg-[var(--warm-surface)] rounded-xl border border-transparent hover:border-[var(--warm-primary)] shadow-[0_4px_12px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] transition-all duration-500 cursor-pointer overflow-hidden flex-shrink-0"
             style={{ width: '260px' }}
-            onClick={() => navigate(`/product/${rp.id}`)}
+            onClick={() => navigate(productPath(rp.id))}
           >
             <div className="aspect-video bg-[var(--warm-surface)] flex items-center justify-center">
               <img
@@ -1410,7 +1478,6 @@ function RelatedProducts({ products }: { products: { id: string; model: string; 
 
 export default function ProductDetailPage() {
   const { id } = useParams();
-  const navigate = useNavigate();
   // 默认选择第一张图片作为预览图
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [showLightbox, setShowLightbox] = useState(false);
@@ -1430,11 +1497,10 @@ export default function ProductDetailPage() {
     window.addEventListener('keydown', handleEsc);
     return () => window.removeEventListener('keydown', handleEsc);
   }, [showLightbox]);
-  // 获取产品数据，如果不存在则返回首页
-  const product = productData[id as keyof typeof productData];
+  // 获取产品数据：先按新版 slug 解析成产品 id（旧 id 链接也兼容），不存在则显示 404
+  const product = productData[getProductId(id) ?? id ?? ''];
   if (!product) {
-    navigate('/');
-    return null;
+    return <NotFoundPage />;
   }
   // 处理资料下载
   const handleDownloadBrochure = () => {
@@ -1477,25 +1543,31 @@ export default function ProductDetailPage() {
       prevIndex === product.images.length - 1 ? 0 : prevIndex + 1
     );
   };
+  // SEO 关键字（与线上新版一致，优先使用产品数据层的规范名）
+  const catalogProduct = getProduct(product.id);
+  const keywords = catalogProduct
+    ? `${catalogProduct.name},${catalogProduct.model},${SITE.name},${SITE.brandFull},${SITE.brand},音视频解决方案,智能会议,Dante音频`
+    : undefined;
   return (
     <>
       <SeoHead
         title={product.name}
-        description={product.description || `${product.name} - 思必驰AISPEECH专业音视频产品，恒迪视讯代理销售。`}
-        url={`/product/${product.id}`}
+        keywords={keywords}
+        description={getProduct(product.id)?.seoDescription || product.description || `${product.name} - 思必驰AISPEECH专业音视频产品，恒迪视讯代理销售。`}
+        url={productPath(product.id)}
         image={product.images[0]}
         type="product"
         product={{
           id: product.id,
           name: product.name,
-          description: product.description || product.name,
+          description: getProduct(product.id)?.seoDescription || product.description || product.name,
           image: product.images[0],
           brand: 'AISPEECH',
         }}
         breadcrumbs={[
           { name: '首页', url: '/' },
           { name: '产品', url: '/' },
-          { name: product.name, url: `/product/${product.id}` },
+          { name: product.name, url: productPath(product.id) },
         ]}
       />
       <ImageLightbox 
@@ -1508,7 +1580,7 @@ export default function ProductDetailPage() {
       />
       <Navigation />
       <div id="main-content" tabIndex={-1} className="min-h-screen bg-[var(--warm-canvas)] text-[var(--warm-body)] pt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 sm:py-24">
           {/* 头部信息 - 只显示AISPEECH的logo */}
           <Header 
             showAiSpeechLogo={true}
@@ -1561,7 +1633,7 @@ export default function ProductDetailPage() {
                           <img 
                             {...responsiveImageByUrl(img, THUMB_SIZES)}
                             src={img} 
-                            alt={`缩略图 ${index + 1}`} 
+                            alt={`${product.name} 图片 ${index + 1}`} 
                              className="w-full h-full object-contain cursor-pointer"
                              style={{ mixBlendMode: 'multiply' }}
                              loading="lazy"
@@ -1609,7 +1681,7 @@ export default function ProductDetailPage() {
             </div>
              {/* 产品信息区域 */}
             <div>
-              <h1 className="text-xl sm:text-2xl font-bold mb-2">{product.name}</h1>
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.02em] mb-3">{product.name}</h1>
               {(product as any).subtitle && (
                 <h2 className={`text-base sm:text-lg ${product.id.startsWith('h') ? 'text-red-600' : 'text-[var(--warm-primary)]'} mb-4`}>{(product as any).subtitle}</h2>
               )}
@@ -1643,7 +1715,7 @@ export default function ProductDetailPage() {
               {/* 下载按钮 */}
               <button
                 onClick={handleDownloadBrochure}
-                className="bg-[var(--warm-primary)] hover:bg-[var(--warm-primary-active)] text-white px-6 py-3 rounded-[8px] transition-all active:scale-[0.97] flex items-center justify-center w-full sm:w-auto text-sm sm:text-base"
+                className="bg-[var(--warm-primary)] hover:bg-[var(--warm-primary-active)] text-white px-6 py-3 rounded-full text-[17px] leading-none font-medium shadow-[0_4px_14px_rgba(0,113,227,0.30)] hover:bg-[var(--warm-primary-active)] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,113,227,0.40)] transition-all active:scale-[0.96] flex items-center justify-center w-full sm:w-auto"
                 aria-label="下载产品彩页"
               >
                 <i className="fa-solid fa-download mr-2"></i>

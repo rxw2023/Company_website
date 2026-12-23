@@ -3,43 +3,105 @@
 @tailwind utilities;
 :root {
   /* ============================================================
-     设计 token —— 全站唯一字面量来源
+     设计 token —— 全站唯一字面量来源（Apple 风格改版，2026-12-23）
      ------------------------------------------------------------
-     改品牌色只需要改这里。
-
-     此前这些值同时存在于三个地方：
-       1. Home.tsx 内联 <style> 的 :root（只在该路由生效）
-       2. tailwind.config.js 的 theme.extend.colors.warm
-       3. 7 个文件里共 147 处硬编码 hex
-     现在 (1) 上移到这里成为全局；(2) 改为引用 var()；
-     (3) 全部替换为 var()。`pnpm run doctor` 会守住这条规则。
+     配色：冷灰画布 #f5f5f7 + 白卡片 + 唯一系统蓝 #0071e3。
+     旧的 --warm-* 变量名全部沿用，映射到 Apple 语义色，旧组件无需逐条改。
      ============================================================ */
-  --warm-canvas: #faf9f5;
-  --warm-primary: #cc785c;
-  --warm-primary-active: #a9583e;
-  --warm-ink: #141413;
-  --warm-body: #3d3d3a;
-  --warm-muted: #6c6a64;
-  --warm-hairline: #e6dfd8;
-  --warm-surface: #efe9de;
-  --warm-surface-dark: #181715;
-  --warm-on-dark: #faf9f5;
-  --warm-on-dark-soft: #a09d96;
-  --warm-card-hover: #f4efe6;
+  --warm-canvas: #f5f5f7;
+  --warm-primary: #0071e3;
+  --warm-primary-active: #0077ed;
+  --warm-ink: #1d1d1f;
+  --warm-body: #1d1d1f;
+  --warm-muted: #86868b;
+  --warm-hairline: #d2d2d7;
+  --warm-surface: #ffffff;
+  --warm-surface-dark: #000000;
+  --warm-on-dark: #f5f5f7;
+  --warm-on-dark-soft: #86868b;
+  --warm-card-hover: #f9f9fb;
 
-  --nav-h: 64px;
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  /* Apple 风格规范里的原始 token（供新组件/文档引用） */
+  --color-apple-black: #000000;
+  --color-apple-grey: #f5f5f7;
+  --color-card-white: #ffffff;
+  --color-system-blue: #0071e3;
+  --color-success-green: #34c759;
+  --color-alert-red: #ff3b30;
+  --color-muted: #86868b;
+  --surface-black-stage: #000000;
 
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-  line-height: 1.5;
+  --page-max-width: 1080px;
+  --section-gap: 128px;
+  --card-padding: 32px;
+  --element-gap: 24px;
+
+  --radius-cards: 24px;
+  --radius-buttons: 999px;
+  --radius-inputs: 12px;
+  --radius-product-media: 18px;
+
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 20px 40px rgba(0, 0, 0, 0.08);
+  --shadow-button: 0 4px 14px rgba(0, 113, 227, 0.3);
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --duration-apple: 500ms;
+
+  --nav-h: 48px;
+  /* SF Pro Display 只在 Apple 设备上存在；其它平台按规范回退到系统字体 */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+
+  font-family: var(--font-body);
+  line-height: 1.55;
   font-weight: 400;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+html {
+  background: var(--color-apple-grey);
+}
+body {
+  margin: 0;
+  background: var(--warm-canvas);
+  color: var(--warm-ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+h1, h2, h3, h4 {
+  letter-spacing: -0.02em;
+}
+::selection {
+  background: rgba(0, 113, 227, 0.16);
+}
+:focus-visible {
+  outline: 2px solid var(--color-system-blue);
+  outline-offset: 2px;
+}
+
+/* Apple 动效：全站 hover / 状态过渡统一 500ms、苹果缓动（减少动态效果时由下方兜底关闭） */
+.transition-colors,
+.transition-all,
+.transition-transform,
+.transition-opacity {
+  transition-duration: var(--duration-apple);
+  transition-timing-function: var(--ease-apple);
+}
+/* Apple 字重：标题 / 粗体统一 600，不用 700 的重黑 */
+.font-bold {
+  font-weight: 600;
+}
+/* 版心：Apple 页面 max-width 1080px（原 max-w-6xl/7xl 的容器都收进来） */
+.max-w-7xl,
+.max-w-6xl {
+  max-width: var(--page-max-width);
+}
+
 /* 响应式设计辅助类 */
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
@@ -62,6 +124,12 @@
   white-space: nowrap;
   border-width: 0;
 }
+/* 统一搜索框外观：隐藏浏览器自带的清除叉，使用页面自己的清除 / 关闭控件 */
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
 /* 增加触摸目标大小，提高移动设备可用性 */
 @media (max-width: 768px) {
   button, a {
@@ -72,23 +140,6 @@
 
 /* ============================================================
    「减弱动态效果」全局兜底
-   ------------------------------------------------------------
-   依据 motion-web / references/motion-tokens.md 的
-   "Reduced Motion Fallback Ladder"。
-
-   framer-motion 的声明式动画由 App.tsx 的
-   <MotionConfig reducedMotion="user"> 统一处理；命令式的
-   animate()（LoadingScreen）与 Canvas（StarField）
-   各自在组件内处理。这里补齐 JS 管不到的第三类：**纯 CSS 动画与过渡**。
-
-   本站受此影响的具体项：
-     - 聊天按钮呼吸环  hd-pulse-ring  2.4s infinite
-     - 流式输出光标    hd-blink       1s   infinite
-     - 加载点弹跳      hd-dot-bounce  1.2s infinite
-   以及全站数十处 hover/状态 transition。
-
-   animation-iteration-count: 1 是为了让 infinite 动画真正停下，
-   否则 duration 缩到 0.01ms 后它会以极高频率重播。
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
   *,

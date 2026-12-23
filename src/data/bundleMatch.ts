@@ -2,13 +2,8 @@
  * 会议室选型器的匹配逻辑。
  *
  * 为什么单独一个文件，而不是写在 products.ts 里：
- *   products.ts 顶部 `import catalog from './products.json'`，Vite 能处理，
- *   但 Node 需要有 import attribute（`with { type: 'json' }`）才能加载，
- *   于是 scripts/motion-check.mjs 就无法直接断言这段逻辑了。
- *   soundFieldMath.ts / fieldMath.ts 当初也是因为这个原因从组件里拆出来的。
- *
- * 本文件不 import 任何 JSON，只 import 类型（运行时会被完全擦除），
- * 因此 `node --experimental-strip-types` 可以直接加载，逻辑可独立验证。
+ * products.ts 顶层直接 import JSON（Vite 能处理），本文件只 import 类型，
+ * 保持为纯函数模块，方便独立测试或在 Node 中直接验证。
  */
 import type { Bundle } from './products';
 
@@ -21,7 +16,7 @@ import type { Bundle } from './products';
  * 另外「拾音」命中了全部 8 个方案，点了等于没点。
  *
  * 结论：两条轴不独立，12 个标签里只有 8 个是真实的。合并成一条轴后，
- * 用 motion-check 里「任意两个标签的结果集不得相同」这条断言守住，
+ * 用「任意两个标签的结果集不得相同」这条约定守住，
  * 避免以后又长出重复选项。
  */
 export const TAGS = [

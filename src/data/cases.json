@@ -1,5 +1,6 @@
 {
-  "$comment": "工程案例「卡片级」事实源：首页案例网格、分类筛选、sitemap、预渲染的标题与描述。详情页正文不在这里 —— 见 caseDetails.json。拆开是因为正文有 48 段散文，放进这里会随 Home 的 import 一起进主 bundle，而首页一个字都用不到。两个文件按 id 一一对应，doctor 会校验。",
+  "$comment": "工程案例「卡片级」事实源：首页案例网格、分类筛选、sitemap、预渲染的标题与描述。详情页正文不在这里 —— 见 caseDetails.json。拆开是因为正文有 48 段散文，放进这里会随 Home 的 import 一起进主 bundle，而首页一个字都用不到。两个文件按 id 一一对应，维护时请保持一致。",
+  "seoDescription": "恒迪视讯客户案例：音视频系统集成项目实拍——覆盖高校、金融、酒店与政企客户的大型活动、政企金融、教育院校与酒店会场场景，每个案例都经过方案设计、现场施工到验收交付的全流程。",
   "categories": [
     "教育院校",
     "政企金融",
@@ -9,6 +10,7 @@
   "cases": [
     {
       "id": "e1",
+      "slug": "hkust",
       "name": "中国香港科技大学",
       "tag": "高等教育",
       "category": "教育院校",
@@ -17,6 +19,7 @@
     },
     {
       "id": "e2",
+      "slug": "sjtu",
       "name": "上海交通大学",
       "tag": "高等教育",
       "category": "教育院校",
@@ -25,6 +28,7 @@
     },
     {
       "id": "e3",
+      "slug": "sh-hongkou-art-kindergarten",
       "name": "上海虹口艺术幼儿园",
       "tag": "学前教育",
       "category": "教育院校",
@@ -33,6 +37,7 @@
     },
     {
       "id": "e4",
+      "slug": "ecnu",
       "name": "华东师范大学",
       "tag": "高等教育",
       "category": "教育院校",
@@ -41,6 +46,7 @@
     },
     {
       "id": "e5",
+      "slug": "bit",
       "name": "北京理工大学",
       "tag": "高等教育",
       "category": "教育院校",
@@ -49,6 +55,7 @@
     },
     {
       "id": "e6",
+      "slug": "chengdu-university",
       "name": "成都大学",
       "tag": "高等教育",
       "category": "教育院校",
@@ -57,6 +64,7 @@
     },
     {
       "id": "e7",
+      "slug": "suzhou-broadcasting-gala",
       "name": "苏州广电跨年演讲晚会",
       "tag": "大型活动",
       "category": "大型活动",
@@ -65,6 +73,7 @@
     },
     {
       "id": "e8",
+      "slug": "suzhou-dushu-lake-hotel",
       "name": "苏州独墅湖世尊酒店",
       "tag": "酒店会场",
       "category": "酒店会场",
@@ -73,6 +82,7 @@
     },
     {
       "id": "e9",
+      "slug": "guotai-fund",
       "name": "国泰基金",
       "tag": "金融机构",
       "category": "政企金融",
@@ -81,6 +91,7 @@
     },
     {
       "id": "e10",
+      "slug": "shanghai-renji-hospital",
       "name": "上海仁济医院",
       "tag": "医疗机构",
       "category": "政企金融",
@@ -89,6 +100,7 @@
     },
     {
       "id": "e11",
+      "slug": "international-landport-group",
       "name": "国际陆港集团",
       "tag": "物流企业",
       "category": "政企金融",
@@ -97,6 +109,7 @@
     },
     {
       "id": "e12",
+      "slug": "chengdu-newhope-fintech",
       "name": "成都新希望金融科技",
       "tag": "金融科技",
       "category": "政企金融",

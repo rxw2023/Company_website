@@ -2,10 +2,12 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import catalog from '../../data/heroSlides.json';
 import type { HeroSlide, HeroSlidesCatalog } from '../../data/heroSlides';
 import { resolveImageKey } from '../../data/brands';
-import { responsiveImage, CARD_SIZES } from '../../data/responsiveImage';
+import { responsiveImage } from '../../data/responsiveImage';
 import { useCarousel } from './useCarousel';
 
 const DATA = catalog as unknown as HeroSlidesCatalog;
+/** 轮播实际可用宽度：1040 容器减去两侧 24 内边距，约 992px */
+const CAROUSEL_SIZES = '(max-width: 1088px) 92vw, 992px';
 
 /**
  * 是否显示底部那排指示圆点。
@@ -20,6 +22,8 @@ interface SlideView extends HeroSlide {
   src: string;
   srcSet?: string;
   sizes?: string;
+  /** 品牌 logo（左下角，与名称同一行）解析后的图片 URL */
+  logoSrc?: string;
 }
 
 const SLIDES: SlideView[] = (DATA.slides || []).map((s) => {
@@ -27,8 +31,9 @@ const SLIDES: SlideView[] = (DATA.slides || []).map((s) => {
   // a2-1 这类思必驰图集里的 key 不必再往 HERO_IMAGE_BY_KEY 抄一遍
   const src = resolveImageKey(s.image) || '';
   const responsive =
-    src && !src.startsWith('data:') ? responsiveImage(s.image, src, CARD_SIZES) : {};
-  return { ...s, src, ...responsive };
+    src && !src.startsWith('data:') ? responsiveImage(s.image, src, CAROUSEL_SIZES) : {};
+  const logoSrc = s.logo ? resolveImageKey(s.logo) : undefined;
+  return { ...s, src, ...responsive, logoSrc };
 });
 
 /**
@@ -86,7 +91,7 @@ export default function HeroCarousel({ className }: { className?: string }) {
                 fetchPriority={index === 0 ? 'high' : 'auto'}
               />
             ) : (
-              /* 图片 key 没登记时不显示破图，也不静默留白 —— doctor 会报这个错 */
+              /* 图片 key 没登记时不显示破图，也不静默留白：显示该页的 alt 文案 */
               <div className="hd-carousel-missing">{current.alt}</div>
             )}
           </motion.div>
@@ -151,13 +156,24 @@ export default function HeroCarousel({ className }: { className?: string }) {
           outline: 2px solid var(--warm-primary);
           outline-offset: 1px;
         }
-        /* 底部信息行：左名称、中指示点 */
+        /* 底部信息行：左 logo + 名称、中指示点 */
         .hd-carousel-foot {
           display: flex;
           align-items: center;
           padding: 8px 20px;
           min-height: 38px;
           background: var(--warm-canvas);
+        }
+        /* 品牌 logo：固定 22px 高、宽度按各标自己的宽高比。
+           multiply 是必须的 —— 思必驰 logo 由白底 PNG 转来，直接放会是一块白矩形；
+           multiply 让白像素透出暖色底（已下线的 hero 大 logo 当年就是这么融的）。
+           透明底的玩视 / HRVAC 不受影响。 */
+        .hd-carousel-foot-logo {
+          flex: 0 0 auto;
+          height: 22px;
+          width: auto;
+          margin-right: 10px;
+          mix-blend-mode: multiply;
         }
         .hd-carousel-foot-name {
           flex: 0 0 auto;
@@ -173,6 +189,15 @@ export default function HeroCarousel({ className }: { className?: string }) {
 
       {/* 底部信息行：产品名在左，指示点居中 */}
       <div className="hd-carousel-foot">
+        {current.logoSrc ? (
+          <img
+            className="hd-carousel-foot-logo"
+            src={current.logoSrc}
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+          />
+        ) : null}
         <span className="hd-carousel-foot-name">{current.name || ''}</span>
         {SHOW_DOTS && (
           <div className="hd-carousel-dots">

@@ -86,7 +86,7 @@ export default function LoadingScreen() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
             style={{
-              fontFamily: '"Cormorant Garamond", Georgia, serif',
+              fontFamily: 'var(--font-display)',
               fontStyle: 'italic',
               fontSize: 22,
               fontWeight: 400,
@@ -121,7 +121,7 @@ export default function LoadingScreen() {
                   color: 'var(--warm-muted)',
                   letterSpacing: '0.3em',
                   textTransform: 'uppercase',
-                  fontFamily: '"Inter", -apple-system, sans-serif',
+                  fontFamily: 'var(--font-body)',
                   fontWeight: 500,
                 }}
               >
@@ -172,7 +172,7 @@ export default function LoadingScreen() {
                 color: 'var(--warm-on-dark-soft)',
                 letterSpacing: '0.2em',
                 textTransform: 'uppercase',
-                fontFamily: '"Inter", -apple-system, sans-serif',
+                fontFamily: 'var(--font-body)',
               }}
             >
               恒迪视讯 · Please wait

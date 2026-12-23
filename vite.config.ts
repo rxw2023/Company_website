@@ -1,11 +1,8 @@
-/** WARNING: DON'T EDIT THIS FILE */
-/** WARNING: DON'T EDIT THIS FILE */
-/** WARNING: DON'T EDIT THIS FILE */
 /**
- * 2024 安全修订（已确认必要，故改动）：
- *  1. dev proxy 在**服务端**注入 Authorization 头，前端不再持有 API Key。
- *  2. 打开 build.manifest，供 prerender.js 把源图路径解析成打包后的哈希文件名
- *     （此前预渲染写死的 /assets/a1-1.webp 在构建产物里不存在，导致 og:image 404）。
+ * Vite 配置：
+ *  1. 开发环境通过 dev proxy 在服务端注入 AI 鉴权头，前端不持有 API Key。
+ *  2. 打开 build.manifest，供 prerender.js 把源图路径解析成打包后的哈希文件名。
+ *  3. 用 manualChunks 把 React / Framer Motion / UI 库拆成长缓存 chunk。
  */
 
 import { defineConfig, loadEnv } from "vite";

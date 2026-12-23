@@ -2,21 +2,18 @@
  * 工程案例「卡片级」数据访问层 —— 数据本体在 ./cases.json
  *
  * 首页案例网格、分类筛选、sitemap、预渲染的标题与描述从这里取。
+ * 2026-12 线上版给案例加了语义化 slug（/case/hkust、/case/sjtu …），
+ * 旧数字 id（e1/e2）仍然保留，nginx 会把旧链接 301 过来；
+ * 这里和 products.ts 一样同时支持两种查询。
  *
- * 详情页正文不在这个文件里，见 ./caseDetails.ts。两者拆开的原因：
- * 正文有 48 段散文（约 5.6 KB gzip），而 Home 会 import CASES ——
- * 合成一份的话这些散文会跟着进主 bundle，首页一个字都用不到。
- * 拆的是存储位置，不是把同一个字段抄两份：没有任何字段同时出现在两个文件里，
- * doctor 会校验两个文件的 id 集合完全一致。
- *
- * 两个 name 类字段是有意分开的（都只在本文件）：
- *   name       卡片短名，用于首页卡片与 sitemap
- *   detailTitle 详情页 H1 / title / 面包屑，比 name 完整，见 caseDetails.json
+ * 详情页正文不在这个文件里，见 ./caseDetails.ts。
  */
 import catalog from './cases.json';
 
 export interface CaseItem {
   id: string;
+  /** 语义化 URL：/case/<slug> */
+  slug?: string;
   /** 卡片短名。用于首页卡片与 sitemap —— 以本文件为准 */
   name: string;
   /** 卡片角标，如 "高等教育"。详情页角标是另一个值，见 caseDetails.json 的 detailTag */
@@ -30,12 +27,14 @@ export interface CaseItem {
 }
 
 interface CaseCatalog {
+  seoDescription?: string;
   categories: string[];
   cases: CaseItem[];
 }
 
 const typed = catalog as unknown as CaseCatalog;
 
+export const CASE_SEO_DESCRIPTION: string = typed.seoDescription ?? '';
 export const CASE_CATEGORIES: readonly string[] = typed.categories;
 export const CASES: readonly CaseItem[] = typed.cases;
 export const CASE_IDS: readonly string[] = CASES.map((c) => c.id);
@@ -43,11 +42,20 @@ export const CASE_IDS: readonly string[] = CASES.map((c) => c.id);
 const BY_ID: Record<string, CaseItem> = Object.fromEntries(
   CASES.map((c) => [c.id, c])
 );
+const BY_SLUG: Record<string, CaseItem> = Object.fromEntries(
+  CASES.filter((c) => c.slug).map((c) => [c.slug as string, c])
+);
 
-export function getCase(id: string | undefined): CaseItem | undefined {
-  return id ? BY_ID[id] : undefined;
+/** 同时接受旧数字 id 与新 slug */
+export function getCase(idOrSlug: string | undefined): CaseItem | undefined {
+  return idOrSlug ? BY_SLUG[idOrSlug] ?? BY_ID[idOrSlug] : undefined;
 }
 
-export function casePath(id: string): string {
-  return `/case/${id}`;
+export function getCaseId(idOrSlug: string | undefined): string | undefined {
+  return getCase(idOrSlug)?.id;
+}
+
+export function casePath(idOrSlug: string): string {
+  const c = getCase(idOrSlug);
+  return `/case/${c?.slug ?? idOrSlug}`;
 }

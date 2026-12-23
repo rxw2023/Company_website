@@ -1,9 +1,12 @@
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FAQ_ITEMS as faqData } from '../data/faq';
-import { PRODUCTS } from '../data/products';
-import { CASES } from '../data/cases';
+import { PRODUCTS, productPath } from '../data/products';
+import { CASES, casePath } from '../data/cases';
+import { BRANDS, brandPath } from '../data/brands';
+import { MEGA_GROUPS } from '../data/megaMenu';
+import ProductMegaMenu from './ProductMegaMenu';
 
 // ── 站内搜索的手写文本 ──
 //
@@ -12,8 +15,7 @@ import { CASES } from '../data/cases';
 // 现在 name 一律从事实源取，tag 删掉，只保留真正需要人工撰写的部分：
 // 去标点、补同义词的搜索全文（产品页写「拾音半径 5m」，这里写「5米拾音半径」）。
 //
-// 新增产品或案例时必须在这里补一条搜索文本，否则它会静默地从站内搜索里消失 ——
-// doctor 会检查覆盖率，漏了会报错。
+// 新增产品或案例时请在这里补一条搜索文本，否则它会静默地从站内搜索里消失。
 interface ProductSearchText {
   description: string;
   /** 搜索用全文。缺省时回退到 description（a18 就是这种情况） */
@@ -137,8 +139,8 @@ const CASE_SEARCH_TEXT: Record<string, CaseSearchText> = {
 /**
  * 搜索条目 = 事实源的 name + 上面手写的搜索文本。
  *
- * 用 filter + map 而非直接 map：漏写搜索文本的条目会被排除，
- * 而 doctor 会报出这个缺口 —— 两个信号互相印证，不会静默少一条。
+ * 用 filter + map 而非直接 map：漏写搜索文本的条目会被排除。
+ * 新增内容后请同时检查 NAV_SEARCH_EXTRA 的覆盖率。
  *
  * 按 id 数字排序，而不是沿用事实源的展示顺序：search() 只按 score 排序
  * （Array.sort 是稳定排序），同分结果的先后完全由这里的条目顺序决定 ——
@@ -149,10 +151,16 @@ const byNumericId = (a: { id: string }, b: { id: string }) =>
   Number(a.id.slice(1)) - Number(b.id.slice(1));
 
 const productDetails = PRODUCTS
-  .filter((p) => PRODUCT_SEARCH_TEXT[p.id])
   .map((p) => {
+    // 新版新增的 MT200（a20）在旧搜索文本表里没有手写条目：
+    // 以前会被 filter 掉，搜索里静默消失；这里用数据层的 aiSummary/cardDesc 兜底。
     const t = PRODUCT_SEARCH_TEXT[p.id];
-    return { id: p.id, name: p.name, description: t.description, fullText: t.fullText };
+    return {
+      id: p.id,
+      name: p.name,
+      description: t?.description ?? p.aiSummary,
+      fullText: t?.fullText ?? `${p.aiSummary} ${p.cardDesc} ${p.keySpecs.map((s) => `${s.label} ${s.value}`).join(' ')}`,
+    };
   })
   .sort(byNumericId);
 
@@ -177,10 +185,10 @@ function buildSearchIndex(): { title: string; text: string; result: SearchResult
   const idx: { title: string; text: string; result: SearchResult }[] = [];
 
   for (const p of productDetails) {
-    idx.push({ title: p.name, text: p.fullText || p.description || '', result: { type: 'product', title: p.name, snippet: p.description || '', url: `/product/${p.id}` } });
+    idx.push({ title: p.name, text: p.fullText || p.description || '', result: { type: 'product', title: p.name, snippet: p.description || '', url: productPath(p.id) } });
   }
   for (const c of caseSummaries) {
-    idx.push({ title: c.name, text: c.fullText || c.snippet, result: { type: 'case', title: `${c.name}`, snippet: c.snippet, url: `/case/${c.id}` } });
+    idx.push({ title: c.name, text: c.fullText || c.snippet, result: { type: 'case', title: `${c.name}`, snippet: c.snippet, url: casePath(c.id) } });
   }
   for (const f of faqData) {
     idx.push({ title: f.question, text: f.answer, result: { type: 'faq', title: f.question, snippet: f.answer, url: '/faq' } });
@@ -222,7 +230,7 @@ function highlightText(text: string, query: string): React.ReactNode {
   const parts = text.split(regex);
   return parts.map((part, i) =>
     regex.test(part) ? (
-      <mark key={i} style={{ background: 'rgba(204,120,92,0.18)', color: 'var(--warm-ink)', borderRadius: 2, padding: '0 1px' }}>{part}</mark>
+      <mark key={i} style={{ background: 'rgba(0,113,227,0.18)', color: 'var(--warm-ink)', borderRadius: 2, padding: '0 1px' }}>{part}</mark>
     ) : (
       part
     )
@@ -434,19 +442,19 @@ function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 style={{
                   display: 'flex', gap: 12, padding: '12px 20px',
                   cursor: 'pointer',
-                  background: idx === activeIdx ? 'rgba(204,120,92,0.06)' : 'transparent',
+                  background: idx === activeIdx ? 'rgba(0,113,227,0.06)' : 'transparent',
                   borderBottom: idx < results.length - 1 ? '1px solid var(--warm-hairline)' : 'none',
                   transition: 'background 0.1s',
                 }}
                 onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--warm-card-hover)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = idx === activeIdx ? 'rgba(204,120,92,0.06)' : 'transparent'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = idx === activeIdx ? 'rgba(0,113,227,0.06)' : 'transparent'; }}
               >
                 {/* 类型标记 */}
                 <span style={{
                   flexShrink: 0, marginTop: 2,
                   fontSize: 10, fontWeight: 600,
                   color: item.type === 'product' ? 'var(--warm-primary)' : item.type === 'case' ? 'var(--warm-muted)' : 'var(--warm-on-dark-soft)',
-                  background: item.type === 'product' ? 'rgba(204,120,92,0.08)' : item.type === 'case' ? 'rgba(108,106,100,0.08)' : 'rgba(160,157,150,0.08)',
+                  background: item.type === 'product' ? 'rgba(0,113,227,0.08)' : item.type === 'case' ? 'rgba(108,106,100,0.08)' : 'rgba(160,157,150,0.08)',
                   borderRadius: 4, padding: '2px 6px',
                   whiteSpace: 'nowrap', height: 'fit-content',
                 }}>
@@ -487,6 +495,48 @@ export default function Navigation() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  // 2026-12 线上版：桌面端「产品」悬停大菜单（离开有 180ms 延迟，允许鼠标移到菜单里）
+  const [productsOpen, setProductsOpen] = useState(false);
+  const productsNavRef = useRef<HTMLLIElement | null>(null);
+  const productsMenuTimer = useRef<number | null>(null);
+  const cancelProductsMenuClose = useCallback(() => {
+    if (productsMenuTimer.current !== null) {
+      window.clearTimeout(productsMenuTimer.current);
+      productsMenuTimer.current = null;
+    }
+  }, []);
+  const openProductsMenu = useCallback(() => {
+    cancelProductsMenuClose();
+    setProductsOpen(true);
+  }, [cancelProductsMenuClose]);
+  const scheduleProductsMenuClose = useCallback(() => {
+    cancelProductsMenuClose();
+    productsMenuTimer.current = window.setTimeout(() => {
+      setProductsOpen(false);
+      productsMenuTimer.current = null;
+    }, 180);
+  }, [cancelProductsMenuClose]);
+  useEffect(() => () => cancelProductsMenuClose(), [cancelProductsMenuClose]);
+  useEffect(() => {
+    setProductsOpen(false);
+  }, [location.pathname]);
+  useEffect(() => {
+    if (!productsOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setProductsOpen(false);
+    };
+    const onMouseDown = (e: MouseEvent) => {
+      if (productsNavRef.current && !productsNavRef.current.contains(e.target as Node)) {
+        setProductsOpen(false);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onMouseDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onMouseDown);
+    };
+  }, [productsOpen]);
 
   const scrollTo = (id: string) => {
     if (isHome) {
@@ -528,10 +578,12 @@ export default function Navigation() {
   // 移动端菜单项
   const mobileNavItems = [
     { label: '首页', action: goHome },
-    { label: '产品', action: () => scrollTo('products') },
+    { label: '产品', action: () => navigate('/products') },
     { label: '选型助手', action: () => scrollTo('picker') },
-    { label: '案例', action: () => scrollTo('cases') },
+    { label: '案例', action: () => navigate('/cases') },
     { label: '关于我们', action: () => scrollTo('about') },
+    { label: '见解', action: () => navigate('/insights') },
+    { label: '联系我们', action: () => navigate('/contact') },
     { label: '咨询热线', action: () => scrollTo('footer') },
   ];
 
@@ -540,20 +592,18 @@ export default function Navigation() {
       <motion.nav
         initial={false}
         animate={{
-          backgroundColor: isScrolled
-            ? 'rgba(250,249,245,0.92)'
-            : 'rgba(250,249,245,0.55)',
+          backgroundColor: 'rgba(255,255,255,0.80)',
           boxShadow: isScrolled
-            ? '0 6px 24px -16px rgba(20,20,19,0.22)'
+            ? '0 1px 0 rgba(0,0,0,0.04)'
             : '0 0 0 0 rgba(0,0,0,0)',
         }}
-        transition={{ duration: 0.25 }}
+        transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
         style={{
           position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
-          height: 64,
-          backdropFilter: 'saturate(180%) blur(20px)',
-          WebkitBackdropFilter: 'saturate(180%) blur(20px)',
-          borderBottom: '1px solid var(--warm-hairline)',
+          height: 48,
+          backdropFilter: 'blur(20px) saturate(180%)',
+          WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+          borderBottom: '1px solid rgba(210,210,215,0.6)',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           padding: '0 24px',
         }}
@@ -567,55 +617,85 @@ export default function Navigation() {
           aria-label="返回首页"
           style={{
             background: 'none', border: 'none', padding: 0,
-            fontSize: 20, fontWeight: 500, fontFamily: '"Cormorant Garamond", Georgia, serif',
+            fontSize: 16, fontWeight: 600, fontFamily: 'var(--font-display)',
             color: 'var(--warm-ink)', letterSpacing: '-0.02em', cursor: 'pointer',
             display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0,
           }}
         >
-          <img src="/hd-logo.webp" alt="" style={{ height: 36, width: 'auto', display: 'block', mixBlendMode: 'multiply' }} />
+          <img src="/hd-logo.webp" alt="" style={{ height: 26, width: 'auto', display: 'block', mixBlendMode: 'multiply' }} />
           恒迪视讯
         </button>
 
         {/* 中：菜单（桌面端） */}
-        <ul className="hd-nav-desktop" style={{ display: 'flex', gap: 28, listStyle: 'none', margin: 0, padding: 0 }}>
-          {[
+        <ul className="hd-nav-desktop" style={{ display: 'flex', gap: 32, listStyle: 'none', margin: 0, padding: 0, alignItems: 'center' }}>
+          {([
             { label: '首页', action: goHome },
-            { label: '产品', action: () => scrollTo('products') },
+            { label: '产品', action: () => navigate('/products'), isProducts: true },
             { label: '选型助手', action: () => scrollTo('picker') },
-            { label: '案例', action: () => scrollTo('cases') },
+            { label: '案例', action: () => navigate('/cases') },
             { label: '关于我们', action: () => scrollTo('about') },
-          ].map((item) => (
-            <li key={item.label}>
+            { label: '见解', action: () => navigate('/insights') },
+            { label: '联系我们', action: () => navigate('/contact') },
+          ] as { label: string; action: () => void; isProducts?: boolean }[]).map((item) => (
+            <li
+              key={item.label}
+              ref={item.isProducts ? productsNavRef : undefined}
+              style={{ position: 'relative', height: 48, display: 'flex', alignItems: 'center' }}
+              onMouseEnter={item.isProducts ? openProductsMenu : undefined}
+              onMouseLeave={item.isProducts ? scheduleProductsMenuClose : undefined}
+            >
               <span
                 onClick={item.action}
-                style={{ fontSize: 14, fontWeight: 400, color: 'var(--warm-muted)', letterSpacing: -0.1, cursor: 'pointer', transition: 'color 0.15s' }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--warm-ink)')}
-                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--warm-muted)')}
+                style={{ fontSize: 12, fontWeight: 400, color: 'var(--warm-ink)', letterSpacing: '0.01em', cursor: 'pointer', transition: 'color 500ms cubic-bezier(0.25,0.1,0.25,1)', display: 'inline-flex', alignItems: 'center', gap: 4, padding: '8px 0' }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = 'rgba(29,29,31,0.5)')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--warm-ink)')}
               >
                 {item.label}
+                {item.isProducts && (
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    style={{
+                      opacity: 0.7,
+                      transform: productsOpen ? 'rotate(180deg)' : 'none',
+                      transition: 'transform 0.18s',
+                    }}
+                  >
+                    <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                )}
               </span>
+              {item.isProducts && productsOpen && (
+                <ProductMegaMenu
+                  onClose={() => setProductsOpen(false)}
+                  onMouseEnter={openProductsMenu}
+                  onMouseLeave={scheduleProductsMenuClose}
+                />
+              )}
             </li>
           ))}
         </ul>
 
         {/* 右：搜索按钮 + 咨询热线（桌面端） */}
-        <div className="hd-nav-right" style={{ display: 'flex', alignItems: 'center', gap: 14, flexShrink: 0 }}>
+        <div className="hd-nav-right" style={{ display: 'flex', alignItems: 'center', gap: 24, flexShrink: 0 }}>
           {/* 搜索按钮 */}
           <button
             onClick={() => setSearchOpen(true)}
             style={{
               display: 'flex', alignItems: 'center', gap: 6,
-              height: 32, width: 200, padding: '0 12px',
-              fontSize: 13, color: 'var(--warm-muted)',
-              background: 'var(--warm-surface)',
-              border: '1px solid var(--warm-hairline)',
-              borderRadius: 8, cursor: 'pointer',
+              height: 32, width: 168, padding: '0 12px',
+              fontSize: 12, color: 'var(--warm-muted)',
+              background: 'rgba(0,0,0,0.04)',
+              border: '1px solid transparent',
+              borderRadius: 12, cursor: 'pointer',
               fontFamily: 'inherit',
               transition: 'border-color 0.15s, color 0.15s',
               whiteSpace: 'nowrap',
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--warm-primary)'; e.currentTarget.style.color = 'var(--warm-body)'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--warm-hairline)'; e.currentTarget.style.color = 'var(--warm-muted)'; }}
+            onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(0,0,0,0.08)'; e.currentTarget.style.color = 'var(--warm-body)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'transparent'; e.currentTarget.style.color = 'var(--warm-muted)'; }}
           >
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
               <circle cx="6.5" cy="6.5" r="4" stroke="currentColor" strokeWidth="1.5"/>
@@ -627,9 +707,9 @@ export default function Navigation() {
           {/* 咨询热线 */}
           <span
             onClick={() => scrollTo('footer')}
-            style={{ fontSize: 14, color: 'var(--warm-primary)', letterSpacing: -0.1, cursor: 'pointer', whiteSpace: 'nowrap' }}
-            onMouseEnter={(e) => (e.currentTarget.style.textDecoration = 'underline')}
-            onMouseLeave={(e) => (e.currentTarget.style.textDecoration = 'none')}
+            style={{ fontSize: 12, fontWeight: 500, color: 'var(--warm-primary)', letterSpacing: '0.01em', cursor: 'pointer', whiteSpace: 'nowrap', transition: 'opacity 500ms cubic-bezier(0.25,0.1,0.25,1)' }}
+            onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.65')}
+            onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
           >
             咨询热线
           </span>
@@ -662,6 +742,8 @@ export default function Navigation() {
             .hd-nav-desktop, .hd-nav-right { display: none !important; }
             .hd-nav-burger { display: flex !important; }
           }
+          .hd-m-details > summary { list-style: none; }
+          .hd-m-details > summary::-webkit-details-marker { display: none; }
         `}</style>
       </motion.nav>
 
@@ -696,13 +778,13 @@ export default function Navigation() {
                 position: 'fixed', top: 0, right: 0, bottom: 0, zIndex: 201,
                 width: '78vw', maxWidth: 320,
                 background: 'var(--warm-canvas)',
-                boxShadow: '-16px 0 48px -20px rgba(20,20,19,0.28)',
+                boxShadow: '-16px 0 48px -20px rgba(0,0,0,0.28)',
                 display: 'flex', flexDirection: 'column',
                 padding: '20px 0',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 24px 16px', borderBottom: '1px solid var(--warm-hairline)' }}>
-                <span style={{ fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: 20, fontWeight: 500, color: 'var(--warm-ink)', display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 500, color: 'var(--warm-ink)', display: 'flex', alignItems: 'center', gap: 8 }}>
                   <img src="/hd-logo.webp" alt="" style={{ height: 30, width: 'auto', mixBlendMode: 'multiply' }} />
                   恒迪视讯
                 </span>
@@ -716,20 +798,89 @@ export default function Navigation() {
               </div>
               <nav style={{ display: 'flex', flexDirection: 'column', padding: '8px 0' }}>
                 {mobileNavItems.map((item, i) => (
-                  <motion.span
-                    key={item.label}
-                    initial={{ opacity: 0, x: 24 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.08 + i * 0.05, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                    onClick={() => { setMobileOpen(false); item.action(); }}
-                    style={{
-                      padding: '14px 24px', fontSize: 16, color: 'var(--warm-ink)',
-                      cursor: 'pointer', borderBottom: '1px solid var(--warm-surface)',
-                      fontFamily: '"Inter", -apple-system, sans-serif',
-                    }}
-                  >
-                    {item.label}
-                  </motion.span>
+                  <div key={item.label}>
+                    <motion.span
+                      initial={{ opacity: 0, x: 24 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.08 + i * 0.05, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                      onClick={() => { setMobileOpen(false); item.action(); }}
+                      style={{
+                        display: 'block', padding: '14px 24px', fontSize: 16, color: 'var(--warm-ink)',
+                        cursor: 'pointer', borderBottom: '1px solid var(--warm-surface)',
+                        fontFamily: 'var(--font-body)',
+                      }}
+                    >
+                      {item.label}
+                    </motion.span>
+                    {/* 2026-12 线上版：移动端「产品」下钻（品牌胶囊 + 三组手风琴） */}
+                    {item.label === '产品' && (
+                      <div style={{ background: 'var(--warm-surface)', padding: '6px 16px 10px 24px' }}>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
+                          {BRANDS.map((b) => (
+                            <button
+                              key={b.id}
+                              type="button"
+                              onClick={() => {
+                                setMobileOpen(false);
+                                navigate(brandPath(b.id));
+                              }}
+                              style={{
+                                fontSize: 12, fontWeight: 500, color: 'var(--warm-body)',
+                                background: '#ffffff', border: '1px solid var(--warm-hairline)',
+                                borderRadius: 99, padding: '4px 12px', cursor: 'pointer',
+                                display: 'inline-flex', alignItems: 'center', gap: 5,
+                              }}
+                            >
+                              <span style={{ width: 6, height: 6, borderRadius: '50%', background: b.color }} />
+                              {b.tabLabel}
+                            </button>
+                          ))}
+                        </div>
+                        {MEGA_GROUPS.map((g) => (
+                          <details
+                            key={g.id}
+                            className="hd-m-details"
+                            style={{ borderBottom: '1px solid var(--warm-hairline)' }}
+                          >
+                            <summary
+                              style={{
+                                display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                                padding: '9px 0', fontSize: 13, fontWeight: 500,
+                                color: 'var(--warm-ink)', cursor: 'pointer',
+                              }}
+                            >
+                              <span>{g.label}</span>
+                              <span style={{ fontSize: 11, color: 'var(--warm-muted)', fontWeight: 400 }}>
+                                {g.count} 款
+                              </span>
+                            </summary>
+                            <div style={{ padding: '0 0 8px 8px' }}>
+                              {g.columns.map((col) => (
+                                <div key={col.id} style={{ marginBottom: 8 }}>
+                                  <div style={{ fontSize: 11, color: 'var(--warm-muted)', marginBottom: 2 }}>
+                                    {col.label}
+                                  </div>
+                                  {col.items.map((c) => (
+                                    <Link
+                                      key={c.id}
+                                      to={c.href}
+                                      onClick={() => setMobileOpen(false)}
+                                      style={{
+                                        display: 'block', fontSize: 13, color: 'var(--warm-body)',
+                                        padding: '4px 0', textDecoration: 'none', lineHeight: 1.45,
+                                      }}
+                                    >
+                                      {c.name}
+                                    </Link>
+                                  ))}
+                                </div>
+                              ))}
+                            </div>
+                          </details>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 ))}
               </nav>
               <button

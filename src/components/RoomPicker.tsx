@@ -68,10 +68,11 @@ export default function RoomPicker() {
         /* 选型器。形态上刻意不做成第 4 种章节标题 ——
            它是一个工具，标题直接长在工具卡片里。 */
         .hd-picker {
-          border: 1px solid var(--warm-hairline);
-          border-radius: 20px;
+          border: 1px solid transparent;
+          border-radius: 24px;
           background: var(--warm-surface);
-          padding: 40px;
+          padding: 48px;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.04);
         }
         .hd-picker-head { margin-bottom: 26px; }
         .hd-picker-head .hd-section-title { margin-bottom: 8px; }
@@ -113,18 +114,17 @@ export default function RoomPicker() {
         .hd-picker-area { display: flex; align-items: center; gap: 8px; }
         .hd-picker-input {
           font-family: var(--font-body);
-          font-size: 15px;
+          font-size: 17px;
           width: 104px;
-          padding: 9px 14px;
-          border: 1px solid var(--warm-hairline);
-          border-radius: 10px;
+          padding: 10px 14px;
+          border: 2px solid transparent;
+          border-radius: 12px;
           background: var(--warm-canvas);
           color: var(--warm-ink);
         }
         .hd-picker-input::placeholder { color: var(--warm-muted); opacity: 0.7; }
         .hd-picker-input:focus-visible {
-          outline: 2px solid var(--warm-primary);
-          outline-offset: 1px;
+          outline: none;
           border-color: var(--warm-primary);
         }
         .hd-picker-unit { font-size: 14px; color: var(--warm-muted); }
@@ -187,10 +187,10 @@ export default function RoomPicker() {
         .hd-picker-card {
           display: flex;
           flex-direction: column;
-          gap: 10px;
-          padding: 22px;
-          border: 1px solid var(--warm-hairline);
-          border-radius: 14px;
+          gap: 12px;
+          padding: 24px;
+          border: 1px solid transparent;
+          border-radius: 24px;
           background: var(--warm-canvas);
         }
         .hd-picker-card-top {
@@ -272,7 +272,7 @@ export default function RoomPicker() {
         }
 
         @media (max-width: 720px) {
-          .hd-picker { padding: 26px 20px; border-radius: 16px; }
+          .hd-picker { padding: 32px 20px; border-radius: 24px; }
           .hd-picker-controls { grid-template-columns: 1fr; gap: 20px; }
           .hd-picker-presets { max-width: none; }
         }
