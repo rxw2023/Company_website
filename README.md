@@ -4,7 +4,14 @@
 
 一个面向 B2B 音视频系统集成商的企业官网实战项目。从首页品牌叙事、多品牌产品中心、产品详情与资料下载，到选型助手、案例、见解、FAQ、站内搜索、AI 客服与联系表单，完整展示了 React + Vite + TypeScript + Tailwind CSS 在中大型官网中的落地方式。
 
-`React 18` · `Vite 6` · `TypeScript 5` · `Tailwind CSS 3` · `Framer Motion` · `MIT License`
+<p align="center">
+  <a href="https://react.dev"><img src="https://img.shields.io/badge/React-18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 18" /></a>
+  <a href="https://vite.dev"><img src="https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 6" /></a>
+  <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5" /></a>
+  <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 3" /></a>
+  <a href="https://motion.dev"><img src="https://img.shields.io/badge/Framer_Motion-12-0055FF?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion 12" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-3DA639?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="MIT License" /></a>
+</p>
 
 ![恒迪视讯首页 · Apple 风格](./docs/screenshots/01-home.webp)
 
