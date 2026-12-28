@@ -56,6 +56,12 @@
 
 ![首页 CTA MA600D 拾音场点阵](./docs/screenshots/14-home-cta-field.webp)
 
+### 实用工具 · BDM 显示屏计算器
+
+独立 iframe 工具页同样统一为 Apple 风格：冷灰画布、白卡片、轻量结果面板和系统蓝控件。支持三种求解模式、单位切换、EH 对照表与计算说明页签，全部计算在浏览器本地完成。
+
+![BDM 显示屏计算器](./docs/screenshots/15-bdm-calculator.webp)
+
 ### 响应式
 
 | 移动端首页 · 390px | 移动端产品中心 · 390px |
@@ -274,6 +280,7 @@ flowchart LR
 | `11-faq.webp` | `/faq`，展开第一条问答 |
 | `12-mobile-home.webp`、`13-mobile-products.webp` | 390 × 844 视口下的首页 / 产品中心 |
 | `14-home-cta-field.webp` | 首页滚动到 `.hd-cta-band`，移动鼠标触发声波涟漪 |
+| `15-bdm-calculator.webp` | `/insights/tools/bdm-display-calculator` 页面顶部 |
 
 截图均来自本地真实页面，未做界面拼接。建议用 1440 × 960 视口截桌面图，390 × 844 截移动图，并转为 WebP 保持仓库体积。
 
