@@ -30,7 +30,7 @@
 
 ## 页面与功能截图
 
-> 截图均为本地构建的真实界面，1440 × 960 桌面视口（移动端为 390 × 844）。
+> 截图均为本地构建的真实界面，桌面截图以 1440 × 960 视口为主（选型助手为完整区块截图 1440 × 1038），移动端为 390 × 844。
 
 ### 页面与内容
 
@@ -265,7 +265,7 @@ flowchart LR
 | `02-brand-matrix.webp` | 首页滚动到品牌矩阵 |
 | `03-products.webp` | `/products` 顶部 |
 | `04-product-detail.webp` | `/product/ma600d` 顶部 |
-| `05-room-picker.webp` | 首页 `#picker`，点击「会议」需求后 |
+| `05-room-picker.webp` | 首页 `#picker` 完整区块，点击「会议」需求后 |
 | `06-cases.webp` | `/cases` 顶部 |
 | `07-insights.webp` | `/insights` 顶部 |
 | `08-contact.webp` | `/contact` 顶部 |

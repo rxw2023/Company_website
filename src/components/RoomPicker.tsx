@@ -65,231 +65,174 @@ export default function RoomPicker() {
       aria-labelledby="hd-picker-title"
     >
       <style>{`
-        /* 选型器。形态上刻意不做成第 4 种章节标题 ——
-           它是一个工具，标题直接长在工具卡片里。 */
-        .hd-picker {
-          border: 1px solid transparent;
-          border-radius: 24px;
-          background: var(--warm-surface);
-          padding: 48px;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        /* 选型助手：Apple 风格配置器。标题在卡片外，控制区白卡 + 结果白卡。 */
+        .hd-picker-head { max-width: 760px; margin: 0 auto 48px; text-align: center; }
+        .hd-picker-eyebrow {
+          margin: 0 0 12px;
+          font-family: var(--font-body);
+          font-size: 13px; font-weight: 500; letter-spacing: 0.01em;
+          color: var(--warm-primary);
         }
-        .hd-picker-head { margin-bottom: 26px; }
-        .hd-picker-head .hd-section-title { margin-bottom: 8px; }
-        .hd-picker-head .hd-section-desc { margin: 0; max-width: 62ch; }
+        .hd-picker-title {
+          margin: 0 0 16px;
+          font-family: var(--font-display);
+          font-size: clamp(36px, 5vw, 56px);
+          font-weight: 600; line-height: 1.05; letter-spacing: -0.025em;
+          color: var(--warm-ink); text-wrap: balance;
+        }
+        .hd-picker-sub {
+          margin: 0 auto; max-width: 780px;
+          font-family: var(--font-body);
+          font-size: clamp(17px, 2vw, 19px); line-height: 1.55;
+          letter-spacing: -0.01em; color: var(--warm-muted);
+          text-wrap: balance;
+        }
+        .hd-picker { background: transparent; padding: 0; }
 
-        /* 一条轴 + 面积，同一行；窄屏堆叠 */
         .hd-picker-controls {
           display: grid;
           grid-template-columns: minmax(0, 1fr) auto;
           align-items: start;
-          gap: 20px 40px;
-          padding-bottom: 22px;
-          border-bottom: 1px solid var(--warm-hairline);
+          gap: 24px 48px;
+          padding: 32px;
+          border-radius: 24px;
+          background: var(--warm-surface);
+          box-shadow: 0 4px 12px rgba(0,0,0,0.04);
         }
-        .hd-picker-field {
-          border: 0;
-          margin: 0;
-          padding: 0;
-          min-inline-size: 0;
-        }
+        .hd-picker-field { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
         .hd-picker-legend {
           display: block;
           font-family: var(--font-body);
-          font-size: 12px;
-          font-weight: 600;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          color: var(--warm-muted);
-          margin-bottom: 12px;
-          padding: 0;
+          font-size: 12px; font-weight: 500; letter-spacing: 0.02em;
+          color: var(--warm-muted); margin-bottom: 14px; padding: 0;
         }
-        .hd-picker-chips {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 8px;
-        }
-        .hd-picker-chips .hd-cat-tab { padding: 7px 16px; }
-
-        .hd-picker-area { display: flex; align-items: center; gap: 8px; }
-        .hd-picker-input {
-          font-family: var(--font-body);
-          font-size: 17px;
-          width: 104px;
+        .hd-picker-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .hd-picker .hd-cat-tab {
           padding: 10px 14px;
-          border: 2px solid transparent;
-          border-radius: 12px;
-          background: var(--warm-canvas);
-          color: var(--warm-ink);
+          font-size: 14px; font-weight: 500; line-height: 1.2;
+          background: var(--warm-canvas); color: var(--warm-body);
+          border: 1px solid transparent; border-radius: 999px;
+          letter-spacing: 0.01em;
+          transition: color 500ms cubic-bezier(0.25,0.1,0.25,1),
+                      background 500ms cubic-bezier(0.25,0.1,0.25,1),
+                      box-shadow 500ms cubic-bezier(0.25,0.1,0.25,1);
         }
-        .hd-picker-input::placeholder { color: var(--warm-muted); opacity: 0.7; }
-        .hd-picker-input:focus-visible {
-          outline: none;
-          border-color: var(--warm-primary);
+        .hd-picker .hd-cat-tab:hover { color: var(--warm-ink); background: var(--warm-canvas); border-color: transparent; }
+        .hd-picker .hd-cat-tab.active {
+          color: #fff; background: var(--warm-primary); border-color: var(--warm-primary);
+          box-shadow: 0 2px 8px rgba(0,113,227,0.28);
         }
-        .hd-picker-unit { font-size: 14px; color: var(--warm-muted); }
-        .hd-picker-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; max-width: 220px; }
+
+        .hd-picker-area { display: flex; align-items: center; gap: 10px; }
+        .hd-picker-input {
+          font-family: var(--font-body); font-size: 17px;
+          width: 120px; padding: 12px 16px;
+          border: 2px solid transparent; border-radius: 12px;
+          background: var(--warm-canvas); color: var(--warm-ink);
+          font-variant-numeric: tabular-nums;
+          -moz-appearance: textfield; appearance: textfield;
+          transition: border-color 500ms cubic-bezier(0.25,0.1,0.25,1);
+        }
+        .hd-picker-input::-webkit-inner-spin-button,
+        .hd-picker-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        .hd-picker-input::placeholder { color: var(--warm-muted); opacity: 0.75; }
+        .hd-picker-input:focus-visible { outline: none; border-color: var(--warm-primary); }
+        .hd-picker-unit { font-size: 15px; color: var(--warm-muted); }
+        .hd-picker-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; max-width: 260px; }
         .hd-picker-preset {
-          font-family: var(--font-body);
-          font-size: 12px;
-          padding: 4px 10px;
-          border: 1px solid transparent;
-          border-radius: 999px;
-          background: var(--warm-canvas);
-          color: var(--warm-muted);
-          cursor: pointer;
-          transition: color 0.15s, border-color 0.15s;
+          font-family: var(--font-body); font-size: 13px; line-height: 1.2;
+          padding: 6px 12px; border: 1px solid transparent; border-radius: 999px;
+          background: var(--warm-canvas); color: var(--warm-muted); cursor: pointer;
+          transition: color 500ms cubic-bezier(0.25,0.1,0.25,1),
+                      background 500ms cubic-bezier(0.25,0.1,0.25,1);
         }
-        .hd-picker-preset:hover { color: var(--warm-ink); border-color: var(--warm-hairline); }
+        .hd-picker-preset:hover { color: var(--warm-ink); background: rgba(0,0,0,0.05); }
+        .hd-picker-preset.active { color: var(--warm-primary); background: rgba(0,113,227,0.10); }
 
         .hd-picker-bar {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 16px;
-          flex-wrap: wrap;
-          margin: 20px 0 16px;
+          display: flex; align-items: center; justify-content: space-between;
+          gap: 16px; flex-wrap: wrap; margin: 28px 4px 18px;
         }
-        .hd-picker-count {
-          margin: 0;
-          font-family: var(--font-body);
-          font-size: 14px;
-          color: var(--warm-body);
-        }
+        .hd-picker-count { margin: 0; font-family: var(--font-body); font-size: 15px; color: var(--warm-muted); }
         .hd-picker-count strong { color: var(--warm-ink); font-weight: 600; }
         .hd-picker-warn { color: var(--warm-primary); }
         .hd-picker-reset {
-          font-family: var(--font-body);
-          font-size: 13px;
-          padding: 6px 14px;
-          border: 1px solid var(--warm-hairline);
-          border-radius: 999px;
-          background: transparent;
-          color: var(--warm-muted);
-          cursor: pointer;
-          transition: color 0.15s, border-color 0.15s;
+          font-family: var(--font-body); font-size: 15px; font-weight: 500;
+          padding: 6px 0; border: 0; border-radius: 999px; background: transparent;
+          color: var(--warm-primary); cursor: pointer;
+          transition: opacity 500ms cubic-bezier(0.25,0.1,0.25,1);
         }
-        .hd-picker-reset:hover { color: var(--warm-ink); border-color: var(--warm-primary); }
+        .hd-picker-reset:hover { opacity: 0.68; }
+        .hd-picker-hint { margin: 0 4px; font-family: var(--font-body); font-size: 15px; line-height: 1.6; color: var(--warm-muted); }
 
-        .hd-picker-hint {
-          margin: 0;
-          font-family: var(--font-body);
-          font-size: 14px;
-          line-height: 1.7;
-          color: var(--warm-muted);
-        }
-
-        .hd-picker-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-          gap: 16px;
-        }
+        .hd-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
         .hd-picker-card {
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-          padding: 24px;
-          border: 1px solid transparent;
-          border-radius: 24px;
-          background: var(--warm-canvas);
+          display: flex; flex-direction: column; gap: 14px; padding: 32px;
+          border: 1px solid transparent; border-radius: 24px;
+          background: var(--warm-surface); box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+          transition: box-shadow 500ms cubic-bezier(0.25,0.1,0.25,1);
         }
-        .hd-picker-card-top {
-          display: flex;
-          align-items: baseline;
-          justify-content: space-between;
-          gap: 12px;
-          flex-wrap: wrap;
-        }
+        .hd-picker-card:hover { box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .hd-picker-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
         .hd-picker-card-name {
-          font-family: var(--font-display);
-          font-size: 17px;
-          font-weight: 500;
-          letter-spacing: -0.02em;
-          color: var(--warm-ink);
-          margin: 0;
+          font-family: var(--font-display); font-size: 21px; line-height: 1.3;
+          font-weight: 600; letter-spacing: -0.02em; color: var(--warm-ink); margin: 0;
         }
         .hd-picker-card-cond {
-          font-family: var(--font-body);
-          font-size: 12px;
-          color: var(--warm-primary);
-          letter-spacing: 0.02em;
-          white-space: nowrap;
+          font-family: var(--font-body); font-size: 12px; line-height: 1.3; font-weight: 500;
+          color: var(--warm-primary); white-space: nowrap;
+          background: rgba(0,113,227,0.08); padding: 5px 10px; border-radius: 999px;
         }
-        .hd-picker-card-note {
-          margin: 0;
-          font-family: var(--font-body);
-          font-size: 13.5px;
-          line-height: 1.65;
-          color: var(--warm-body);
-        }
+        .hd-picker-card-note { margin: 0; font-family: var(--font-body); font-size: 15px; line-height: 1.55; color: var(--warm-body); }
         .hd-picker-products {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 8px 14px;
-          list-style: none;
-          margin: auto 0 0;
-          padding: 12px 0 0;
-          border-top: 1px solid var(--warm-hairline);
+          display: flex; flex-wrap: wrap; gap: 8px; list-style: none;
+          margin: auto 0 0; padding: 20px 0 0; border-top: 1px solid var(--warm-hairline);
         }
         .hd-picker-product {
-          font-family: var(--font-body);
-          font-size: 13px;
-          font-weight: 500;
-          color: var(--warm-body);
+          display: inline-flex; padding: 5px 11px; border-radius: 999px;
+          background: var(--warm-canvas); font-family: var(--font-body);
+          font-size: 13px; line-height: 1.3; font-weight: 500; color: var(--warm-body);
           text-decoration: none;
-          border-bottom: 1px solid transparent;
-          transition: color 0.15s, border-color 0.15s;
+          transition: color 500ms cubic-bezier(0.25,0.1,0.25,1), background 500ms cubic-bezier(0.25,0.1,0.25,1);
         }
-        .hd-picker-product:hover {
-          color: var(--warm-primary);
-          border-bottom-color: var(--warm-primary);
-        }
+        .hd-picker-product:hover { color: #fff; background: var(--warm-primary); }
         .hd-picker-more {
-          display: block;
-          width: 100%;
-          margin-top: 16px;
-          padding: 12px;
-          font-family: var(--font-body);
-          font-size: 13.5px;
-          border: 1px dashed var(--warm-hairline);
-          border-radius: 12px;
-          background: transparent;
-          color: var(--warm-muted);
-          cursor: pointer;
-          transition: color 0.15s, border-color 0.15s;
+          display: flex; align-items: center; justify-content: center;
+          width: 100%; max-width: 300px; margin: 24px auto 0; padding: 12px 24px;
+          font-family: var(--font-body); font-size: 15px; font-weight: 500; line-height: 1.2;
+          border: 1px solid var(--warm-hairline); border-radius: 999px;
+          background: var(--warm-surface); color: var(--warm-primary); cursor: pointer;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+          transition: all 500ms cubic-bezier(0.25,0.1,0.25,1);
         }
-        .hd-picker-more:hover { color: var(--warm-ink); border-color: var(--warm-primary); }
+        .hd-picker-more:hover { border-color: var(--warm-primary); transform: translateY(-2px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
         .hd-picker-empty {
-          margin: 0;
-          padding: 28px;
-          text-align: center;
-          font-family: var(--font-body);
-          font-size: 14px;
-          line-height: 1.7;
-          color: var(--warm-muted);
-          border: 1px dashed var(--warm-hairline);
-          border-radius: 14px;
+          margin: 0; padding: 48px 24px; text-align: center;
+          font-family: var(--font-body); font-size: 17px; line-height: 1.6; color: var(--warm-muted);
+          background: var(--warm-surface); border-radius: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.04);
         }
 
         @media (max-width: 720px) {
-          .hd-picker { padding: 32px 20px; border-radius: 24px; }
-          .hd-picker-controls { grid-template-columns: 1fr; gap: 20px; }
+          .hd-picker-head { margin-bottom: 32px; }
+          .hd-picker-controls { grid-template-columns: 1fr; gap: 24px; padding: 24px 20px; }
           .hd-picker-presets { max-width: none; }
+          .hd-picker-card { padding: 24px; }
+          .hd-picker-bar { margin: 24px 2px 16px; }
         }
       `}</style>
 
       <div className="hd-section-inner">
-        <div className="hd-picker">
-          <div className="hd-picker-head">
-            <p className="hd-section-eyebrow">选型助手</p>
-            <h2 className="hd-section-title" id="hd-picker-title">
-              告诉我房间，我来配方案
-            </h2>
-            <p className="hd-section-desc">
-              勾选需求或填一个面积即可。方案来自我们实际交付的组合，不是临时拼凑的清单。
-            </p>
-          </div>
+        <div className="hd-picker-head">
+          <p className="hd-picker-eyebrow">选型助手</p>
+          <h2 className="hd-picker-title" id="hd-picker-title">
+            告诉我房间，我来配方案
+          </h2>
+          <p className="hd-picker-sub">
+            勾选需求或填一个面积即可。方案来自我们实际交付的组合，不是临时拼凑的清单。
+          </p>
+        </div>
 
+        <div className="hd-picker">
           <div className="hd-picker-controls">
             <fieldset className="hd-picker-field">
               <legend className="hd-picker-legend">你的需求</legend>
@@ -334,7 +277,8 @@ export default function RoomPicker() {
                   <button
                     key={n}
                     type="button"
-                    className="hd-picker-preset"
+                    className={`hd-picker-preset ${area === n ? 'active' : ''}`}
+                    aria-pressed={area === n}
                     onClick={() => setAreaText(String(n))}
                   >
                     {n}㎡
@@ -387,7 +331,7 @@ export default function RoomPicker() {
                       initial={reduce ? false : { opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
-                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: reduce ? 0 : 0.5, ease: [0.25, 0.1, 0.25, 1] }}
                     >
                       <div className="hd-picker-card-top">
                         <h3 className="hd-picker-card-name">{m.bundle.name}</h3>
